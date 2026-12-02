@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISC2 Certified in Cybersecurity (CC) — Exam Simulator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+      #results-panel {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Top Navigation & Exam Progress Bar -->
+  <header id="top-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Mode -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-2xs">
+          CC
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+              ISC2 CC Simulator
+            </span>
+            <span id="header-view-badge" class="text-xs font-semibold text-slate-600">
+              Session Setup
+            </span>
+          </div>
+          <div id="header-progress-summary" class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">
+            Pool Ready: <span id="header-pool-count" class="font-bold text-slate-900">0</span> questions across <span id="header-domain-count" class="font-bold text-slate-900">5</span> domains
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Header Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          type="button"
+          onclick="triggerQuickJsonUpload()"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Upload Custom JSON</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openJsonDrawer()"
+          class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 transition"
+        >
+          JSON Editor &amp; Bank
+        </button>
+
+        <!-- Exam-Only Controls (Shown when taking/reviewing an exam) -->
+        <div id="exam-header-controls" class="hidden items-center gap-2 flex-wrap">
+          <div id="header-timer-pill" class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="header-timer-text" class="font-mono text-xs sm:text-sm font-bold text-slate-800 tabular-nums">60:00</span>
+            <button
+              id="header-timer-toggle"
+              type="button"
+              onclick="toggleTimerPause()"
+              class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+            >
+              Pause
+            </button>
+          </div>
+
+          <button
+            id="header-jump-btn"
+            type="button"
+            onclick="jumpToNextUnanswered()"
+            class="hidden md:inline-flex items-center gap-1 text-xs font-semibold px-3 py-2 rounded-xl bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 transition"
+          >
+            <span>Next Unanswered</span>
+            <span>&darr;</span>
+          </button>
+
+          <button
+            id="header-submit-btn"
+            type="button"
+            onclick="handleSubmitClick()"
+            class="text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs active:scale-95 transition"
+          >
+            Submit &amp; Grade Exam
+          </button>
+
+          <button
+            type="button"
+            onclick="returnToSetup()"
+            class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition"
+          >
+            New Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Progress Bar (Visible during active exam) -->
+    <div id="exam-progress-track" class="hidden w-full h-1.5 bg-slate-100">
+      <div id="exam-progress-fill" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Hidden File Input for Quick Upload -->
+  <input
+    id="quick-json-file-input"
+    type="file"
+    accept=".json,application/json"
+    onchange="handleQuickFileUpload(event)"
+    class="hidden"
+  />
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Bank Source / Manifest Status Banner -->
+    <div id="bank-status-banner" class="mb-6 rounded-2xl border p-4 sm:p-5 bg-white border-slate-200 shadow-2xs no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="status-icon-badge" class="mt-0.5 w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center flex-shrink-0 font-bold text-sm">
+            i
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="status-banner-title" class="text-sm font-extrabold text-slate-900">
+                Loading Question Bank...
+              </span>
+              <span id="status-source-pill" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                Checking ./question-bank/manifest.json
+              </span>
+            </div>
+            <p id="status-banner-detail" class="text-xs sm:text-sm text-slate-600 mt-1">
+              Attempting to load domain JSON files from the manifest. If unavailable locally or prior to creating the folder on GitHub Pages, the built-in starter bank across all 5 ISC2 CC domains is ready immediately.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onclick="loadManifestBank(true)"
+            class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
+          >
+            Reload Manifest
+          </button>
+          <button
+            type="button"
+            onclick="triggerQuickJsonUpload()"
+            class="text-xs font-bold px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition"
+          >
+            Upload Custom JSON
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: SESSION SETUP SCREEN
+         ========================================================= -->
+    <section id="setup-view" class="space-y-6">
+      <!-- Title Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 sm:p-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          ISC2 Certified in Cybersecurity (CC) — Readiness Exam Simulator
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+          Configure a custom practice session by choosing domains, question count, randomization options, and timer settings. All questions use radio buttons, keep answers hidden until grading, and let you extract missed questions for targeted study.
+        </p>
+      </div>
+
+      <!-- Configuration Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column (7 cols): Domain Selection -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-2xs p-6">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Step 1</span>
+              <h2 class="text-lg font-extrabold text-slate-900">Select Exam Domains</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="setAllDomainsSelected(true)"
+                class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition"
+              >
+                Select All
+              </button>
+              <button
+                type="button"
+                onclick="setAllDomainsSelected(false)"
+                class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition"
+              >
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <div id="domain-checkbox-list" class="mt-4 space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="domain-selection-warning" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800">
+            Please select at least one domain to build a practice session.
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Question Count, Randomization & Timer -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Question Count Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Step 2</span>
+            <h2 class="text-lg font-extrabold text-slate-900">Question Count</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Available in selected domains: <strong id="available-in-selected-count" class="text-slate-900">0</strong> questions
+            </p>
+
+            <!-- Preset Buttons -->
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-4">
+              <button
+                type="button"
+                data-preset="10"
+                onclick="applyQuestionPreset(10)"
+                class="q-preset-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition"
+              >
+                10
+              </button>
+              <button
+                type="button"
+                data-preset="20"
+                onclick="applyQuestionPreset(20)"
+                class="q-preset-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition"
+              >
+                20
+              </button>
+              <button
+                type="button"
+                data-preset="35"
+                onclick="applyQuestionPreset(35)"
+                class="q-preset-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition"
+              >
+                35
+              </button>
+              <button
+                type="button"
+                data-preset="50"
+                onclick="applyQuestionPreset(50)"
+                class="q-preset-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition"
+              >
+                50
+              </button>
+              <button
+                type="button"
+                data-preset="all"
+                onclick="applyQuestionPreset('all')"
+                class="q-preset-btn py-2 px-2.5 rounded-xl border text-xs font-bold transition"
+              >
+                All
+              </button>
+            </div>
+
+            <!-- Custom Numeric Input -->
+            <div class="mt-4">
+              <label for="custom-question-count" class="block text-xs font-bold text-slate-700 mb-1.5">
+                Custom Number of Questions
+              </label>
+              <input
+                id="custom-question-count"
+                type="number"
+                min="1"
+                max="500"
+                value="20"
+                oninput="handleCustomCountInput(this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <p id="clamped-count-hint" class="text-xs text-slate-500 mt-1">
+                Will pull 20 questions for this session.
+              </p>
+            </div>
+          </div>
+
+          <!-- Randomization & Timer Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Step 3</span>
+              <h2 class="text-lg font-extrabold text-slate-900">Randomization &amp; Timer</h2>
+            </div>
+
+            <!-- Randomize Questions Toggle -->
+            <label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <div>
+                <div class="text-sm font-bold text-slate-900">Randomize Question Selection &amp; Order</div>
+                <div class="text-xs text-slate-600 mt-0.5">Randomly samples and shuffles questions across chosen domains.</div>
+              </div>
+              <input
+                id="opt-randomize-questions"
+                type="checkbox"
+                checked
+                class="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+              />
+            </label>
+
+            <!-- Shuffle Answer Choices Toggle -->
+            <label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <div>
+                <div class="text-sm font-bold text-slate-900">Shuffle A/B/C/D Answer Choices</div>
+                <div class="text-xs text-slate-600 mt-0.5">Randomizes option order per question so she practices reasoning, not position.</div>
+              </div>
+              <input
+                id="opt-shuffle-choices"
+                type="checkbox"
+                class="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+              />
+            </label>
+
+            <!-- Timer Toggle & Duration -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <label for="opt-timer-enabled" class="text-sm font-bold text-slate-900 cursor-pointer">
+                  Enable Exam Countdown Timer
+                </label>
+                <input
+                  id="opt-timer-enabled"
+                  type="checkbox"
+                  checked
+                  onchange="toggleTimerDurationInput()"
+                  class="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+                />
+              </div>
+
+              <div id="timer-duration-row" class="flex items-center justify-between gap-3">
+                <label for="opt-timer-minutes" class="text-xs font-semibold text-slate-700">
+                  Duration (minutes):
+                </label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="opt-timer-minutes"
+                    type="number"
+                    min="1"
+                    max="240"
+                    value="60"
+                    class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 text-right focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                  <button
+                    type="button"
+                    onclick="setScaledTimerMinutes()"
+                    class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition"
+                    title="Set ~1.2 min per selected question"
+                  >
+                    Auto-Scale
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Start Exam CTA -->
+            <button
+              id="start-exam-btn"
+              type="button"
+              onclick="startExamSession()"
+              class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-sm active:scale-[0.99] transition"
+            >
+              Start Practice Exam
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: ACTIVE EXAM & RESULTS VIEW
+         ========================================================= -->
+    <section id="exam-view" class="hidden space-y-6">
+
+      <!-- Results Dashboard & Wrong-Answer Extraction Suite -->
+      <div id="results-panel" class="hidden bg-white rounded-2xl border-2 border-slate-900 shadow-lg overflow-hidden">
+        <div class="bg-slate-900 text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Graded Readiness Evaluation</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Exam Score, Domain Breakdown &amp; Wrong-Answer Extractor</h2>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap no-print">
+            <span id="result-status-pill" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wide">
+              PASS
+            </span>
+            <button
+              type="button"
+              onclick="returnToSetup()"
+              class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition"
+            >
+              Configure New Session
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Key Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Score</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="score-fraction-display" class="text-3xl font-extrabold text-slate-900">0 / 0</span>
+                <span id="score-pct-display" class="text-lg font-bold text-emerald-700">(0%)</span>
+              </div>
+              <div class="text-xs text-slate-500 mt-1">ISC2 CC Benchmark: 70%</div>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Wrong / Unanswered</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="wrong-total-display" class="text-3xl font-extrabold text-rose-600">0</span>
+                <span class="text-xs font-semibold text-slate-500">to review</span>
+              </div>
+              <div id="correct-total-display" class="text-xs font-medium text-emerald-700 mt-1">0 correct</div>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Readiness Standing</div>
+              <div id="readiness-standing-label" class="mt-2 text-lg font-extrabold text-slate-900">
+                Evaluating...
+              </div>
+              <p id="readiness-standing-sub" class="text-xs text-slate-600 mt-1">
+                Based on session accuracy.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Answered &amp; Time</div>
+              <div id="answered-summary-display" class="mt-2 text-lg font-extrabold text-slate-900">
+                0 / 0 Answered
+              </div>
+              <div id="time-summary-display" class="text-xs text-slate-600 mt-1">
+                Timer disabled
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Extract Wrong Answers Box -->
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-5 sm:p-6 mb-8 no-print">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
+                    Extract Wrong Answers
+                  </span>
+                  <span id="priority-domains-text" class="text-xs font-semibold text-slate-700"></span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">
+                  Targeted Study &amp; Drill Extraction for Missed Questions
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Copy missed questions with explanations, download a <code class="bg-white/90 px-1 py-0.5 rounded border border-rose-200">wrong-answers-review.md</code> sheet, export a re-uploadable <code class="bg-white/90 px-1 py-0.5 rounded border border-rose-200">wrong-answers.json</code> drill bank, or save/print as PDF.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onclick="copyWrongAnswersText()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-2xs transition"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                  </svg>
+                  <span>Copy Wrong Answers</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="downloadWrongAnswersMd()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-2xs transition"
+                >
+                  <span>wrong-answers-review.md</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="downloadWrongAnswersJson()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 text-xs sm:text-sm font-bold transition"
+                >
+                  <span>wrong-answers.json</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="window.print()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 text-xs sm:text-sm font-bold transition"
+                >
+                  <span>Print / Save PDF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain-by-Domain Breakdown Table -->
+          <h3 class="text-base font-bold text-slate-900 mb-3">Domain Breakdown</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-7">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4">Domain</th>
+                  <th class="py-3 px-4 text-center">Score</th>
+                  <th class="py-3 px-4 text-center">Accuracy</th>
+                  <th class="py-3 px-4">Proficiency (70% Target)</th>
+                  <th class="py-3 px-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="domain-breakdown-tbody" class="divide-y divide-slate-200 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Review Filter Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 no-print">
+            <span class="text-sm font-bold text-slate-800">Review Questions:</span>
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button
+                id="rev-filter-all"
+                type="button"
+                onclick="setReviewFilter('all')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition"
+              >
+                All (<span id="rev-count-all">0</span>)
+              </button>
+              <button
+                id="rev-filter-wrong"
+                type="button"
+                onclick="setReviewFilter('wrong')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+              >
+                Wrong / Missed Only (<span id="rev-count-wrong">0</span>)
+              </button>
+              <button
+                id="rev-filter-unanswered"
+                type="button"
+                onclick="setReviewFilter('unanswered')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+              >
+                Unanswered (<span id="rev-count-unanswered">0</span>)
+              </button>
+              <button
+                id="rev-filter-flagged"
+                type="button"
+                onclick="setReviewFilter('flagged')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+              >
+                Flagged (<span id="rev-count-flagged">0</span>)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Exam Status Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="font-bold text-slate-900">
+            Session: <span id="session-q-total" class="text-emerald-700">0</span> Questions
+          </span>
+          <span class="text-slate-300">|</span>
+          <span class="font-semibold text-slate-700">
+            Answered: <strong id="session-answered-stat" class="text-emerald-700">0</strong>
+          </span>
+          <span class="text-slate-300">|</span>
+          <span class="font-semibold text-slate-700">
+            Flagged: <strong id="session-flagged-stat" class="text-amber-600">0</strong>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="jumpToNextUnanswered()"
+            class="md:hidden text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-200"
+          >
+            Jump Unanswered
+          </button>
+          <span id="exam-state-hint" class="text-xs font-medium text-slate-500">
+            Select A, B, C, or D for each question below.
+          </span>
+        </div>
+      </div>
+
+      <!-- Radio-Button Exam Form -->
+      <form id="exam-questions-form" onsubmit="event.preventDefault(); handleSubmitClick();" class="space-y-5">
+        <div id="exam-cards-container" class="space-y-5">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Bottom Exam Submit Bar -->
+        <div id="exam-bottom-submit" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Finished answering?</h3>
+            <p id="bottom-submit-sub" class="text-sm text-slate-600 mt-0.5">
+              0 of 0 questions answered.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button
+              type="button"
+              onclick="jumpToNextUnanswered()"
+              class="flex-1 sm:flex-initial px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
+            >
+              Review Unanswered
+            </button>
+            <button
+              type="submit"
+              class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-2xs active:scale-95 transition"
+            >
+              Submit &amp; Grade Exam
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 mt-12 no-print">
+    ISC2 Certified in Cybersecurity (CC) Exam Simulator &bull; Supports <code class="text-slate-700">./question-bank/manifest.json</code> &amp; custom JSON imports
+  </footer>
+
+  <!-- =========================================================
+       JSON BANK EDITOR, UPLOAD & MANIFEST HELPER DRAWER
+       ========================================================= -->
+  <div id="json-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end no-print">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl border-l border-slate-200 flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Question Bank Manager</span>
+          <h2 class="text-lg font-extrabold text-slate-900">Upload, Edit JSON &amp; Download Templates</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeJsonDrawer()"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition"
+          aria-label="Close drawer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <!-- Import Mode Selector: Replace vs Merge -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Import Mode</div>
+          <div class="flex flex-wrap gap-4 text-xs sm:text-sm font-semibold text-slate-800">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="import-mode-replace" type="radio" name="importMode" value="replace" checked class="accent-emerald-600" />
+              <span>Replace active bank</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="import-mode-merge" type="radio" name="importMode" value="merge" class="accent-emerald-600" />
+              <span>Merge / append into active bank</span>
+            </label>
+          </div>
+          <p class="text-xs text-slate-500">
+            Accepts a top-level array <code class="bg-slate-200 px-1 rounded">[{ id, domain, question, options: [4 strings], answer, explanation }]</code>, object options, or <code class="bg-slate-200 px-1 rounded">{ "questions": [...] }</code>.
+          </p>
+        </div>
+
+        <!-- Drag & Drop / File Input -->
+        <div
+          id="drawer-drop-zone"
+          ondragover="handleDrawerDragOver(event)"
+          ondragleave="handleDrawerDragLeave(event)"
+          ondrop="handleDrawerDrop(event)"
+          class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center bg-slate-50/70 transition"
+        >
+          <input
+            id="drawer-file-input"
+            type="file"
+            accept=".json,application/json"
+            onchange="handleDrawerFileSelect(event)"
+            class="hidden"
+          />
+          <p class="text-sm font-bold text-slate-800">
+            Drop a <code class="text-emerald-700">.json</code> file here, or
+            <button
+              type="button"
+              onclick="document.getElementById('drawer-file-input').click()"
+              class="text-emerald-700 underline hover:text-emerald-800 font-extrabold"
+            >
+              choose file
+            </button>
+          </p>
+        </div>
+
+        <!-- Helper Downloads for GitHub Pages / Manifest Setup -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="downloadSampleManifest()"
+            class="text-xs font-semibold px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition"
+          >
+            Download manifest.json Template
+          </button>
+          <button
+            type="button"
+            onclick="downloadActiveBankJson()"
+            class="text-xs font-semibold px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition"
+          >
+            Export Active Bank (.json)
+          </button>
+          <button
+            type="button"
+            onclick="restoreBuiltInStarterBank()"
+            class="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 transition"
+          >
+            Restore Starter Bank
+          </button>
+        </div>
+
+        <!-- JSON Textarea Editor -->
+        <div>
+          <label for="drawer-json-textarea" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+            JSON Editor
+          </label>
+          <textarea
+            id="drawer-json-textarea"
+            rows="13"
+            spellcheck="false"
+            class="w-full font-mono text-xs leading-relaxed p-4 rounded-2xl border border-slate-300 bg-slate-950 text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          ></textarea>
+        </div>
+
+        <!-- Error / Validation Banner -->
+        <div id="drawer-feedback" class="hidden p-3.5 rounded-xl text-xs font-semibold"></div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeJsonDrawer()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-white transition"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          onclick="applyJsonEditorContent()"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-2xs transition"
+        >
+          Validate &amp; Apply JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unanswered Warning Modal -->
+  <div id="unanswered-warning-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Unanswered Questions Remaining</h3>
+      <p id="unanswered-warning-copy" class="text-sm text-slate-600 mt-2">
+        Some questions have not been answered yet. Unanswered questions will be marked incorrect when graded.
+      </p>
+      <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="closeUnansweredWarningModal(); jumpToNextUnanswered();"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
+        >
+          Jump to Unanswered
+        </button>
+        <button
+          type="button"
+          onclick="closeUnansweredWarningModal(); finalizeExamGrading();"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition"
+        >
+          Submit &amp; Grade Anyway
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 no-print">
+    Notification
+  </div>
+
+  <script>
+    /**
+     * Default Manifest & Domain Layout for GitHub Pages:
+     * ./question-bank/manifest.json -> { domains: [{ name, weight, file }] }
+     */
+    const DEFAULT_MANIFEST_URL = './question-bank/manifest.json';
+
+    const OFFICIAL_CC_DOMAINS = [
+      {
+        name: 'Security Principles',
+        weight: 0.26,
+        file: './question-bank/security-principles.json'
+      },
+      {
+        name: 'Business Continuity, DR & Incident Response',
+        weight: 0.10,
+        file: './question-bank/bc-dr-incident-response.json'
+      },
+      {
+        name: 'Access Controls Concepts',
+        weight: 0.22,
+        file: './question-bank/access-controls.json'
+      },
+      {
+        name: 'Network Security',
+        weight: 0.24,
+        file: './question-bank/network-security.json'
+      },
+      {
+        name: 'Security Operations',
+        weight: 0.18,
+        file: './question-bank/security-operations.json'
+      }
+    ];
+
+    /**
+     * Built-in Starter Bank across all 5 ISC2 CC Domains (used when manifest is not yet present or opened via file://)
+     */
+    const BUILTIN_STARTER_QUESTIONS = [
+      {
+        id: 'sp-1',
+        domain: 'Security Principles',
+        question: 'A healthcare clinic encrypts patient records at rest and in transit and restricts access so unauthorized staff cannot view them. Which core security principle is primarily upheld?',
+        options: ['Availability', 'Confidentiality', 'Integrity', 'Non-repudiation'],
+        answer: 'B',
+        explanation: 'Confidentiality prevents unauthorized disclosure of sensitive data. Integrity guards against unauthorized alteration, and availability ensures timely access.'
+      },
+      {
+        id: 'sp-2',
+        domain: 'Security Principles',
+        question: 'A software vendor provides a cryptographic hash digest alongside an installer file so users can verify the download was not tampered with. Which pillar is protected?',
+        options: ['Confidentiality', 'Integrity', 'Non-repudiation', 'Identification'],
+        answer: 'B',
+        explanation: 'Cryptographic hashing detects unauthorized or accidental modifications to data, directly protecting integrity.'
+      },
+      {
+        id: 'sp-3',
+        domain: 'Security Principles',
+        question: 'A financial officer digitally signs a payment approval with a private key so they cannot credibly deny authorizing it later. Which concept is demonstrated?',
+        options: ['Authorization', 'Accounting', 'Non-repudiation', 'Least privilege'],
+        answer: 'C',
+        explanation: 'Non-repudiation provides verifiable proof of origin and authenticity so an individual cannot credibly repudiate an action.'
+      },
+      {
+        id: 'sp-4',
+        domain: 'Security Principles',
+        question: 'An organization buys a cyber insurance policy to shift financial breach costs to an insurer. Which risk treatment strategy is this?',
+        options: ['Risk avoidance', 'Risk mitigation', 'Risk transference', 'Risk acceptance'],
+        answer: 'C',
+        explanation: 'Risk transference shifts financial risk exposure to a third party such as an insurance carrier.'
+      },
+      {
+        id: 'sp-5',
+        domain: 'Security Principles',
+        question: 'Mandatory security awareness training and written acceptable-use rules belong to which security control category?',
+        options: ['Physical controls', 'Administrative controls', 'Technical controls', 'Preventive hardware'],
+        answer: 'B',
+        explanation: 'Administrative (managerial) controls establish policies, procedures, governance, and training to guide human behavior.'
+      },
+      {
+        id: 'bcdr-1',
+        domain: 'Business Continuity, DR & Incident Response',
+        question: 'During a Business Impact Analysis (BIA), which metric specifies the maximum tolerable downtime of a critical service after an outage?',
+        options: ['Recovery Point Objective (RPO)', 'Recovery Time Objective (RTO)', 'Mean Time to Detect (MTTD)', 'Annualized Loss Expectancy (ALE)'],
+        answer: 'B',
+        explanation: 'RTO defines the maximum acceptable duration of downtime before severe operational or financial impact occurs.'
+      },
+      {
+        id: 'bcdr-2',
+        domain: 'Business Continuity, DR & Incident Response',
+        question: 'A database is backed up every 4 hours, meaning the company accepts potentially losing up to 4 hours of data during recovery. Which metric does this describe?',
+        options: ['Recovery Time Objective (RTO)', 'Recovery Point Objective (RPO)', 'Maximum Tolerable Downtime (MTD)', 'Service Level Agreement (SLA)'],
+        answer: 'B',
+        explanation: 'RPO defines the maximum acceptable data loss measured backward in time, dictating backup frequency.'
+      },
+      {
+        id: 'bcdr-3',
+        domain: 'Business Continuity, DR & Incident Response',
+        question: 'A security analyst isolates a malware-infected workstation from the network to stop lateral spread. Which incident response phase is this?',
+        options: ['Preparation', 'Containment', 'Lessons Learned', 'Identification'],
+        answer: 'B',
+        explanation: 'Containment limits the blast radius and stops an active threat from spreading further across the network.'
+      },
+      {
+        id: 'bcdr-4',
+        domain: 'Business Continuity, DR & Incident Response',
+        question: 'Which plan focuses primarily on keeping critical business operations running during and after a major disruption?',
+        options: ['Business Continuity Plan (BCP)', 'Patch Management Plan', 'Acceptable Use Policy', 'Change Advisory Charter'],
+        answer: 'A',
+        explanation: 'A BCP ensures essential business functions continue during disruptions, whereas a DRP focuses specifically on restoring IT infrastructure.'
+      },
+      {
+        id: 'ac-1',
+        domain: 'Access Controls Concepts',
+        question: 'Granting a user only the minimum permissions strictly required to perform their assigned job duties enforces which principle?',
+        options: ['Separation of duties', 'Least privilege', 'Job rotation', 'Implicit trust'],
+        answer: 'B',
+        explanation: 'Least privilege restricts access to only what is necessary for a role, minimizing damage from compromise or mistake.'
+      },
+      {
+        id: 'ac-2',
+        domain: 'Access Controls Concepts',
+        question: 'Requiring one person to initiate a payment request and a separate person to approve it enforces which safeguard?',
+        options: ['Mandatory access control', 'Separation of duties', 'Privilege creep', 'Discretionary access control'],
+        answer: 'B',
+        explanation: 'Separation of duties divides critical tasks across multiple individuals so no single person can commit and conceal fraud alone.'
+      },
+      {
+        id: 'ac-3',
+        domain: 'Access Controls Concepts',
+        question: 'Logging in with a password and approving a push notification on a registered authenticator app is strong MFA because it combines:',
+        options: [
+          'Two different passwords from the same factor',
+          'Something you know and something you have',
+          'Something you are and somewhere you are',
+          'Physical locks and password complexity'
+        ],
+        answer: 'B',
+        explanation: 'True MFA combines two distinct factor categories: knowledge (password) and possession (authenticator app/device).'
+      },
+      {
+        id: 'ac-4',
+        domain: 'Access Controls Concepts',
+        question: 'When an employee transfers between departments and old permissions are left active alongside new ones, what risk occurs?',
+        options: ['Credential stuffing', 'Privilege creep', 'ARP spoofing', 'Session replay'],
+        answer: 'B',
+        explanation: 'Privilege creep happens when access rights accumulate over time across role changes without timely revocation.'
+      },
+      {
+        id: 'ac-5',
+        domain: 'Access Controls Concepts',
+        question: 'In the AAA framework, which component records user actions, timestamps, and resource access for auditing and accountability?',
+        options: ['Authentication', 'Authorization', 'Accounting', 'Attestation'],
+        answer: 'C',
+        explanation: 'Accounting logs user activity after authentication and authorization to support audits and forensic investigations.'
+      },
+      {
+        id: 'ns-1',
+        domain: 'Network Security',
+        question: 'Which OSI model layer is responsible for logical IP addressing and routing packets across interconnected networks?',
+        options: ['Layer 2 (Data Link)', 'Layer 3 (Network)', 'Layer 4 (Transport)', 'Layer 7 (Application)'],
+        answer: 'B',
+        explanation: 'Layer 3 (Network) handles logical addressing (IPv4/IPv6) and packet routing between networks.'
+      },
+      {
+        id: 'ns-2',
+        domain: 'Network Security',
+        question: 'Which transport protocol establishes a connection and provides reliable, ordered delivery with acknowledgment and retransmission?',
+        options: ['UDP', 'TCP', 'ICMP', 'DHCP'],
+        answer: 'B',
+        explanation: 'TCP is connection-oriented and guarantees reliable, ordered delivery, whereas UDP is connectionless and best-effort.'
+      },
+      {
+        id: 'ns-3',
+        domain: 'Network Security',
+        question: 'Which protocol should be used instead of Telnet to encrypt remote command-line sessions?',
+        options: ['SSH', 'HTTP', 'FTP', 'SNMPv1'],
+        answer: 'A',
+        explanation: 'SSH encrypts remote terminal traffic (TCP port 22), avoiding the cleartext exposure of Telnet (TCP port 23).'
+      },
+      {
+        id: 'ns-4',
+        domain: 'Network Security',
+        question: 'Where are public-facing servers placed to isolate them from internal databases if a public host is compromised?',
+        options: ['Screened subnet (DMZ)', 'Loopback interface', 'Unsegmented guest LAN', 'Boot partition'],
+        answer: 'A',
+        explanation: 'A screened subnet (DMZ) isolates external-facing services from the internal trusted network.'
+      },
+      {
+        id: 'so-1',
+        domain: 'Security Operations',
+        question: 'Which cryptographic approach uses the same shared secret key for encryption and decryption and excels at bulk data encryption speed?',
+        options: ['Symmetric encryption', 'Asymmetric encryption', 'One-way hashing', 'Digital signature verification'],
+        answer: 'A',
+        explanation: 'Symmetric encryption uses a single shared secret key and is much faster than asymmetric cryptography for large data volumes.'
+      },
+      {
+        id: 'so-2',
+        domain: 'Security Operations',
+        question: 'Which centralized platform aggregates logs across firewalls, endpoints, and identity systems to correlate events and raise alerts?',
+        options: ['SIEM', 'UPS', 'Optical drive', 'Patch cable'],
+        answer: 'A',
+        explanation: 'A SIEM collects, normalizes, and correlates log events across infrastructure to detect threats and aid incident response.'
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      bankQuestions: [],            // All loaded questions across domains
+      domainWeights: {},            // { [domainName]: number }
+      selectedDomains: new Set(),   // Domains selected on Setup screen
+      questionCountMode: 20,        // number or 'all'
+      customQuestionCount: 20,      // numeric count input
+      randomizeQuestions: true,
+      shuffleChoices: false,
+      timerEnabled: true,
+      timerMinutes: 60,
+
+      // Active Session State
+      view: 'setup',                // 'setup' | 'exam'
+      sessionQuestions: [],         // Questions dealt for current exam attempt
+      userAnswers: {},              // { [qId]: 'A' | 'B' | 'C' | 'D' }
+      flaggedIds: new Set(),        // Set of qId
+      submitted: false,
+      reviewFilter: 'all',          // 'all' | 'wrong' | 'unanswered' | 'flagged'
+
+      // Timer Runtime State
+      secondsLeft: 3600,
+      initialSeconds: 3600,
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    /**
+     * App Initialization
+     */
+    window.onload = async function () {
+      try {
+        await initializeQuestionBank();
+      } catch (err) {
+        console.error('Initialization error:', err);
+        useStarterBank('Starter bank loaded after unexpected initialization error.', 'warning');
+      }
+    };
+
+    /**
+     * Attempt to load ./question-bank/manifest.json and domain JSON files; fall back cleanly to starter bank
+     */
+    async function initializeQuestionBank() {
+      // Populate weights from official defaults first
+      OFFICIAL_CC_DOMAINS.forEach(d => {
+        state.domainWeights[d.name] = d.weight;
+      });
+
+      await loadManifestBank(false);
+    }
+
+    async function loadManifestBank(showFeedbackToast) {
+      const isFileProtocol = window.location.protocol === 'file:';
+      if (isFileProtocol) {
+        useStarterBank(
+          'Opened locally via file:// — browser security restricts fetching local JSON folders automatically. Using the built-in starter bank across all 5 CC domains, or click "Upload Custom JSON" anytime.',
+          'info',
+          'Local file:// Mode (Starter Bank)'
+        );
+        if (showFeedbackToast) showToast('Using starter bank in local file:// mode.');
+        return;
+      }
+
+      try {
+        const manifestRes = await fetch(DEFAULT_MANIFEST_URL, { cache: 'no-store' });
+        if (!manifestRes.ok) {
+          throw new Error(`Manifest request returned HTTP ${manifestRes.status}`);
+        }
+        const manifestData = await manifestRes.json();
+        if (!manifestData || !Array.isArray(manifestData.domains) || manifestData.domains.length === 0) {
+          throw new Error('manifest.json must contain a non-empty "domains" array.');
+        }
+
+        const collected = [];
+        const loadedFiles = [];
+        const failedFiles = [];
+
+        for (const domEntry of manifestData.domains) {
+          if (!domEntry || !domEntry.file) continue;
+          const domName = domEntry.name || 'General CC Domain';
+          if (typeof domEntry.weight === 'number') {
+            state.domainWeights[domName] = domEntry.weight;
+          }
+
+          try {
+            const qRes = await fetch(domEntry.file, { cache: 'no-store' });
+            if (!qRes.ok) {
+              throw new Error(`HTTP ${qRes.status}`);
+            }
+            const rawJson = await qRes.json();
+            const normalized = normalizeQuestionInput(rawJson, domName);
+            collected.push(...normalized);
+            loadedFiles.push(domEntry.file);
+          } catch (fileErr) {
+            failedFiles.push(`${domEntry.file} (${fileErr.message})`);
+          }
+        }
+
+        if (collected.length === 0) {
+          throw new Error(failedFiles.length > 0 ? failedFiles.join('; ') : 'No questions found in manifest domain files.');
+        }
+
+        setBankQuestions(collected);
+        if (failedFiles.length > 0) {
+          updateStatusBanner(
+            'Partial Domain Bank Loaded from Manifest',
+            `Loaded ${loadedFiles.length} domain file(s) (${collected.length} questions). Could not fetch: ${failedFiles.join(', ')}.`,
+            'warning',
+            'Manifest Partial'
+          );
+        } else {
+          updateStatusBanner(
+            'Domain Question Bank Loaded via Manifest',
+            `Loaded ${collected.length} questions across ${getDistinctDomains(collected).length} domain file(s) from ./question-bank/manifest.json.`,
+            'success',
+            'Manifest Active'
+          );
+        }
+
+        if (showFeedbackToast) {
+          showToast(`Loaded ${collected.length} questions from manifest.`);
+        }
+      } catch (err) {
+        useStarterBank(
+          `Could not load ./question-bank/manifest.json (${err.message}). Using the built-in starter bank across all 5 CC domains—you can upload custom JSON or add ./question-bank/manifest.json on GitHub Pages anytime.`,
+          'info',
+          'Starter Bank Active'
+        );
+        if (showFeedbackToast) {
+          showToast('Manifest not found; keeping starter bank active.');
+        }
+      }
+    }
+
+    function useStarterBank(detailMsg, tone = 'info', pillText = 'Starter Bank') {
+      setBankQuestions(BUILTIN_STARTER_QUESTIONS);
+      updateStatusBanner(
+        'Built-in Starter Question Bank Active',
+        detailMsg,
+        tone,
+        pillText
+      );
+    }
+
+    function updateStatusBanner(title, detail, tone, pill) {
+      document.getElementById('status-banner-title').textContent = title;
+      document.getElementById('status-banner-detail').textContent = detail;
+      document.getElementById('status-source-pill').textContent = pill;
+
+      const icon = document.getElementById('status-icon-badge');
+      if (tone === 'success') {
+        icon.className = 'mt-0.5 w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 font-bold text-sm';
+        icon.textContent = '✓';
+      } else if (tone === 'warning') {
+        icon.className = 'mt-0.5 w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 font-bold text-sm';
+        icon.textContent = '!';
+      } else {
+        icon.className = 'mt-0.5 w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center flex-shrink-0 font-bold text-sm';
+        icon.textContent = 'i';
+      }
+    }
+
+    /**
+     * Flexible Schema Normalizer:
+     * Supports:
+     * - Top-level array [{ id, domain, question, options: [4 strings], answer: "A"|"B"|"C"|"D" or 0-3, explanation }]
+     * - Object options { A: "...", B: "...", C: "...", D: "..." }
+     * - Wrapped { questions: [...] } or { items: [...] }
+     */
+    function normalizeQuestionInput(rawData, fallbackDomain = 'General CC Domain') {
+      let arr = rawData;
+      if (!Array.isArray(arr) && rawData && typeof rawData === 'object') {
+        if (Array.isArray(rawData.questions)) arr = rawData.questions;
+        else if (Array.isArray(rawData.items)) arr = rawData.items;
+      }
+
+      if (!Array.isArray(arr) || arr.length === 0) {
+        throw new Error('JSON must contain a non-empty array of question objects (or { "questions": [...] }).');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      return arr.map((q, idx) => {
+        if (!q || typeof q !== 'object') {
+          throw new Error(`Entry #${idx + 1} must be a JSON object.`);
+        }
+
+        const prompt = typeof q.question === 'string'
+          ? q.question.trim()
+          : (typeof q.prompt === 'string' ? q.prompt.trim() : '');
+        if (!prompt) {
+          throw new Error(`Question #${idx + 1} is missing non-empty "question" text.`);
+        }
+
+        // Parse 4 options from array or A-D object
+        let fourOptions = null;
+        if (Array.isArray(q.options)) {
+          if (q.options.length !== 4 || q.options.some(opt => typeof opt !== 'string' || !opt.trim())) {
+            throw new Error(`Question #${idx + 1} "options" array must contain 4 non-empty strings.`);
+          }
+          fourOptions = q.options.map(opt => opt.trim());
+        } else if (q.options && typeof q.options === 'object') {
+          const vals = letters.map(l => q.options[l] ?? q.options[l.toLowerCase()]);
+          if (vals.some(v => typeof v !== 'string' || !v.trim())) {
+            throw new Error(`Question #${idx + 1} "options" object must provide non-empty A, B, C, and D strings.`);
+          }
+          fourOptions = vals.map(v => v.trim());
+        } else {
+          throw new Error(`Question #${idx + 1} is missing "options" (4 strings).`);
+        }
+
+        // Parse correct answer ("A"-"D" or 0-3 index or matching option string)
+        let answerLetter = null;
+        const rawAns = q.answer !== undefined ? q.answer : q.correct;
+
+        if (typeof rawAns === 'number' && Number.isInteger(rawAns) && rawAns >= 0 && rawAns <= 3) {
+          answerLetter = letters[rawAns];
+        } else if (typeof rawAns === 'string') {
+          const trimmed = rawAns.trim();
+          const upper = trimmed.toUpperCase();
+          if (letters.includes(upper)) {
+            answerLetter = upper;
+          } else if (['0', '1', '2', '3'].includes(upper)) {
+            answerLetter = letters[Number(upper)];
+          } else {
+            const matchIdx = fourOptions.findIndex(o => o.toLowerCase() === trimmed.toLowerCase());
+            if (matchIdx !== -1) answerLetter = letters[matchIdx];
+          }
+        }
+
+        if (!answerLetter) {
+          throw new Error(`Question #${idx + 1} has invalid "answer" (${JSON.stringify(rawAns)}). Use "A"–"D" or 0–3.`);
+        }
+
+        const domainName = typeof q.domain === 'string' && q.domain.trim()
+          ? q.domain.trim()
+          : fallbackDomain;
+
+        const explanation = typeof q.explanation === 'string' && q.explanation.trim()
+          ? q.explanation.trim()
+          : 'No detailed explanation provided for this item.';
+
+        const uniqueId = (q.id !== undefined && q.id !== null && String(q.id).trim() !== '')
+          ? `${domainName}::${q.id}::${idx}`
+          : `${domainName}::q-${idx + 1}`;
+
+        return {
+          id: uniqueId,
+          rawId: q.id ?? idx + 1,
+          domain: domainName,
+          question: prompt,
+          options: fourOptions,
+          optionMap: {
+            A: fourOptions[0],
+            B: fourOptions[1],
+            C: fourOptions[2],
+            D: fourOptions[3]
+          },
+          correct: answerLetter,
+          explanation
+        };
+      });
+    }
+
+    function setBankQuestions(questions) {
+      state.bankQuestions = questions;
+      const domains = getDistinctDomains(questions);
+      state.selectedDomains = new Set(domains);
+      updateHeaderPoolStats();
+      renderDomainCheckboxes();
+      syncCountBoundsAndDisplay();
+    }
+
+    function getDistinctDomains(qList = state.bankQuestions) {
+      const seen = new Set();
+      const order = [];
+      OFFICIAL_CC_DOMAINS.forEach(d => {
+        if (qList.some(q => q.domain === d.name) && !seen.has(d.name)) {
+          seen.add(d.name);
+          order.push(d.name);
+        }
+      });
+      qList.forEach(q => {
+        if (!seen.has(q.domain)) {
+          seen.add(q.domain);
+          order.push(q.domain);
+        }
+      });
+      return order;
+    }
+
+    function updateHeaderPoolStats() {
+      document.getElementById('header-pool-count').textContent = state.bankQuestions.length;
+      document.getElementById('header-domain-count').textContent = getDistinctDomains().length;
+    }
+
+    /**
+     * Render Setup Screen Domain Checkboxes
+     */
+    function renderDomainCheckboxes() {
+      const listEl = document.getElementById('domain-checkbox-list');
+      const domains = getDistinctDomains();
+
+      if (domains.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-slate-500">No domains available. Upload a JSON question bank to begin.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = domains.map(dom => {
+        const count = state.bankQuestions.filter(q => q.domain === dom).length;
+        const checked = state.selectedDomains.has(dom);
+        const weight = state.domainWeights[dom];
+        const weightTag = typeof weight === 'number'
+          ? `<span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${Math.round(weight * 100)}% exam weight</span>`
+          : '';
+
+        return `
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition cursor-pointer ${
+            checked ? 'border-emerald-500 bg-emerald-50/40' : 'border-slate-200 bg-white hover:bg-slate-50'
+          }">
+            <div class="flex items-center gap-3">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleDomainSelection('${encodeURIComponent(dom)}', this.checked)"
+                class="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+              />
+              <div>
+                <div class="text-sm font-bold text-slate-900">${escapeHtml(dom)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${count} question${count === 1 ? '' : 's'} available</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              ${weightTag}
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 text-white">${count}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleDomainSelection(encodedDom, isChecked) {
+      const dom = decodeURIComponent(encodedDom);
+      if (isChecked) {
+        state.selectedDomains.add(dom);
+      } else {
+        state.selectedDomains.delete(dom);
+      }
+      document.getElementById('domain-selection-warning').classList.add('hidden');
+      renderDomainCheckboxes();
+      syncCountBoundsAndDisplay();
+    }
+
+    function setAllDomainsSelected(selectAll) {
+      const domains = getDistinctDomains();
+      if (selectAll) {
+        state.selectedDomains = new Set(domains);
+      } else {
+        state.selectedDomains.clear();
+      }
+      document.getElementById('domain-selection-warning').classList.add('hidden');
+      renderDomainCheckboxes();
+      syncCountBoundsAndDisplay();
+    }
+
+    function getPoolForSelectedDomains() {
+      return state.bankQuestions.filter(q => state.selectedDomains.has(q.domain));
+    }
+
+    function applyQuestionPreset(presetVal) {
+      state.questionCountMode = presetVal;
+      const available = getPoolForSelectedDomains().length;
+      const inputEl = document.getElementById('custom-question-count');
+
+      if (presetVal === 'all') {
+        inputEl.value = available > 0 ? available : 1;
+        state.customQuestionCount = available > 0 ? available : 1;
+      } else {
+        const num = Number(presetVal);
+        inputEl.value = num;
+        state.customQuestionCount = num;
+      }
+      syncCountBoundsAndDisplay();
+    }
+
+    function handleCustomCountInput(val) {
+      state.questionCountMode = 'custom';
+      const parsed = parseInt(val, 10);
+      state.customQuestionCount = Number.isNaN(parsed) ? 1 : Math.max(1, parsed);
+      syncCountBoundsAndDisplay();
+    }
+
+    function syncCountBoundsAndDisplay() {
+      const available = getPoolForSelectedDomains().length;
+      document.getElementById('available-in-selected-count').textContent = available;
+
+      const inputEl = document.getElementById('custom-question-count');
+      inputEl.max = Math.max(1, available);
+
+      let effectiveCount = 0;
+      if (available === 0) {
+        effectiveCount = 0;
+      } else if (state.questionCountMode === 'all') {
+        effectiveCount = available;
+        inputEl.value = available;
+      } else {
+        const desired = Number(inputEl.value) || state.customQuestionCount || 1;
+        effectiveCount = Math.min(Math.max(1, desired), available);
+      }
+
+      const hintEl = document.getElementById('clamped-count-hint');
+      if (available === 0) {
+        hintEl.textContent = 'Select at least one domain with questions.';
+      } else if (effectiveCount < (Number(inputEl.value) || 0)) {
+        hintEl.textContent = `Capped at ${effectiveCount} (maximum available in selected domains).`;
+      } else {
+        hintEl.textContent = `This session will deal ${effectiveCount} of ${available} available question${available === 1 ? '' : 's'}.`;
+      }
+
+      // Highlight active preset button if matching
+      document.querySelectorAll('.q-preset-btn').forEach(btn => {
+        const p = btn.getAttribute('data-preset');
+        const isMatch = (state.questionCountMode === 'all' && p === 'all') ||
+                        (state.questionCountMode !== 'all' && Number(p) === effectiveCount && p !== 'all');
+        if (isMatch) {
+          btn.className = 'q-preset-btn py-2 px-2.5 rounded-xl border border-slate-900 bg-slate-900 text-white text-xs font-bold transition';
+        } else {
+          btn.className = 'q-preset-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition';
+        }
+      });
+    }
+
+    function toggleTimerDurationInput() {
+      const enabled = document.getElementById('opt-timer-enabled').checked;
+      document.getElementById('timer-duration-row').classList.toggle('opacity-50', !enabled);
+      document.getElementById('opt-timer-minutes').disabled = !enabled;
+    }
+
+    function setScaledTimerMinutes() {
+      const available = getPoolForSelectedDomains().length;
+      const desired = state.questionCountMode === 'all'
+        ? available
+        : Math.min(Math.max(1, Number(document.getElementById('custom-question-count').value) || 20), Math.max(1, available));
+      const scaled = Math.max(5, Math.round(desired * 1.2));
+      document.getElementById('opt-timer-minutes').value = scaled;
+      showToast(`Timer auto-scaled to ${scaled} minutes.`);
+    }
+
+    /**
+     * Start Exam Session with Random Sampling & Optional Choice Shuffling
+     */
+    function startExamSession() {
+      const pool = getPoolForSelectedDomains();
+      if (state.selectedDomains.size === 0 || pool.length === 0) {
+        document.getElementById('domain-selection-warning').classList.remove('hidden');
+        return;
+      }
+
+      const randomizeQ = document.getElementById('opt-randomize-questions').checked;
+      const shuffleOpts = document.getElementById('opt-shuffle-choices').checked;
+      const timerOn = document.getElementById('opt-timer-enabled').checked;
+      const mins = Math.max(1, Math.min(240, parseInt(document.getElementById('opt-timer-minutes').value, 10) || 60));
+
+      let countToDeal = state.questionCountMode === 'all'
+        ? pool.length
+        : Math.min(Math.max(1, parseInt(document.getElementById('custom-question-count').value, 10) || 20), pool.length);
+
+      let workingPool = [...pool];
+      if (randomizeQ) {
+        workingPool = shuffleArray(workingPool);
+      }
+      const chosen = workingPool.slice(0, countToDeal);
+
+      // Build session questions (optionally shuffling A/B/C/D while remapping correct letter)
+      const letters = ['A', 'B', 'C', 'D'];
+      state.sessionQuestions = chosen.map(q => {
+        if (!shuffleOpts) {
+          return {
+            ...q,
+            renderedOptions: { ...q.optionMap },
+            renderedCorrect: q.correct
+          };
+        }
+
+        const originalCorrectText = q.optionMap[q.correct];
+        const shuffledTexts = shuffleArray([...q.options]);
+        const newMap = {
+          A: shuffledTexts[0],
+          B: shuffledTexts[1],
+          C: shuffledTexts[2],
+          D: shuffledTexts[3]
+        };
+        const newCorrectIdx = shuffledTexts.findIndex(txt => txt === originalCorrectText);
+        return {
+          ...q,
+          renderedOptions: newMap,
+          renderedCorrect: letters[newCorrectIdx] || 'A'
+        };
+      });
+
+      state.userAnswers = {};
+      state.flaggedIds.clear();
+      state.submitted = false;
+      state.reviewFilter = 'all';
+      state.view = 'exam';
+
+      // Configure Timer
+      clearInterval(state.timerInterval);
+      state.timerEnabled = timerOn;
+      state.timerMinutes = mins;
+      state.initialSeconds = mins * 60;
+      state.secondsLeft = mins * 60;
+      state.timerRunning = timerOn;
+
+      const timerPill = document.getElementById('header-timer-pill');
+      if (timerOn) {
+        timerPill.classList.remove('hidden');
+        timerPill.classList.add('flex');
+        document.getElementById('header-timer-toggle').textContent = 'Pause';
+        document.getElementById('header-timer-toggle').disabled = false;
+        renderExamTimer();
+        state.timerInterval = setInterval(() => {
+          if (state.timerRunning && state.secondsLeft > 0) {
+            state.secondsLeft--;
+            renderExamTimer();
+          } else if (state.secondsLeft <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            showToast('Time is up! You can submit your exam now.');
+          }
+        }, 1000);
+      } else {
+        timerPill.classList.add('hidden');
+        timerPill.classList.remove('flex');
+      }
+
+      // Switch to Exam View
+      document.getElementById('setup-view').classList.add('hidden');
+      document.getElementById('exam-view').classList.remove('hidden');
+      document.getElementById('results-panel').classList.add('hidden');
+      document.getElementById('exam-bottom-submit').classList.remove('hidden');
+      document.getElementById('exam-header-controls').classList.remove('hidden');
+      document.getElementById('exam-header-controls').classList.add('flex');
+      document.getElementById('exam-progress-track').classList.remove('hidden');
+      document.getElementById('header-jump-btn').classList.remove('hidden');
+      document.getElementById('header-jump-btn').classList.add('md:inline-flex');
+      document.getElementById('header-submit-btn').textContent = 'Submit & Grade Exam';
+      document.getElementById('header-view-badge').textContent = 'Exam in Progress';
+      document.getElementById('exam-state-hint').textContent = 'Select A, B, C, or D for each question below. Answers stay hidden until submission.';
+
+      updateSessionCounters();
+      renderExamQuestionCards();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToSetup() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.view = 'setup';
+      state.submitted = false;
+
+      document.getElementById('exam-view').classList.add('hidden');
+      document.getElementById('setup-view').classList.remove('hidden');
+      document.getElementById('exam-header-controls').classList.add('hidden');
+      document.getElementById('exam-header-controls').classList.remove('flex');
+      document.getElementById('exam-progress-track').classList.add('hidden');
+      document.getElementById('header-view-badge').textContent = 'Session Setup';
+
+      updateHeaderPoolStats();
+      renderDomainCheckboxes();
+      syncCountBoundsAndDisplay();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTimerPause() {
+      if (!state.timerEnabled || state.submitted) return;
+      const btn = document.getElementById('header-timer-toggle');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Resume';
+      } else {
+        state.timerRunning = true;
+        btn.textContent = 'Pause';
+        state.timerInterval = setInterval(() => {
+          if (state.timerRunning && state.secondsLeft > 0) {
+            state.secondsLeft--;
+            renderExamTimer();
+          }
+        }, 1000);
+      }
+    }
+
+    function renderExamTimer() {
+      const m = Math.floor(state.secondsLeft / 60);
+      const s = state.secondsLeft % 60;
+      const textEl = document.getElementById('header-timer-text');
+      textEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (state.secondsLeft <= 180) {
+        textEl.classList.add('text-rose-600');
+        textEl.classList.remove('text-slate-800');
+      } else {
+        textEl.classList.remove('text-rose-600');
+        textEl.classList.add('text-slate-800');
+      }
+    }
+
+    /**
+     * Render Exam Questions (Radio Buttons & Post-Grade Explanations)
+     */
+    function renderExamQuestionCards() {
+      const container = document.getElementById('exam-cards-container');
+      const totalInSession = state.sessionQuestions.length;
+
+      const listToRender = state.sessionQuestions
+        .map((q, idx) => ({ q, qNum: idx + 1 }))
+        .filter(({ q }) => {
+          if (!state.submitted) return true;
+          const chosen = state.userAnswers[q.id] || null;
+          const isCorrect = chosen === q.renderedCorrect;
+          if (state.reviewFilter === 'wrong') return !isCorrect;
+          if (state.reviewFilter === 'unanswered') return !chosen;
+          if (state.reviewFilter === 'flagged') return state.flaggedIds.has(q.id);
+          return true;
+        });
+
+      if (listToRender.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-base font-bold text-slate-800">No questions match this filter.</p>
+            <p class="text-sm text-slate-500 mt-1">Choose another review filter above to inspect more questions.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = listToRender.map(({ q, qNum }) => {
+        const selected = state.userAnswers[q.id] || null;
+        const flagged = state.flaggedIds.has(q.id);
+        const isCorrect = state.submitted && selected === q.renderedCorrect;
+
+        let cardBorder = 'border-slate-200';
+        if (state.submitted) {
+          cardBorder = isCorrect
+            ? 'border-emerald-300 ring-1 ring-emerald-200'
+            : 'border-rose-300 ring-1 ring-rose-200';
+        } else if (flagged) {
+          cardBorder = 'border-amber-300';
+        }
+
+        let outcomeBadge = '';
+        if (state.submitted) {
+          if (isCorrect) {
+            outcomeBadge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Correct</span>`;
+          } else if (!selected) {
+            outcomeBadge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">Unanswered</span>`;
+          } else {
+            outcomeBadge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">Wrong</span>`;
+          }
+        }
+
+        const optionsHtml = letters.map(letter => {
+          const isChecked = selected === letter;
+          const isRight = q.renderedCorrect === letter;
+
+          let labelCls = 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 cursor-pointer';
+          let circleCls = 'border-slate-300 bg-white text-slate-700';
+          let tagHtml = '';
+
+          if (!state.submitted) {
+            if (isChecked) {
+              labelCls = 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600 cursor-pointer';
+              circleCls = 'border-emerald-600 bg-emerald-600 text-white';
+            }
+          } else {
+            labelCls = 'border-slate-200 bg-slate-50/60 opacity-80 cursor-default';
+            if (isRight) {
+              labelCls = 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600 opacity-100 cursor-default';
+              circleCls = 'border-emerald-600 bg-emerald-600 text-white';
+              tagHtml = `<span class="ml-auto text-xs font-bold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-md whitespace-nowrap">Correct</span>`;
+            } else if (isChecked && !isRight) {
+              labelCls = 'border-rose-500 bg-rose-50 ring-1 ring-rose-500 opacity-100 cursor-default';
+              circleCls = 'border-rose-600 bg-rose-600 text-white';
+              tagHtml = `<span class="ml-auto text-xs font-bold text-rose-800 bg-rose-200/80 px-2 py-0.5 rounded-md whitespace-nowrap">Your Choice</span>`;
+            }
+          }
+
+          const domSafeId = encodeURIComponent(q.id);
+          return `
+            <label class="flex items-start sm:items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border transition select-none ${labelCls}">
+              <input
+                type="radio"
+                name="exam_q_${domSafeId}"
+                value="${letter}"
+                ${isChecked ? 'checked' : ''}
+                ${state.submitted ? 'disabled' : ''}
+                onchange="selectExamOption('${domSafeId}', '${letter}')"
+                class="sr-only"
+              />
+              <span class="w-7 h-7 rounded-full border-2 flex-shrink-0 flex items-center justify-center text-xs font-bold transition ${circleCls}">
+                ${letter}
+              </span>
+              <span class="text-sm sm:text-[15px] text-slate-800 font-medium leading-snug">
+                ${escapeHtml(q.renderedOptions[letter])}
+              </span>
+              ${tagHtml}
+            </label>
+          `;
+        }).join('');
+
+        const explanationHtml = state.submitted ? `
+          <div class="mt-4 p-4 rounded-xl bg-slate-900 text-slate-100 text-sm leading-relaxed border border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
+              <span>Explanation &bull; Correct: ${q.renderedCorrect} (${escapeHtml(q.renderedOptions[q.renderedCorrect])})</span>
+              <span class="text-slate-400">Answered: ${selected ? `${selected} (${escapeHtml(q.renderedOptions[selected])})` : 'Unanswered'}</span>
+            </div>
+            <p class="text-slate-200 mt-1">${escapeHtml(q.explanation)}</p>
+          </div>
+        ` : '';
+
+        return `
+          <article id="exam-card-${encodeURIComponent(q.id)}" class="bg-white rounded-2xl border ${cardBorder} shadow-2xs p-5 sm:p-6 transition scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                  Question ${qNum} of ${totalInSession}
+                </span>
+                <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  ${escapeHtml(q.domain)}
+                </span>
+                ${outcomeBadge}
+              </div>
+
+              <button
+                type="button"
+                onclick="toggleQuestionFlag('${encodeURIComponent(q.id)}')"
+                class="no-print inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition ${
+                  flagged
+                    ? 'bg-amber-50 text-amber-800 border-amber-300'
+                    : 'bg-white text-slate-500 border-slate-200 hover:text-slate-800 hover:bg-slate-50'
+                }"
+              >
+                <svg class="w-3.5 h-3.5 ${flagged ? 'fill-amber-500 text-amber-600' : 'fill-none'}" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span>${flagged ? 'Flagged' : 'Flag'}</span>
+              </button>
+            </div>
+
+            <h2 class="text-base sm:text-[17px] font-semibold text-slate-900 leading-relaxed mb-4">
+              ${escapeHtml(q.question)}
+            </h2>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explanationHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectExamOption(encodedId, letter) {
+      if (state.submitted) return;
+      const qId = decodeURIComponent(encodedId);
+      state.userAnswers[qId] = letter;
+      updateSessionCounters();
+      renderExamQuestionCards();
+    }
+
+    function toggleQuestionFlag(encodedId) {
+      const qId = decodeURIComponent(encodedId);
+      if (state.flaggedIds.has(qId)) {
+        state.flaggedIds.delete(qId);
+      } else {
+        state.flaggedIds.add(qId);
+      }
+      updateSessionCounters();
+      renderExamQuestionCards();
+    }
+
+    function updateSessionCounters() {
+      const total = state.sessionQuestions.length;
+      const answered = state.sessionQuestions.filter(q => Boolean(state.userAnswers[q.id])).length;
+      const flagged = state.flaggedIds.size;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('header-progress-summary').innerHTML =
+        `Answered: <span class="text-emerald-700 font-bold">${answered}</span> / <span class="font-bold">${total}</span> <span class="mx-1.5 text-slate-300">|</span> Flagged: <span class="text-amber-600 font-bold">${flagged}</span>`;
+      document.getElementById('exam-progress-fill').style.width = `${pct}%`;
+      document.getElementById('session-q-total').textContent = total;
+      document.getElementById('session-answered-stat').textContent = answered;
+      document.getElementById('session-flagged-stat').textContent = flagged;
+      document.getElementById('bottom-submit-sub').textContent = `${answered} of ${total} questions answered (${pct}%).`;
+    }
+
+    function jumpToNextUnanswered() {
+      const nextQ = state.sessionQuestions.find(q => !state.userAnswers[q.id]);
+      if (!nextQ) {
+        showToast('All questions in this session are answered!');
+        return;
+      }
+
+      if (state.submitted && state.reviewFilter !== 'all') {
+        setReviewFilter('all');
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(`exam-card-${encodeURIComponent(nextQ.id)}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-amber-400');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 1400);
+        }
+      }, 50);
+    }
+
+    /**
+     * Submit & Grade Exam Flow
+     */
+    function handleSubmitClick() {
+      if (state.submitted) {
+        document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const total = state.sessionQuestions.length;
+      const answered = state.sessionQuestions.filter(q => Boolean(state.userAnswers[q.id])).length;
+      const unanswered = total - answered;
+
+      if (unanswered > 0) {
+        document.getElementById('unanswered-warning-copy').textContent =
+          `You have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'} remaining. Unanswered items will be counted as incorrect when graded.`;
+        const modal = document.getElementById('unanswered-warning-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        finalizeExamGrading();
+      }
+    }
+
+    function closeUnansweredWarningModal() {
+      const modal = document.getElementById('unanswered-warning-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finalizeExamGrading() {
+      state.submitted = true;
+      state.reviewFilter = 'all';
+
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      document.getElementById('header-timer-toggle').disabled = true;
+      document.getElementById('header-submit-btn').textContent = 'View Score';
+      document.getElementById('header-jump-btn').classList.add('hidden');
+      document.getElementById('header-jump-btn').classList.remove('md:inline-flex');
+      document.getElementById('exam-bottom-submit').classList.add('hidden');
+      document.getElementById('header-view-badge').textContent = 'Graded Results';
+      document.getElementById('exam-state-hint').textContent = 'Review explanations below or extract missed questions for targeted study.';
+
+      const total = state.sessionQuestions.length;
+      const correctCount = state.sessionQuestions.filter(q => state.userAnswers[q.id] === q.renderedCorrect).length;
+      const wrongOrUnanswered = total - correctCount;
+      const unansweredCount = state.sessionQuestions.filter(q => !state.userAnswers[q.id]).length;
+      const answeredCount = total - unansweredCount;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const meetsBenchmark = pct >= 70;
+
+      document.getElementById('score-fraction-display').textContent = `${correctCount} / ${total}`;
+      document.getElementById('score-pct-display').textContent = `(${pct}%)`;
+      document.getElementById('wrong-total-display').textContent = wrongOrUnanswered;
+      document.getElementById('correct-total-display').textContent = `${correctCount} correct`;
+      document.getElementById('answered-summary-display').textContent = `${answeredCount} / ${total} Answered`;
+
+      if (state.timerEnabled) {
+        const spent = Math.max(0, state.initialSeconds - state.secondsLeft);
+        const m = Math.floor(spent / 60);
+        const s = spent % 60;
+        document.getElementById('time-summary-display').textContent = `Elapsed: ${m}m ${s}s (of ${state.timerMinutes}m)`;
+      } else {
+        document.getElementById('time-summary-display').textContent = 'Timer disabled';
+      }
+
+      const statusPill = document.getElementById('result-status-pill');
+      if (meetsBenchmark) {
+        statusPill.textContent = `PASS (${pct}% >= 70%)`;
+        statusPill.className = 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wide bg-emerald-500 text-slate-950';
+      } else {
+        statusPill.textContent = `BELOW 70% (${pct}%)`;
+        statusPill.className = 'px-3.5 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wide bg-amber-400 text-slate-950';
+      }
+
+      const standingLabel = document.getElementById('readiness-standing-label');
+      const standingSub = document.getElementById('readiness-standing-sub');
+      if (pct >= 85) {
+        standingLabel.textContent = 'Strong Exam Readiness';
+        standingLabel.className = 'mt-2 text-lg font-extrabold text-emerald-700';
+        standingSub.textContent = '85%+ accuracy. Polish any isolated missed questions.';
+      } else if (pct >= 70) {
+        standingLabel.textContent = 'At 70% Passing Bar';
+        standingLabel.className = 'mt-2 text-lg font-extrabold text-amber-700';
+        standingSub.textContent = 'Meets 70% benchmark; extract wrong answers to widen margin.';
+      } else {
+        standingLabel.textContent = 'Needs Focused Review';
+        standingLabel.className = 'mt-2 text-lg font-extrabold text-rose-700';
+        standingSub.textContent = 'Below 70%; extract wrong answers below for targeted drills.';
+      }
+
+      // Per-domain table within this session
+      const sessionDomains = [];
+      const seenDom = new Set();
+      state.sessionQuestions.forEach(q => {
+        if (!seenDom.has(q.domain)) {
+          seenDom.add(q.domain);
+          sessionDomains.push(q.domain);
+        }
+      });
+
+      const weakDomList = [];
+      const tbody = document.getElementById('domain-breakdown-tbody');
+      tbody.innerHTML = sessionDomains.map(dom => {
+        const dQs = state.sessionQuestions.filter(q => q.domain === dom);
+        const dCorr = dQs.filter(q => state.userAnswers[q.id] === q.renderedCorrect).length;
+        const dTot = dQs.length;
+        const dPct = dTot > 0 ? Math.round((dCorr / dTot) * 100) : 0;
+        const dOk = dPct >= 70;
+        if (!dOk) weakDomList.push(`${dom} (${dPct}%)`);
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3.5 px-4 font-semibold text-slate-900">${escapeHtml(dom)}</td>
+            <td class="py-3.5 px-4 text-center font-bold text-slate-800">${dCorr} / ${dTot}</td>
+            <td class="py-3.5 px-4 text-center font-bold ${dOk ? 'text-emerald-700' : 'text-rose-600'}">${dPct}%</td>
+            <td class="py-3.5 px-4">
+              <div class="w-full max-w-[150px] h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${dOk ? 'bg-emerald-600' : 'bg-rose-500'}" style="width: ${dPct}%"></div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-bold ${
+                dOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+              }">
+                ${dOk ? 'On Target' : 'Review Focus'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('priority-domains-text').textContent = weakDomList.length > 0
+        ? `Focus Domains (<70%): ${weakDomList.join(', ')}`
+        : 'All tested domains at or above 70%!';
+
+      // Filter button counts
+      document.getElementById('rev-count-all').textContent = total;
+      document.getElementById('rev-count-wrong').textContent = wrongOrUnanswered;
+      document.getElementById('rev-count-unanswered').textContent = unansweredCount;
+      document.getElementById('rev-count-flagged').textContent = state.flaggedIds.size;
+      syncReviewTabs();
+
+      const resultsPanel = document.getElementById('results-panel');
+      resultsPanel.classList.remove('hidden');
+      renderExamQuestionCards();
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setReviewFilter(mode) {
+      state.reviewFilter = mode;
+      syncReviewTabs();
+      renderExamQuestionCards();
+    }
+
+    function syncReviewTabs() {
+      const ids = {
+        all: 'rev-filter-all',
+        wrong: 'rev-filter-wrong',
+        unanswered: 'rev-filter-unanswered',
+        flagged: 'rev-filter-flagged'
+      };
+      Object.entries(ids).forEach(([mode, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (state.reviewFilter === mode) {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+    }
+
+    /**
+     * Extract Wrong / Missed Questions Helpers
+     */
+    function extractWrongQuestionRecords() {
+      const records = [];
+      state.sessionQuestions.forEach((q, index) => {
+        const chosen = state.userAnswers[q.id] || null;
+        if (chosen !== q.renderedCorrect) {
+          records.push({
+            sessionQuestionNumber: index + 1,
+            id: q.rawId,
+            domain: q.domain,
+            question: q.question,
+            options: [
+              q.renderedOptions.A,
+              q.renderedOptions.B,
+              q.renderedOptions.C,
+              q.renderedOptions.D
+            ],
+            selectedLetter: chosen,
+            selectedText: chosen ? q.renderedOptions[chosen] : 'Unanswered',
+            correctLetter: q.renderedCorrect,
+            correctText: q.renderedOptions[q.renderedCorrect],
+            explanation: q.explanation
+          });
+        }
+      });
+      return records;
+    }
+
+    function buildWrongAnswersMarkdownText(records) {
+      const total = state.sessionQuestions.length;
+      const correctCount = total - records.length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      const lines = [
+        '# ISC2 CC Exam — Wrong Answers Study Sheet',
+        `Session Score: ${correctCount}/${total} (${pct}%) | Items to Review: ${records.length}`,
+        ''
+      ];
+
+      records.forEach((rec, i) => {
+        lines.push(`## ${i + 1}. [Session Q${rec.sessionQuestionNumber}] ${rec.domain}`);
+        lines.push(`**Question:** ${rec.question}`);
+        lines.push(`- **Her Answer:** ${rec.selectedLetter ? `${rec.selectedLetter} — ${rec.selectedText}` : 'Unanswered'}`);
+        lines.push(`- **Correct Answer:** ${rec.correctLetter} — ${rec.correctText}`);
+        lines.push(`- **Explanation:** ${rec.explanation}`);
+        lines.push('');
+      });
+
+      return lines.join('\n');
+    }
+
+    function copyWrongAnswersText() {
+      const records = extractWrongQuestionRecords();
+      if (records.length === 0) {
+        showToast('No wrong answers to copy—she got 100%!');
+        return;
+      }
+      copyToClipboard(buildWrongAnswersMarkdownText(records), `Copied ${records.length} wrong answer(s) to clipboard!`);
+    }
+
+    function downloadWrongAnswersMd() {
+      const records = extractWrongQuestionRecords();
+      if (records.length === 0) {
+        showToast('No wrong answers to export—she got 100%!');
+        return;
+      }
+      downloadFile(
+        buildWrongAnswersMarkdownText(records),
+        'wrong-answers-review.md',
+        'text/markdown'
+      );
+      showToast('Downloaded wrong-answers-review.md');
+    }
+
+    function downloadWrongAnswersJson() {
+      const records = extractWrongQuestionRecords();
+      if (records.length === 0) {
+        showToast('No wrong answers to export—she got 100%!');
+        return;
+      }
+
+      // Format as a standard re-uploadable question bank array
+      const reuploadableBank = records.map((rec, idx) => ({
+        id: rec.id ?? `wrong-${idx + 1}`,
+        domain: rec.domain,
+        question: rec.question,
+        options: rec.options,
+        answer: rec.correctLetter,
+        explanation: rec.explanation
+      }));
+
+      downloadFile(
+        JSON.stringify(reuploadableBank, null, 2),
+        'wrong-answers.json',
+        'application/json'
+      );
+      showToast('Downloaded wrong-answers.json (ready to re-upload as a drill bank!)');
+    }
+
+    /**
+     * JSON Editor Drawer & File Upload Handlers
+     */
+    function triggerQuickJsonUpload() {
+      document.getElementById('quick-json-file-input').click();
+    }
+
+    function handleQuickFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) {
+        importJsonFile(file, 'replace');
+      }
+      event.target.value = '';
+    }
+
+    function openJsonDrawer() {
+      const exportable = state.bankQuestions.map((q, i) => ({
+        id: q.rawId ?? i + 1,
+        domain: q.domain,
+        question: q.question,
+        options: q.options,
+        answer: q.correct,
+        explanation: q.explanation
+      }));
+      document.getElementById('drawer-json-textarea').value = JSON.stringify(exportable, null, 2);
+      hideDrawerFeedback();
+      document.getElementById('json-drawer').classList.remove('hidden');
+    }
+
+    function closeJsonDrawer() {
+      document.getElementById('json-drawer').classList.add('hidden');
+    }
+
+    function applyJsonEditorContent() {
+      const rawText = document.getElementById('drawer-json-textarea').value;
+      const mode = document.getElementById('import-mode-merge').checked ? 'merge' : 'replace';
+      try {
+        const parsed = JSON.parse(rawText);
+        const normalized = normalizeQuestionInput(parsed);
+        applyImportedQuestions(normalized, mode, `Applied ${normalized.length} question(s) (${mode}).`);
+        closeJsonDrawer();
+      } catch (err) {
+        showDrawerFeedback(`JSON Validation Error: ${err.message}`, true);
+      }
+    }
+
+    function handleDrawerFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) {
+        const mode = document.getElementById('import-mode-merge').checked ? 'merge' : 'replace';
+        importJsonFile(file, mode, true);
+      }
+      event.target.value = '';
+    }
+
+    function handleDrawerDragOver(e) {
+      e.preventDefault();
+      document.getElementById('drawer-drop-zone').classList.add('border-emerald-500', 'bg-emerald-50/60');
+    }
+
+    function handleDrawerDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('drawer-drop-zone').classList.remove('border-emerald-500', 'bg-emerald-50/60');
+    }
+
+    function handleDrawerDrop(e) {
+      e.preventDefault();
+      document.getElementById('drawer-drop-zone').classList.remove('border-emerald-500', 'bg-emerald-50/60');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) {
+        const mode = document.getElementById('import-mode-merge').checked ? 'merge' : 'replace';
+        importJsonFile(file, mode, true);
+      }
+    }
+
+    function importJsonFile(file, mode = 'replace', insideDrawer = false) {
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        const text = String(evt.target.result || '');
+        try {
+          const parsed = JSON.parse(text);
+          const normalized = normalizeQuestionInput(parsed);
+          applyImportedQuestions(normalized, mode, `Imported ${normalized.length} question(s) from "${file.name}".`);
+          if (insideDrawer) {
+            document.getElementById('drawer-json-textarea').value = JSON.stringify(parsed, null, 2);
+            closeJsonDrawer();
+          }
+        } catch (err) {
+          const msg = `Error in "${file.name}": ${err.message}`;
+          if (insideDrawer) {
+            showDrawerFeedback(msg, true);
+          } else {
+            openJsonDrawer();
+            document.getElementById('drawer-json-textarea').value = text;
+            showDrawerFeedback(msg, true);
+          }
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function applyImportedQuestions(incoming, mode, successToast) {
+      const combined = mode === 'merge'
+        ? [...state.bankQuestions, ...incoming]
+        : incoming;
+
+      setBankQuestions(combined);
+      updateStatusBanner(
+        'Custom JSON Question Bank Active',
+        `${combined.length} total question(s) loaded across ${getDistinctDomains(combined).length} domain(s).`,
+        'success',
+        'Custom JSON'
+      );
+
+      if (state.view === 'exam') {
+        returnToSetup();
+      }
+      showToast(successToast);
+    }
+
+    function downloadSampleManifest() {
+      const manifestTemplate = {
+        exam: 'ISC2 Certified in Cybersecurity (CC)',
+        domains: OFFICIAL_CC_DOMAINS
+      };
+      downloadFile(JSON.stringify(manifestTemplate, null, 2), 'manifest.json', 'application/json');
+      showToast('Downloaded manifest.json template for ./question-bank/manifest.json');
+    }
+
+    function downloadActiveBankJson() {
+      const exportable = state.bankQuestions.map((q, i) => ({
+        id: q.rawId ?? i + 1,
+        domain: q.domain,
+        question: q.question,
+        options: q.options,
+        answer: q.correct,
+        explanation: q.explanation
+      }));
+      downloadFile(JSON.stringify(exportable, null, 2), 'isc2-cc-active-bank.json', 'application/json');
+      showToast('Exported active question bank as JSON.');
+    }
+
+    function restoreBuiltInStarterBank() {
+      useStarterBank(
+        'Restored built-in starter bank across all 5 ISC2 CC domains.',
+        'info',
+        'Starter Bank Active'
+      );
+      document.getElementById('drawer-json-textarea').value = JSON.stringify(BUILTIN_STARTER_QUESTIONS, null, 2);
+      hideDrawerFeedback();
+      if (state.view === 'exam') {
+        returnToSetup();
+      }
+      showToast('Restored built-in starter bank.');
+    }
+
+    function showDrawerFeedback(msg, isError) {
+      const el = document.getElementById('drawer-feedback');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.className = isError
+        ? 'p-3.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200'
+        : 'p-3.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+    }
+
+    function hideDrawerFeedback() {
+      document.getElementById('drawer-feedback').classList.add('hidden');
+    }
+
+    /**
+     * Utilities: Fisher-Yates Shuffle, File Download, Clipboard, Toast, HTML Escape
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(message))
+          .catch(() => fallbackCopyText(text, message));
+      } else {
+        fallbackCopyText(text, message);
+      }
+    }
+
+    function fallbackCopyText(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-notification');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
