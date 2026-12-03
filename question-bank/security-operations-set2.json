@@ -184,469 +184,391 @@
   {
     "id": 5015,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #15)",
+    "question": "A security analyst receives an alert that a workstation executed an unknown program. Which initial action best supports investigation?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "Validate the alert and collect relevant endpoint and log evidence",
+      "Immediately delete all endpoint logs",
+      "Ignore the alert if the user is senior",
+      "Disable every network switch"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Initial triage establishes whether the event is malicious and preserves useful evidence."
   },
   {
     "id": 5016,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #16)",
+    "question": "A system stores password verifiers. Which approach is most appropriate?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "Store plaintext passwords",
+      "Use a unique salt with a password-specific hashing function such as Argon2id, bcrypt, or scrypt",
+      "Use reversible encryption with a shared key only",
+      "Use an unsalted fast general-purpose hash"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "Salted, deliberately expensive password hashing makes precomputed attacks less effective and slows guessing."
   },
   {
     "id": 5017,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #17)",
+    "question": "A cryptographic hash is calculated for a downloaded file and compared with a trusted published value. What is being checked?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "Confidentiality",
+      "Availability",
+      "File integrity",
+      "Authorization"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "Matching hashes provide evidence that the file has not changed, assuming the reference hash is trusted."
   },
   {
     "id": 5018,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #18)",
+    "question": "A user encrypts a message using the recipient’s public key. Who can normally decrypt it?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Anyone with the public key",
+      "The sender using any private key",
+      "Any certificate authority",
+      "The recipient using the corresponding private key"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "In public-key encryption, the public key encrypts and the matching private key decrypts."
   },
   {
     "id": 5019,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #19)",
+    "question": "A sender hashes a document and signs the hash with their private key. What can the recipient verify with the sender’s public key?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "The signature and integrity of the signed content",
+      "That the document is confidential to everyone",
+      "That the sender’s computer is malware-free",
+      "That the recipient has administrator rights"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "A valid signature links the signer’s key to the signed digest and detects changes to the content."
   },
   {
     "id": 5020,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #20)",
+    "question": "A company needs to protect stored laptop data if a device is lost. Which control is most directly useful?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "TLS for web traffic",
+      "Full-disk encryption",
+      "Network segmentation",
+      "Email filtering"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "Full-disk encryption protects data at rest from offline access when the device is lost or stolen."
   },
   {
     "id": 5021,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #21)",
+    "question": "A team wants to ensure that sensitive data is not sent to unauthorized external destinations. Which security technology is designed for this?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "Network time protocol",
+      "Load balancing",
+      "Data Loss Prevention (DLP)",
+      "Disk defragmentation"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "DLP monitors and can restrict sensitive data movement based on policy."
   },
   {
     "id": 5022,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #22)",
+    "question": "A business labels records as Public, Internal, Confidential, and Restricted. What process is this?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Data deduplication",
+      "Threat hunting",
+      "Change approval",
+      "Data classification"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "Classification assigns sensitivity levels so handling and protection requirements can be applied consistently."
   },
   {
     "id": 5023,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #23)",
+    "question": "A storage device is scheduled for disposal and contained confidential information. What should the organization do?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "Sanitize or destroy the media using an approved method appropriate to its sensitivity",
+      "Delete visible filenames only",
+      "Quick-format without validation",
+      "Donate the device without review"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Proper sanitization makes recovery of residual information infeasible before reuse or disposal."
   },
   {
     "id": 5024,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #24)",
+    "question": "A security operations team wants to identify vulnerabilities in its systems before attackers exploit them. What activity should it perform regularly?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "Only review employee attendance",
+      "Vulnerability scanning and risk-based remediation",
+      "Disable all system logging",
+      "Replace incident response plans"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "Scanning identifies known weaknesses; findings should be validated, prioritized, and remediated."
   },
   {
     "id": 5025,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #25)",
+    "question": "A penetration tester attempts to exploit weaknesses under an approved scope and rules of engagement. What distinguishes this from unauthorized hacking?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "The tester uses only free tools",
+      "The target is publicly accessible",
+      "It is formally authorized and bounded by an agreed scope",
+      "No findings are documented"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "Authorization, scope, timing, and rules of engagement establish legitimate testing boundaries."
   },
   {
     "id": 5026,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #26)",
+    "question": "A software update is proposed for a production server. What should happen before deployment?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Install immediately without review",
+      "Disable monitoring during the change",
+      "Delete the previous configuration",
+      "Follow change management, including impact assessment, approval, testing, and rollback planning"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "Change management reduces the risk of outages and unintended security impacts."
   },
   {
     "id": 5027,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #27)",
+    "question": "A security team wants to know whether an alerting rule is incorrectly flagging benign activity. What is this issue called?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "False positive",
+      "False negative",
+      "Zero-day vulnerability",
+      "Residual risk"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "A false positive is an alert that identifies benign activity as malicious."
   },
   {
     "id": 5028,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #28)",
+    "question": "A monitoring system fails to alert on an actual malicious login. What is this detection failure called?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "False positive",
+      "False negative",
+      "True positive",
+      "Risk transfer"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "A false negative occurs when malicious activity is not detected."
   },
   {
     "id": 5029,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #29)",
+    "question": "An analyst correlates authentication logs, endpoint alerts, and firewall events to identify a coordinated attack. What type of platform commonly supports this?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "DHCP server",
+      "Password manager",
+      "Security Information and Event Management (SIEM)",
+      "File compression utility"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "A SIEM centralizes and correlates log and event data to support detection and investigation."
   },
   {
     "id": 5030,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #30)",
+    "question": "A company retains logs for a defined period based on legal, regulatory, and investigative needs. What should determine the retention schedule?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "An arbitrary maximum period",
+      "The preference of one analyst",
+      "The size of the newest server",
+      "Documented business, legal, regulatory, and security requirements"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "Retention should be risk-based and aligned with applicable obligations and storage constraints."
   },
   {
     "id": 5031,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #31)",
+    "question": "A user reports an email asking them to urgently open an attachment and enter credentials on a linked site. What attack technique is most likely?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "Phishing",
+      "Tailgating",
+      "Shoulder surfing",
+      "Watering-hole attack"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Phishing uses deceptive messages to trick recipients into disclosing information or taking unsafe actions."
   },
   {
     "id": 5032,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #32)",
+    "question": "An attacker sends a tailored fraudulent message to the finance director using details about a pending acquisition. What is this called?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "Generic spam",
+      "Spear phishing",
+      "Wardriving",
+      "Dumpster diving"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "Spear phishing targets a specific individual or group using personalized context."
   },
   {
     "id": 5033,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #33)",
+    "question": "A caller pretends to be the IT help desk and pressures an employee to reveal a one-time code. What type of attack is this?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "Packet sniffing",
+      "Cryptographic collision",
+      "Social engineering",
+      "Port mirroring"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "The attacker manipulates a person into disclosing information or performing an unsafe action."
   },
   {
     "id": 5034,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #34)",
+    "question": "An employee receives a request to bypass normal payment approval because a senior executive says it is urgent. What is the safest response?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Comply because the request sounds urgent",
+      "Use a personal email reply",
+      "Share the payment credentials",
+      "Verify the request through an independent trusted channel and follow approval procedures"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "Independent verification counters impersonation and urgency-based manipulation."
   },
   {
     "id": 5035,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #35)",
+    "question": "A system administrator reviews vendor security advisories and applies relevant security updates based on risk and testing. What process is this?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "Patch management",
+      "Data classification",
+      "Media sanitization",
+      "Account federation"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Patch management tracks, tests, prioritizes, and deploys updates to remediate known vulnerabilities."
   },
   {
     "id": 5036,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #36)",
+    "question": "A security team notices a workstation communicating with a known command-and-control domain. What should it consult to help identify related malicious activity?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "Office seating chart",
+      "Threat intelligence and indicators of compromise",
+      "Data retention schedule only",
+      "Asset depreciation report"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "Threat intelligence can provide contextual indicators such as malicious domains, IPs, and file hashes."
   },
   {
     "id": 5037,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #37)",
+    "question": "A workstation is suspected of malware infection. The team isolates it from the network but leaves it powered on for volatile evidence collection. What is the rationale?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "Ensure the malware continues spreading",
+      "Erase all evidence immediately",
+      "Contain spread while preserving potentially useful volatile evidence",
+      "Allow unrestricted network access"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "Isolation limits communication while keeping memory and live system state available for collection when appropriate."
   },
   {
     "id": 5038,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #38)",
+    "question": "A company uses endpoint detection and response software to identify suspicious process behavior and isolate hosts. What is its main role?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Replace all network firewalls",
+      "Provide physical building access",
+      "Manage payroll authorization",
+      "Monitor endpoint activity and support detection and response"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "EDR collects endpoint telemetry and provides capabilities to investigate and respond to threats."
   },
   {
     "id": 5039,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #39)",
+    "question": "An employee plugs an unknown USB drive found in a parking lot into a corporate workstation. What is the main concern?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "The device may introduce malware or execute malicious actions",
+      "The drive automatically improves encryption",
+      "The USB increases network bandwidth",
+      "The device validates software licenses"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Unknown removable media can contain malicious files or emulate input devices to compromise systems."
   },
   {
     "id": 5040,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #40)",
+    "question": "A company wants to reduce risk from employees installing unauthorized applications. Which control is most appropriate?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "Disable all backups",
+      "Application allowlisting",
+      "Use shared administrator accounts",
+      "Permit all unsigned software"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "B",
+    "explanation": "Allowlisting restricts execution to approved applications, reducing unauthorized software execution."
   },
   {
     "id": 5041,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #41)",
+    "question": "A security analyst finds that a critical server is running an unsupported operating system. What is the best long-term action?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "Ignore the issue if the server is internal",
+      "Disable all audit logging",
+      "Plan migration to a supported platform and apply compensating controls during transition",
+      "Expose the server directly to the internet"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "Unsupported systems no longer receive normal security fixes and require risk-managed replacement."
   },
   {
     "id": 5042,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #42)",
+    "question": "A team performs a review after a security incident to identify root causes and improvements. What should the review emphasize?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Deleting incident evidence",
+      "Avoiding documentation",
+      "Punishing the first person who reported it",
+      "Systemic causes, control gaps, and actionable corrective measures"
     ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "D",
+    "explanation": "A constructive review improves processes and controls rather than focusing solely on blame."
   },
   {
     "id": 5043,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #43)",
+    "question": "A security operations center receives more alerts than analysts can investigate. What is a useful way to improve handling?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "Prioritize alerts by severity, asset criticality, and confidence",
+      "Treat every alert as equally urgent",
+      "Disable all alerting",
+      "Investigate only alerts from executives"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Risk-based triage directs limited resources toward events with the greatest potential impact."
   },
   {
     "id": 5044,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #44)",
+    "question": "An organization wants to confirm that a security control continues to operate effectively after deployment. What should it establish?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "One-time installation with no review",
+      "Ongoing monitoring and periodic control assessment",
+      "Remove system logs",
+      "Assume vendor defaults remain secure forever"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
-  },
-  {
-    "id": 5045,
-    "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #45)",
-    "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
-    ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
-  },
-  {
-    "id": 5046,
-    "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #46)",
-    "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
-    ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
-  },
-  {
-    "id": 5047,
-    "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #47)",
-    "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
-    ],
-    "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
-  },
-  {
-    "id": 5048,
-    "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #48)",
-    "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
-    ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
-  },
-  {
-    "id": 5049,
-    "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #49)",
-    "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
-    ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
-  },
-  {
-    "id": 5050,
-    "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #50)",
-    "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
-    ],
-    "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "answer": "B",
+    "explanation": "Continuous monitoring and periodic testing reveal drift, failures, and changing risk."
   }
 ]

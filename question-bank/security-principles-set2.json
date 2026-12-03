@@ -648,5 +648,395 @@
     ],
     "answer": "A",
     "explanation": "Governance provides structure, accountability, and alignment so security supports the organization's mission and risk posture."
+  },
+  {
+    "id": 1051,
+    "domain": "Security Principles",
+    "question": "A company identifies a threat, estimates its likelihood and impact, and ranks it against other business risks. What activity is it performing?",
+    "options": [
+      "Risk assessment",
+      "Risk acceptance",
+      "Security awareness",
+      "Configuration management"
+    ],
+    "answer": "A",
+    "explanation": "Risk assessment analyzes likelihood and impact to help prioritize treatment."
+  },
+  {
+    "id": 1052,
+    "domain": "Security Principles",
+    "question": "A control reduces the likelihood of a successful attack but does not eliminate the possibility. How should the remaining exposure be described?",
+    "options": [
+      "Inherent risk",
+      "Residual risk",
+      "Risk appetite",
+      "Risk transfer"
+    ],
+    "answer": "B",
+    "explanation": "Residual risk is what remains after safeguards are applied."
+  },
+  {
+    "id": 1053,
+    "domain": "Security Principles",
+    "question": "An organization purchases cyber insurance to help cover financial losses from a qualifying breach. Which risk treatment is this?",
+    "options": [
+      "Risk avoidance",
+      "Risk elimination",
+      "Risk sharing or transfer",
+      "Risk acceptance"
+    ],
+    "answer": "C",
+    "explanation": "Insurance transfers or shares defined financial consequences with another party; it does not remove the underlying threat."
+  },
+  {
+    "id": 1054,
+    "domain": "Security Principles",
+    "question": "A business knowingly continues a low-impact service after documenting its exposure and obtaining management approval. Which risk response is being used?",
+    "options": [
+      "Risk avoidance",
+      "Risk transfer",
+      "Risk mitigation",
+      "Risk acceptance"
+    ],
+    "answer": "D",
+    "explanation": "Acceptance is a conscious, authorized decision to retain a risk."
+  },
+  {
+    "id": 1055,
+    "domain": "Security Principles",
+    "question": "A security team deploys a patch to correct a known software weakness. Which risk treatment is most directly represented?",
+    "options": [
+      "Risk mitigation",
+      "Risk acceptance",
+      "Risk transfer",
+      "Risk avoidance"
+    ],
+    "answer": "A",
+    "explanation": "A patch reduces vulnerability and therefore lowers the likelihood or impact of exploitation."
+  },
+  {
+    "id": 1056,
+    "domain": "Security Principles",
+    "question": "A control is intended to stop unauthorized entry before it happens. How is it classified by function?",
+    "options": [
+      "Detective",
+      "Preventive",
+      "Corrective",
+      "Recovery"
+    ],
+    "answer": "B",
+    "explanation": "Preventive controls are designed to stop an unwanted event before it occurs."
+  },
+  {
+    "id": 1057,
+    "domain": "Security Principles",
+    "question": "A camera records activity so investigators can review who entered a restricted room. What is its primary control function?",
+    "options": [
+      "Preventive",
+      "Corrective",
+      "Detective",
+      "Directive"
+    ],
+    "answer": "C",
+    "explanation": "Recording and monitoring help identify or investigate events rather than physically preventing entry."
+  },
+  {
+    "id": 1058,
+    "domain": "Security Principles",
+    "question": "After a server is compromised, administrators restore a clean image and recover trusted data. Which control function is emphasized?",
+    "options": [
+      "Deterrent",
+      "Preventive",
+      "Directive",
+      "Corrective"
+    ],
+    "answer": "D",
+    "explanation": "Corrective controls restore systems to an acceptable state after an incident."
+  },
+  {
+    "id": 1059,
+    "domain": "Security Principles",
+    "question": "A written policy states that sensitive data must be encrypted. What level of governance documentation is this?",
+    "options": [
+      "Policy",
+      "Procedure",
+      "Work instruction",
+      "Audit finding"
+    ],
+    "answer": "A",
+    "explanation": "A policy states management intent and high-level mandatory requirements."
+  },
+  {
+    "id": 1060,
+    "domain": "Security Principles",
+    "question": "A standard specifies the approved encryption algorithms and minimum key lengths. What is the standard doing?",
+    "options": [
+      "Offering optional suggestions",
+      "Defining mandatory, specific requirements",
+      "Describing an incident timeline",
+      "Assigning asset ownership"
+    ],
+    "answer": "B",
+    "explanation": "Standards translate policy into consistent, measurable requirements."
+  },
+  {
+    "id": 1061,
+    "domain": "Security Principles",
+    "question": "A guide suggests several ways employees can create stronger passphrases but allows flexibility. What type of document is it?",
+    "options": [
+      "Policy",
+      "Standard",
+      "Guideline",
+      "Regulation"
+    ],
+    "answer": "C",
+    "explanation": "Guidelines provide recommended practices rather than mandatory requirements."
+  },
+  {
+    "id": 1062,
+    "domain": "Security Principles",
+    "question": "An employee follows a documented sequence for disabling an account after termination. What type of document most likely describes those steps?",
+    "options": [
+      "Policy",
+      "Risk appetite statement",
+      "Security charter",
+      "Procedure"
+    ],
+    "answer": "D",
+    "explanation": "Procedures provide step-by-step instructions for carrying out a process."
+  },
+  {
+    "id": 1063,
+    "domain": "Security Principles",
+    "question": "A company determines which information systems support its most important business services. What is this an example of?",
+    "options": [
+      "Asset identification and inventory",
+      "Threat hunting",
+      "Penetration testing",
+      "Incident containment"
+    ],
+    "answer": "A",
+    "explanation": "An inventory establishes what must be protected and supports ownership, valuation, and risk analysis."
+  },
+  {
+    "id": 1064,
+    "domain": "Security Principles",
+    "question": "A database owner is assigned responsibility for deciding who may access the data and how it is classified. What is the main benefit?",
+    "options": [
+      "Automatic vulnerability remediation",
+      "Clear accountability for the information asset",
+      "Guaranteed data availability",
+      "Elimination of all residual risk"
+    ],
+    "answer": "B",
+    "explanation": "Ownership clarifies who makes decisions and ensures that assets receive appropriate protection."
+  },
+  {
+    "id": 1065,
+    "domain": "Security Principles",
+    "question": "A security team evaluates a safeguard by comparing its expected reduction in loss with its implementation and operating cost. What is this analysis?",
+    "options": [
+      "Threat modeling",
+      "Chain-of-custody analysis",
+      "Cost-benefit analysis",
+      "Data normalization"
+    ],
+    "answer": "C",
+    "explanation": "Cost-benefit analysis helps determine whether the expected security benefit justifies the expense."
+  },
+  {
+    "id": 1066,
+    "domain": "Security Principles",
+    "question": "A company requires two people to approve a high-value payment. Which principle is being applied?",
+    "options": [
+      "Single sign-on",
+      "Open access",
+      "Job rotation",
+      "Dual control"
+    ],
+    "answer": "D",
+    "explanation": "Dual control requires multiple authorized individuals for a sensitive action, reducing unilateral misuse."
+  },
+  {
+    "id": 1067,
+    "domain": "Security Principles",
+    "question": "A security design assumes that every network connection could be hostile, even when it originates inside the corporate network. Which approach is this?",
+    "options": [
+      "Zero Trust",
+      "Security through obscurity",
+      "Implicit trust",
+      "Perimeter-only security"
+    ],
+    "answer": "A",
+    "explanation": "Zero Trust requires explicit verification and does not grant implicit trust based only on network location."
+  },
+  {
+    "id": 1068,
+    "domain": "Security Principles",
+    "question": "A security architect documents how an attacker could misuse a new application feature before development is complete. What activity is this?",
+    "options": [
+      "Disaster recovery testing",
+      "Threat modeling",
+      "Asset disposal",
+      "Access recertification"
+    ],
+    "answer": "B",
+    "explanation": "Threat modeling identifies potential threats and attack paths early enough to influence design decisions."
+  },
+  {
+    "id": 1069,
+    "domain": "Security Principles",
+    "question": "A company requires that security controls continue to protect data even if an attacker knows the system design. Which principle supports this?",
+    "options": [
+      "Obscurity is sufficient",
+      "Controls should be undocumented",
+      "Security should not depend on secrecy of the design",
+      "All source code must be public"
+    ],
+    "answer": "C",
+    "explanation": "Sound security relies on protected secrets such as keys and credentials, not hidden architecture."
+  },
+  {
+    "id": 1070,
+    "domain": "Security Principles",
+    "question": "A system records who performed an action and preserves evidence linking the action to that user. Which security property is supported?",
+    "options": [
+      "Availability",
+      "Data minimization",
+      "Fault tolerance",
+      "Accountability"
+    ],
+    "answer": "D",
+    "explanation": "Accountability makes actions traceable to responsible identities through reliable records."
+  },
+  {
+    "id": 1071,
+    "domain": "Security Principles",
+    "question": "A signed transaction can be verified as originating from the holder of a particular private key. Which property does this most directly support?",
+    "options": [
+      "Non-repudiation",
+      "Availability",
+      "Obfuscation",
+      "Load balancing"
+    ],
+    "answer": "A",
+    "explanation": "A properly validated digital signature can provide evidence of origin and integrity, supporting non-repudiation."
+  },
+  {
+    "id": 1072,
+    "domain": "Security Principles",
+    "question": "An organization stores a second copy of critical services in a separate geographic region. Which resilience objective is most directly supported?",
+    "options": [
+      "Increasing password entropy",
+      "Reducing exposure to a common physical event",
+      "Removing the need for backups",
+      "Preventing all insider threats"
+    ],
+    "answer": "B",
+    "explanation": "Geographic separation can reduce the chance that one local disaster affects both primary and alternate resources."
+  },
+  {
+    "id": 1073,
+    "domain": "Security Principles",
+    "question": "A system is designed with duplicate power supplies so one can take over if the other fails. What design property is this?",
+    "options": [
+      "Non-repudiation",
+      "Least privilege",
+      "Redundancy",
+      "Data classification"
+    ],
+    "answer": "C",
+    "explanation": "Redundancy provides alternate components to reduce the effect of a single component failure."
+  },
+  {
+    "id": 1074,
+    "domain": "Security Principles",
+    "question": "A team removes unused software, disables unnecessary services, and closes unneeded ports. Which principle is being applied?",
+    "options": [
+      "Risk transfer",
+      "Data remanence",
+      "Separation of duties",
+      "Attack surface reduction"
+    ],
+    "answer": "D",
+    "explanation": "Removing unnecessary functionality reduces the number of potential avenues for attack."
+  },
+  {
+    "id": 1075,
+    "domain": "Security Principles",
+    "question": "A security team tests whether a proposed control actually reduces the risk it was selected to address. What is being evaluated?",
+    "options": [
+      "Control effectiveness",
+      "Asset ownership",
+      "Risk appetite",
+      "Data classification"
+    ],
+    "answer": "A",
+    "explanation": "Effectiveness testing determines whether a control operates as intended and achieves its objective."
+  },
+  {
+    "id": 1076,
+    "domain": "Security Principles",
+    "question": "A practitioner discovers exposed customer records and reports the issue through the organization’s authorized disclosure process without accessing unrelated data. What ethical behavior is demonstrated?",
+    "options": [
+      "Publicly exploiting the weakness",
+      "Responsible and authorized vulnerability disclosure",
+      "Copying all customer records",
+      "Ignoring the issue"
+    ],
+    "answer": "B",
+    "explanation": "Responsible disclosure limits unnecessary access and routes findings to parties able to remediate them."
+  },
+  {
+    "id": 1077,
+    "domain": "Security Principles",
+    "question": "A professional is asked to conceal a known security incident from affected stakeholders. What should guide the professional’s response?",
+    "options": [
+      "Personal loyalty above all else",
+      "The desire to avoid embarrassment",
+      "Applicable law, professional ethics, and the duty to protect the public",
+      "An informal verbal request"
+    ],
+    "answer": "C",
+    "explanation": "Security professionals should act honestly and lawfully while following appropriate reporting obligations."
+  },
+  {
+    "id": 1078,
+    "domain": "Security Principles",
+    "question": "A business defines the maximum amount of downtime it can tolerate before unacceptable harm occurs. Which measure is it defining?",
+    "options": [
+      "Recovery Point Objective",
+      "Mean time between failures",
+      "Risk appetite",
+      "Maximum Tolerable Downtime (MTD)"
+    ],
+    "answer": "D",
+    "explanation": "MTD is the outer limit of tolerable disruption for a business process."
+  },
+  {
+    "id": 1079,
+    "domain": "Security Principles",
+    "question": "An organization wants to know how much data it can afford to lose, measured in time. Which recovery measure should it define?",
+    "options": [
+      "Recovery Point Objective (RPO)",
+      "Recovery Time Objective",
+      "Maximum Tolerable Downtime",
+      "Mean time to repair"
+    ],
+    "answer": "A",
+    "explanation": "RPO specifies the maximum tolerable data loss expressed as a time interval."
+  },
+  {
+    "id": 1080,
+    "domain": "Security Principles",
+    "question": "A business requires a critical service to be restored within two hours after disruption. Which measure expresses this target?",
+    "options": [
+      "Recovery Point Objective",
+      "Recovery Time Objective (RTO)",
+      "Data retention period",
+      "Risk tolerance"
+    ],
+    "answer": "B",
+    "explanation": "RTO defines the target time to restore a service after an interruption."
   }
 ]

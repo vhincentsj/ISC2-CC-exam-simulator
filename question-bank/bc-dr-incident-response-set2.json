@@ -184,469 +184,391 @@
   {
     "id": 2015,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #15)",
+    "question": "A company must restore its customer portal within four hours and can tolerate no more than fifteen minutes of data loss. Which two measures express these requirements?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "RTO of four hours and RPO of fifteen minutes",
+      "RPO of four hours and RTO of fifteen minutes",
+      "MTD of fifteen minutes and RTO of four hours",
+      "MTTR of fifteen minutes and MTD of four hours"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "RTO is the restoration time target; RPO is the tolerable data-loss interval."
   },
   {
     "id": 2016,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #16)",
+    "question": "A recovery plan lists critical business processes, required personnel, alternate work methods, and communications during an outage. What plan is this?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Disaster Recovery Plan only",
+      "Business Continuity Plan (BCP)",
+      "Acceptable use policy",
+      "Vulnerability management plan"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "A BCP addresses how essential business operations continue during disruption."
   },
   {
     "id": 2017,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #17)",
+    "question": "A plan focuses on rebuilding servers, restoring applications, and recovering data after a facility outage. What plan is this?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "Business continuity policy",
+      "Data classification standard",
+      "Disaster Recovery Plan (DRP)",
+      "Incident reporting procedure"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "A DRP focuses on restoring IT systems and infrastructure after a disruptive event."
   },
   {
     "id": 2018,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #18)",
+    "question": "A company maintains an alternate facility with equipment installed and data periodically replicated, but some configuration is needed before use. What type of site is this?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Cold site",
+      "Hot site",
+      "Mobile device site",
+      "Warm site"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "A warm site has some infrastructure and data readiness but requires additional work before full operation."
   },
   {
     "id": 2019,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #19)",
+    "question": "A recovery location has fully configured systems and near-current data, allowing rapid transition. What type of site is this?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Hot site",
+      "Cold site",
+      "Storage-only site",
+      "Training site"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "A hot site is maintained in a ready state for relatively fast recovery."
   },
   {
     "id": 2020,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #20)",
+    "question": "A company has a basic alternate location with power and connectivity but no installed servers or current data. What type of site is this?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Hot site",
+      "Cold site",
+      "Warm site",
+      "Active-active site"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "A cold site is inexpensive to maintain but requires substantial setup and restoration work."
   },
   {
     "id": 2021,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #21)",
+    "question": "A disaster recovery team tests whether backups can actually restore a database to a usable state. What is being tested?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "Password complexity",
+      "Physical access logs",
+      "Backup restoration and recoverability",
+      "Change approval"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "A successful backup job does not prove that data can be restored; recovery testing validates usability."
   },
   {
     "id": 2022,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #22)",
+    "question": "A ransomware incident occurs. The team isolates affected endpoints from the network while preserving evidence. Which incident response phase is this?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Preparation",
+      "Eradication",
+      "Lessons learned",
+      "Containment"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "Containment limits spread and damage while enabling investigation and recovery."
   },
   {
     "id": 2023,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #23)",
+    "question": "After containment, responders remove malware, close the exploited vulnerability, and eliminate persistence mechanisms. Which phase is this?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Eradication",
+      "Detection",
+      "Containment",
+      "Recovery"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "Eradication removes the cause and artifacts of the incident from affected systems."
   },
   {
     "id": 2024,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #24)",
+    "question": "Following eradication, IT restores systems from known-good backups and validates normal operation. Which phase is this?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Identification",
+      "Recovery",
+      "Containment",
+      "Preparation"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "Recovery returns systems to production and monitors them for signs of reinfection or recurrence."
   },
   {
     "id": 2025,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #25)",
+    "question": "A responder suspects a server is compromised but has not yet confirmed the scope. What should happen before wiping the server?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "Immediately erase all disks",
+      "Delete logs to prevent exposure",
+      "Collect and preserve relevant evidence according to the response process",
+      "Publicly disclose unverified details"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "Evidence preservation supports analysis and potential legal or disciplinary proceedings; premature wiping may destroy it."
   },
   {
     "id": 2026,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #26)",
+    "question": "A security incident may involve a criminal investigation. Why should evidence handling be documented?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "To reduce backup storage costs",
+      "To improve wireless coverage",
+      "To assign employee job titles",
+      "To maintain chain of custody and demonstrate evidence integrity"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "Chain-of-custody records who collected, handled, transferred, and stored evidence."
   },
   {
     "id": 2027,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #27)",
+    "question": "A company’s backup repository is reachable using the same administrator credentials compromised in a ransomware attack. What improvement is most important?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Separate backup administration and protect backups with immutable or offline copies",
+      "Increase the number of shared accounts",
+      "Allow all users to delete backups",
+      "Store the only backup on the production server"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "Separating credentials and using immutable/offline backups reduces the chance attackers can destroy recovery copies."
   },
   {
     "id": 2028,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #28)",
+    "question": "A business discovers that its primary data center and its backup site share the same floodplain. What is the main concern?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "The RPO is automatically zero",
+      "A single disaster could affect both locations",
+      "The sites use different passwords",
+      "The backup site is too secure"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "Geographic and environmental separation reduces common-cause failure."
   },
   {
     "id": 2029,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #29)",
+    "question": "A team meets to discuss a simulated outage, review responsibilities, and identify gaps without activating recovery systems. What exercise is this?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "Full interruption test",
+      "Penetration test",
+      "Tabletop exercise",
+      "Failover test"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "A tabletop exercise is a discussion-based review of roles, decisions, and plans."
   },
   {
     "id": 2030,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #30)",
+    "question": "A company switches live services to its alternate environment to verify that failover works. What kind of test is this?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Document review",
+      "Awareness campaign",
+      "Tabletop exercise",
+      "Functional failover test"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "A failover test validates the ability to transfer operations to alternate systems."
   },
   {
     "id": 2031,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #31)",
+    "question": "A recovery test shuts down the primary environment to prove the alternate site can operate independently. What type of exercise is this?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Full interruption test",
+      "Checklist review",
+      "Walkthrough only",
+      "Phishing simulation"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "A full interruption test is realistic but carries greater operational risk because primary operations are stopped."
   },
   {
     "id": 2032,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #32)",
+    "question": "During an incident, a team member posts unapproved technical details on social media. What should the organization rely on to prevent inconsistent external messaging?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Informal personal updates",
+      "A designated communications and escalation process",
+      "Unverified rumors",
+      "Open access to incident channels"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "An approved communications process ensures accurate, coordinated, and authorized statements."
   },
   {
     "id": 2033,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #33)",
+    "question": "A security alert is generated but has not yet been validated as malicious. What should analysts do first?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "Declare a disaster immediately",
+      "Wipe all potentially affected systems",
+      "Triage and analyze available evidence",
+      "Restore from backup before investigation"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "Triage determines whether an alert is a real incident and establishes priority and scope."
   },
   {
     "id": 2034,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #34)",
+    "question": "A business process cannot meet its RTO because a key supplier is unavailable. What should the continuity team have identified in advance?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Employee social media accounts",
+      "Unrelated office furniture",
+      "Personal device wallpapers",
+      "Critical third-party dependencies and alternate arrangements"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "BIA and continuity planning should identify dependencies and evaluate alternate suppliers or workarounds."
   },
   {
     "id": 2035,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #35)",
+    "question": "A company defines a threshold at which an incident must be escalated to senior management. What does this support?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Consistent incident escalation",
+      "Data deduplication",
+      "Encryption key generation",
+      "Network address assignment"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "Escalation criteria help route incidents to appropriate decision-makers based on severity and impact."
   },
   {
     "id": 2036,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #36)",
+    "question": "A disaster recovery plan has not been reviewed since the organization moved critical applications to the cloud. What is the main risk?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Cloud services eliminate all outages",
+      "The plan may no longer reflect actual systems, dependencies, and recovery steps",
+      "The RPO becomes unlimited",
+      "The plan automatically becomes compliant"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "Plans must be updated when technology, business processes, or responsibilities change."
   },
   {
     "id": 2037,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #37)",
+    "question": "A company wants to prioritize recovery of systems that support revenue and safety-critical operations. Which activity provides the basis?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "Password audit",
+      "Penetration test",
+      "Business Impact Analysis (BIA)",
+      "Software inventory alone"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "A BIA identifies critical functions, dependencies, and the consequences of disruption."
   },
   {
     "id": 2038,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #38)",
+    "question": "A response team confirms that an event meets the organization’s definition of a security incident. What should guide subsequent actions?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Personal preference of the first analyst",
+      "Unapproved public statements",
+      "Random system shutdowns",
+      "The documented incident response plan and severity criteria"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "A documented plan defines roles, communications, escalation, and response steps."
   },
   {
     "id": 2039,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #39)",
+    "question": "A company needs to keep operating when its office is inaccessible. Which preparation best supports employees?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Prearranged remote-work capability and alternate communication methods",
+      "A single office landline",
+      "A paper list stored only in the closed office",
+      "Disabling remote access"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "Alternate work arrangements help maintain essential functions when a facility cannot be used."
   },
   {
     "id": 2040,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #40)",
+    "question": "A backup is encrypted, but the organization has lost the decryption keys. What is the key lesson?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Encryption removes the need for testing",
+      "Backup recovery must include secure key management and tested key access",
+      "Keys should be stored only on the failed server",
+      "Backups should never be encrypted"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "B",
+    "explanation": "Encrypted backups are unusable without the required keys; recovery procedures must protect key availability."
   },
   {
     "id": 2041,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #41)",
+    "question": "A team restores a compromised application but does not address the vulnerable software version that enabled the attack. What is the likely outcome?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "The RPO automatically improves",
+      "The incident is necessarily eradicated",
+      "The system may be compromised again",
+      "The backup becomes immutable"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "Recovery should include remediation of the root cause before returning systems to service."
   },
   {
     "id": 2042,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #42)",
+    "question": "An incident response team records decisions, timestamps, actions, and responsible personnel during an event. What is the purpose?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Replace technical evidence",
+      "Avoid notifying stakeholders",
+      "Prevent all future incidents",
+      "Create an accurate incident record for coordination, accountability, and review"
     ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "D",
+    "explanation": "A contemporaneous record supports handoffs, investigation, reporting, and lessons learned."
   },
   {
     "id": 2043,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #43)",
+    "question": "A company wants to know how quickly it can restore a service after an outage. Which metric should it measure during recovery exercises?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Actual recovery time compared with the RTO",
+      "Number of employees with badges",
+      "Password reset frequency",
+      "Number of firewall rules"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "Measuring actual restoration time shows whether the recovery objective is achievable."
   },
   {
     "id": 2044,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #44)",
+    "question": "After a major incident, leadership assigns owners and due dates to corrective actions identified in the review. What makes the review useful?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "Assigning blame without analysis",
+      "Tracking improvements to completion",
+      "Deleting the incident record",
+      "Avoiding plan updates"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
-  },
-  {
-    "id": 2045,
-    "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #45)",
-    "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
-    ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
-  },
-  {
-    "id": 2046,
-    "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #46)",
-    "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
-    ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
-  },
-  {
-    "id": 2047,
-    "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #47)",
-    "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
-    ],
-    "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
-  },
-  {
-    "id": 2048,
-    "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #48)",
-    "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
-    ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
-  },
-  {
-    "id": 2049,
-    "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #49)",
-    "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
-    ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
-  },
-  {
-    "id": 2050,
-    "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #50)",
-    "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
-    ],
-    "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "answer": "B",
+    "explanation": "Lessons learned should result in actionable changes with accountability and follow-up."
   }
 ]

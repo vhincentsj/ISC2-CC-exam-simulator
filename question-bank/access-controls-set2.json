@@ -184,469 +184,391 @@
   {
     "id": 3015,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #15)",
+    "question": "A new employee joins the finance department. Which process should ensure the employee receives only the access needed for the assigned job?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Role-based access provisioning",
+      "Open registration",
+      "Shared administrator access",
+      "Unrestricted inheritance"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "Role-based provisioning assigns permissions through an approved job role rather than ad hoc individual grants."
   },
   {
     "id": 3016,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #16)",
+    "question": "An employee changes departments and no longer needs access to payroll records. What should happen?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Keep all prior permissions",
+      "Revoke the no-longer-required permissions",
+      "Create a shared account",
+      "Disable audit logging"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "Access should be updated promptly when job responsibilities change to prevent privilege creep."
   },
   {
     "id": 3017,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #17)",
+    "question": "A user proves identity with a password and a fingerprint. What makes this multi-factor authentication?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Two passwords are used",
+      "The password is entered twice",
+      "The factors come from different authentication categories",
+      "Two usernames are used"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "A password is something the user knows and a fingerprint is something the user is."
   },
   {
     "id": 3018,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #18)",
+    "question": "Which combination represents two distinct authentication factors?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "A password and a passphrase",
+      "A fingerprint and a face scan",
+      "Two hardware tokens",
+      "A smart card and a PIN"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "A smart card is something possessed; a PIN is something known."
   },
   {
     "id": 3019,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #19)",
+    "question": "A user signs in once and then accesses several approved applications without entering credentials again. What technology enables this experience?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Single Sign-On (SSO)",
+      "Network address translation",
+      "Data loss prevention",
+      "Disk encryption"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "SSO allows one authentication event to provide access to multiple trusted applications."
   },
   {
     "id": 3020,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #20)",
+    "question": "An employee leaves the company. Which identity lifecycle action should occur promptly?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Retain accounts indefinitely",
+      "Disable the employee’s accounts and revoke active sessions and credentials",
+      "Transfer the password to a colleague",
+      "Convert the account to a shared account"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "Prompt deprovisioning prevents former employees from retaining access."
   },
   {
     "id": 3021,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #21)",
+    "question": "An application needs to access a database without a human logging in. Which identity is commonly used?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "A guest account",
+      "A personal administrator account",
+      "A service account or workload identity",
+      "An anonymous user"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "Non-human identities support application-to-application operations and must be scoped and monitored."
   },
   {
     "id": 3022,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #22)",
+    "question": "A service account has interactive login enabled even though it only needs to run a scheduled task. What is the best response?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "Share its password with operators",
+      "Grant domain administrator rights",
+      "Exclude it from monitoring",
+      "Disable interactive login and restrict the account to its required function"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "Limiting interactive use reduces opportunities for misuse and lateral movement."
   },
   {
     "id": 3023,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #23)",
+    "question": "A user requests administrator rights for a one-time maintenance task. What is the safer approach?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Grant approved, time-limited elevation for the task",
+      "Permanently add the user to administrators",
+      "Use another employee’s account",
+      "Disable approval requirements"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "Time-bound elevation limits how long powerful permissions are available."
   },
   {
     "id": 3024,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #24)",
+    "question": "A manager reviews a list of each team member’s current permissions and confirms whether they remain necessary. What is this process?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Authentication",
+      "Access recertification",
+      "Federation",
+      "Password synchronization"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "Periodic recertification validates that permissions remain appropriate for current duties."
   },
   {
     "id": 3025,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #25)",
+    "question": "An organization wants employees to use their corporate identity to access a trusted partner application. What capability supports this?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Local account cloning",
+      "Port forwarding",
+      "Identity federation",
+      "File compression"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "Federation establishes trust between identity providers and service providers for cross-organization access."
   },
   {
     "id": 3026,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #26)",
+    "question": "A website redirects a user to an identity provider and receives a signed assertion about the authentication event. Which standard commonly supports this browser-based SSO pattern?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "SNMP",
+      "FTP",
+      "ARP",
+      "SAML"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "SAML exchanges authentication and authorization-related assertions between identity and service providers."
   },
   {
     "id": 3027,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #27)",
+    "question": "A mobile application uses short-lived tokens to access an API after the user authenticates. Which protocol framework is commonly used for delegated authorization?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "OAuth 2.0",
+      "SMTP",
+      "NTP",
+      "ICMP"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "OAuth 2.0 enables delegated authorization using access tokens."
   },
   {
     "id": 3028,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #28)",
+    "question": "An application needs to verify a user’s identity and obtain standardized identity claims. Which layer is commonly built on OAuth 2.0 for this purpose?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "IPsec",
+      "OpenID Connect (OIDC)",
+      "Kerberos delegation",
+      "RADIUS accounting"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "OIDC adds an identity layer and ID tokens on top of OAuth 2.0."
   },
   {
     "id": 3029,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #29)",
+    "question": "A user enters a password into a fake login page controlled by an attacker. Which control most directly reduces the risk of credential theft through this method?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Longer account usernames",
+      "Password hints",
+      "Phishing-resistant authentication such as FIDO2/WebAuthn",
+      "More frequent password expiration alone"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "Origin-bound public-key authentication is resistant to credential replay on lookalike sites."
   },
   {
     "id": 3030,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #30)",
+    "question": "An administrator needs to access a production server. Which control best limits the risk of direct exposure of administrative interfaces?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "Expose remote administration to the internet",
+      "Use a shared root password",
+      "Allow access from any device",
+      "Require access through a monitored privileged access management gateway"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "A controlled gateway centralizes authentication, authorization, session monitoring, and access policy."
   },
   {
     "id": 3031,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #31)",
+    "question": "A company needs to ensure a user can access records only for their own region. Which authorization approach is most suitable?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Attribute-based access control using user and resource attributes",
+      "Anonymous access",
+      "Unrestricted DAC",
+      "Shared credentials"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "ABAC can evaluate attributes such as region, role, resource sensitivity, and context."
   },
   {
     "id": 3032,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #32)",
+    "question": "A user is allowed to view a document but not change it. Which permission is being granted?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Full control",
+      "Read-only access",
+      "Ownership transfer",
+      "Administrative delegation"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "Read-only permissions allow viewing while withholding modification rights."
   },
   {
     "id": 3033,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #33)",
+    "question": "A file owner grants a colleague access to a document and can later change that permission. Which model does this illustrate?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Mandatory Access Control",
+      "Time-based access control",
+      "Discretionary Access Control (DAC)",
+      "Network access control"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "DAC allows the resource owner or an authorized subject to determine access permissions."
   },
   {
     "id": 3034,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #34)",
+    "question": "A classified system prevents a user with a lower clearance from reading a higher-classification file, regardless of the file owner’s preference. Which model is this?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "Discretionary Access Control",
+      "Rule-free access",
+      "Open authorization",
+      "Mandatory Access Control (MAC)"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "MAC enforces centrally defined classification and clearance rules."
   },
   {
     "id": 3035,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #35)",
+    "question": "A company wants a cashier to process sales but not approve refunds above a threshold. Which principle is most relevant?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Separation of duties",
+      "Single sign-on",
+      "Password reuse",
+      "Unrestricted delegation"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "Separating transaction initiation and approval reduces fraud and error opportunities."
   },
   {
     "id": 3036,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #36)",
+    "question": "An administrator uses a normal account for email and a separate privileged account only for administration. What risk does this reduce?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Need for authentication",
+      "Exposure of privileged credentials during routine activities",
+      "Need for audit logs",
+      "Risk of power failure"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "Separating accounts limits the chance that everyday browsing or email compromises administrative credentials."
   },
   {
     "id": 3037,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #37)",
+    "question": "A user repeatedly fails login attempts and the account is temporarily locked. What is the primary security purpose?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Encrypt stored files",
+      "Provide non-repudiation",
+      "Slow or prevent password-guessing attempts",
+      "Improve network throughput"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "Rate limiting or lockout can make repeated guessing more difficult, though it must be balanced against denial-of-service risks."
   },
   {
     "id": 3038,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #38)",
+    "question": "A system records successful and failed logins with timestamps and user identities. Which AAA function is most directly represented?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "Authentication",
+      "Authorization",
+      "Identification",
+      "Accounting"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "Accounting records resource use and activity for audit, monitoring, and investigation."
   },
   {
     "id": 3039,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #39)",
+    "question": "A user enters a username to claim an identity before proving it with a password. What is the username step called?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Identification",
+      "Authorization",
+      "Accounting",
+      "Federation"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "Identification is the assertion of an identity; authentication verifies the claim."
   },
   {
     "id": 3040,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #40)",
+    "question": "A security team finds an active session belonging to an account that has just been disabled. What should it do?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Wait for the session to expire next month",
+      "Revoke the session or associated tokens",
+      "Rename the account",
+      "Remove the audit trail"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "B",
+    "explanation": "Disabling an account should be accompanied by terminating existing sessions and credentials where supported."
   },
   {
     "id": 3041,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #41)",
+    "question": "An organization allows contractors to access a portal only from managed devices that meet security requirements. Which type of condition is being evaluated?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Data classification only",
+      "User job title only",
+      "Device posture",
+      "File ownership"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "Device posture can include patch level, encryption, endpoint protection, and management status."
   },
   {
     "id": 3042,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #42)",
+    "question": "A system grants a user temporary access to a sensitive file for a defined project and automatically removes it afterward. What control is this?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "Permanent privilege assignment",
+      "Anonymous access",
+      "Password escrow",
+      "Time-bound access"
     ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "D",
+    "explanation": "Time-bound permissions expire automatically, reducing lingering access."
   },
   {
     "id": 3043,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #43)",
+    "question": "An employee shares their password with a teammate to avoid delays. What is the key security problem?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Actions can no longer be reliably attributed to the individual user",
+      "Passwords become encrypted",
+      "Authorization becomes role-based",
+      "Availability automatically improves"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "Shared credentials undermine accountability and make it difficult to determine who performed an action."
   },
   {
     "id": 3044,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #44)",
+    "question": "A privileged access system records administrator keystrokes and commands during a sensitive session. What is the primary benefit?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Automatic data classification",
+      "Privileged session accountability and investigation",
+      "Elimination of all insider risk",
+      "Replacement of access approval"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
-  },
-  {
-    "id": 3045,
-    "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #45)",
-    "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
-    ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
-  },
-  {
-    "id": 3046,
-    "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #46)",
-    "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
-    ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
-  },
-  {
-    "id": 3047,
-    "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #47)",
-    "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
-    ],
-    "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
-  },
-  {
-    "id": 3048,
-    "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #48)",
-    "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
-    ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
-  },
-  {
-    "id": 3049,
-    "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #49)",
-    "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
-    ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
-  },
-  {
-    "id": 3050,
-    "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #50)",
-    "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
-    ],
-    "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "answer": "B",
+    "explanation": "Session recording provides an audit trail of high-risk administrative activity."
   }
 ]

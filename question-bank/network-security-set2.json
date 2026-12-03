@@ -648,5 +648,395 @@
     ],
     "answer": "A",
     "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4051,
+    "domain": "Network Security",
+    "question": "A router forwards packets between different IP networks. At which OSI layer does this primary function occur?",
+    "options": [
+      "Layer 3 — Network",
+      "Layer 1 — Physical",
+      "Layer 2 — Data Link",
+      "Layer 7 — Application"
+    ],
+    "answer": "A",
+    "explanation": "The network layer handles logical addressing and routing between networks."
+  },
+  {
+    "id": 4052,
+    "domain": "Network Security",
+    "question": "A switch forwards Ethernet frames based on MAC addresses within a local network. Which OSI layer is primarily involved?",
+    "options": [
+      "Layer 3 — Network",
+      "Layer 2 — Data Link",
+      "Layer 4 — Transport",
+      "Layer 6 — Presentation"
+    ],
+    "answer": "B",
+    "explanation": "Layer 2 uses MAC addresses and frame switching within a local network segment."
+  },
+  {
+    "id": 4053,
+    "domain": "Network Security",
+    "question": "A firewall rule permits HTTPS traffic to a public web server while blocking unsolicited inbound connections to other ports. What is the firewall enforcing?",
+    "options": [
+      "Data classification",
+      "Password aging",
+      "Network traffic access control",
+      "File integrity hashing"
+    ],
+    "answer": "C",
+    "explanation": "Firewall rules allow or deny traffic based on defined attributes such as source, destination, protocol, and port."
+  },
+  {
+    "id": 4054,
+    "domain": "Network Security",
+    "question": "A network administrator separates guest Wi-Fi from internal corporate systems using VLANs and firewall rules. What is the primary benefit?",
+    "options": [
+      "Faster password recovery",
+      "Automatic encryption of all files",
+      "Elimination of phishing",
+      "Network segmentation"
+    ],
+    "answer": "D",
+    "explanation": "Segmentation limits direct connectivity and can reduce lateral movement between trust zones."
+  },
+  {
+    "id": 4055,
+    "domain": "Network Security",
+    "question": "A company wants remote employees to create an encrypted connection to its internal network over the internet. Which technology is commonly used?",
+    "options": [
+      "Virtual Private Network (VPN)",
+      "DNS zone transfer",
+      "Network address translation only",
+      "Simple Network Management Protocol"
+    ],
+    "answer": "A",
+    "explanation": "A VPN creates an encrypted tunnel over an untrusted network."
+  },
+  {
+    "id": 4056,
+    "domain": "Network Security",
+    "question": "A VPN uses IPsec to protect traffic at the network layer. What security service can IPsec provide?",
+    "options": [
+      "Application rendering",
+      "Confidentiality, integrity, and peer authentication",
+      "Email spam filtering only",
+      "Physical access logging"
+    ],
+    "answer": "B",
+    "explanation": "IPsec can protect IP packets using encryption, integrity checks, and authentication mechanisms."
+  },
+  {
+    "id": 4057,
+    "domain": "Network Security",
+    "question": "A network sensor detects suspicious traffic by comparing packets against known malicious signatures. What detection method is this?",
+    "options": [
+      "Anomaly-only detection",
+      "Physical inspection",
+      "Signature-based detection",
+      "Risk acceptance"
+    ],
+    "answer": "C",
+    "explanation": "Signature detection matches observed activity to known patterns or indicators."
+  },
+  {
+    "id": 4058,
+    "domain": "Network Security",
+    "question": "A monitoring system alerts when network behavior deviates significantly from an established baseline. What method is this?",
+    "options": [
+      "Signature-only detection",
+      "Static routing",
+      "Data masking",
+      "Anomaly-based detection"
+    ],
+    "answer": "D",
+    "explanation": "Anomaly detection identifies deviations from expected behavior, including potentially unknown threats."
+  },
+  {
+    "id": 4059,
+    "domain": "Network Security",
+    "question": "A company places a public-facing web server in a separate network zone between the internet and its internal network. What is this zone commonly called?",
+    "options": [
+      "Demilitarized zone (DMZ)",
+      "Management plane",
+      "Loopback interface",
+      "Storage area network"
+    ],
+    "answer": "A",
+    "explanation": "A DMZ hosts externally accessible systems while separating them from the trusted internal network."
+  },
+  {
+    "id": 4060,
+    "domain": "Network Security",
+    "question": "A DNS resolver is manipulated so users are directed to a fraudulent IP address for a legitimate domain. What attack is this?",
+    "options": [
+      "ARP inspection",
+      "DNS spoofing or poisoning",
+      "Port scanning",
+      "Packet fragmentation"
+    ],
+    "answer": "B",
+    "explanation": "DNS poisoning corrupts name-resolution data so clients are sent to attacker-controlled destinations."
+  },
+  {
+    "id": 4061,
+    "domain": "Network Security",
+    "question": "A local attacker sends forged messages associating their MAC address with another host’s IP address. What attack is this?",
+    "options": [
+      "DNSSEC validation",
+      "IPsec tunneling",
+      "ARP spoofing",
+      "Network segmentation"
+    ],
+    "answer": "C",
+    "explanation": "ARP spoofing can redirect local network traffic through the attacker."
+  },
+  {
+    "id": 4062,
+    "domain": "Network Security",
+    "question": "A network team configures switches to prevent unauthorized devices from connecting to unused wall ports. Which control is most relevant?",
+    "options": [
+      "Open wireless authentication",
+      "Unrestricted trunking",
+      "Public DNS recursion",
+      "Port security and disabling unused switch ports"
+    ],
+    "answer": "D",
+    "explanation": "Switch port controls restrict access and reduce opportunities for unauthorized network attachment."
+  },
+  {
+    "id": 4063,
+    "domain": "Network Security",
+    "question": "A wireless network requires users to authenticate individually and uses strong encryption rather than a shared open password. Which standard is commonly recommended for enterprise Wi-Fi?",
+    "options": [
+      "WPA3-Enterprise",
+      "WEP",
+      "Open Wi-Fi",
+      "WPA with TKIP"
+    ],
+    "answer": "A",
+    "explanation": "WPA3-Enterprise uses enterprise authentication, typically with 802.1X and an authentication server."
+  },
+  {
+    "id": 4064,
+    "domain": "Network Security",
+    "question": "A network access control solution checks whether a connecting laptop has current patches and endpoint protection before granting access. What is being evaluated?",
+    "options": [
+      "Domain registration age",
+      "Endpoint compliance or posture",
+      "User’s desk location",
+      "Printer toner level"
+    ],
+    "answer": "B",
+    "explanation": "Network access control can evaluate device health before allowing access to network resources."
+  },
+  {
+    "id": 4065,
+    "domain": "Network Security",
+    "question": "An organization wants to block malicious websites and enforce domain-based policies for users. Which control can help?",
+    "options": [
+      "DHCP relay",
+      "Network time protocol",
+      "Secure web gateway or DNS filtering",
+      "File compression"
+    ],
+    "answer": "C",
+    "explanation": "Web gateways and DNS filtering can block access to known malicious or prohibited destinations."
+  },
+  {
+    "id": 4066,
+    "domain": "Network Security",
+    "question": "A server should accept SSH administration only from a designated management subnet. What is the best way to enforce this?",
+    "options": [
+      "Allow SSH from any address",
+      "Disable authentication",
+      "Publish the private key",
+      "Restrict inbound firewall rules to the management subnet"
+    ],
+    "answer": "D",
+    "explanation": "Source-based firewall restrictions limit the systems that can reach the administrative service."
+  },
+  {
+    "id": 4067,
+    "domain": "Network Security",
+    "question": "A network engineer observes a large volume of unsolicited traffic overwhelming a public service. What type of attack may be occurring?",
+    "options": [
+      "Denial-of-service (DoS)",
+      "Credential stuffing",
+      "Data classification",
+      "Privilege escalation"
+    ],
+    "answer": "A",
+    "explanation": "DoS attacks attempt to exhaust service or network resources and make them unavailable."
+  },
+  {
+    "id": 4068,
+    "domain": "Network Security",
+    "question": "Many compromised devices send traffic toward one target to overwhelm it. What is this attack commonly called?",
+    "options": [
+      "Man-in-the-middle",
+      "Distributed denial-of-service (DDoS)",
+      "SQL injection",
+      "Tailgating"
+    ],
+    "answer": "B",
+    "explanation": "A DDoS attack uses multiple sources to overwhelm a target and complicate filtering."
+  },
+  {
+    "id": 4069,
+    "domain": "Network Security",
+    "question": "An attacker secretly intercepts and possibly alters communication between two parties who believe they are communicating directly. What attack is this?",
+    "options": [
+      "Brute-force attack",
+      "Data remanence",
+      "Man-in-the-middle (MitM)",
+      "Privilege creep"
+    ],
+    "answer": "C",
+    "explanation": "A MitM attack places the adversary between communicating parties to observe or modify traffic."
+  },
+  {
+    "id": 4070,
+    "domain": "Network Security",
+    "question": "A network administrator enables TLS for a website. What is the main security benefit?",
+    "options": [
+      "Encrypts every file at rest automatically",
+      "Prevents all endpoint malware",
+      "Replaces user authorization",
+      "Protects data in transit and helps authenticate the server"
+    ],
+    "answer": "D",
+    "explanation": "TLS provides encrypted transport and integrity protection; certificates help authenticate the server identity."
+  },
+  {
+    "id": 4071,
+    "domain": "Network Security",
+    "question": "A firewall tracks the state of network connections and allows return traffic associated with an established session. What type is it?",
+    "options": [
+      "Stateful firewall",
+      "Packet repeater",
+      "Hub",
+      "Unmanaged bridge"
+    ],
+    "answer": "A",
+    "explanation": "A stateful firewall maintains connection state and evaluates traffic in that context."
+  },
+  {
+    "id": 4072,
+    "domain": "Network Security",
+    "question": "A firewall evaluates each packet independently using addresses, ports, and protocol fields without tracking sessions. What type is this?",
+    "options": [
+      "Stateful inspection firewall",
+      "Stateless packet-filtering firewall",
+      "Web application firewall",
+      "Endpoint detection platform"
+    ],
+    "answer": "B",
+    "explanation": "Stateless filters make decisions from packet headers without maintaining connection state."
+  },
+  {
+    "id": 4073,
+    "domain": "Network Security",
+    "question": "A web application firewall is deployed in front of an online store. What is its primary focus?",
+    "options": [
+      "Routing between autonomous systems",
+      "Encrypting laptop disks",
+      "Inspecting and filtering HTTP/HTTPS application traffic",
+      "Assigning IP addresses"
+    ],
+    "answer": "C",
+    "explanation": "A WAF helps protect web applications from attacks such as injection and cross-site scripting."
+  },
+  {
+    "id": 4074,
+    "domain": "Network Security",
+    "question": "A network uses DHCP to automatically provide clients with IP configuration. What risk should administrators manage?",
+    "options": [
+      "Excessive disk encryption",
+      "Expired digital signatures",
+      "Weak physical locks",
+      "Rogue DHCP servers providing malicious network settings"
+    ],
+    "answer": "D",
+    "explanation": "An unauthorized DHCP server can supply attacker-controlled gateways or DNS resolvers."
+  },
+  {
+    "id": 4075,
+    "domain": "Network Security",
+    "question": "A network team uses network address translation at the internet edge. What does NAT primarily do?",
+    "options": [
+      "Translate IP address information between network address spaces",
+      "Encrypt application payloads",
+      "Authenticate users with biometrics",
+      "Detect malicious file hashes"
+    ],
+    "answer": "A",
+    "explanation": "NAT maps addresses, commonly allowing private internal addresses to share public address space."
+  },
+  {
+    "id": 4076,
+    "domain": "Network Security",
+    "question": "A packet capture is needed to investigate suspicious communication. Which tool category is appropriate?",
+    "options": [
+      "Password vault",
+      "Protocol analyzer or packet sniffer",
+      "Disk imaging tool",
+      "Badge management system"
+    ],
+    "answer": "B",
+    "explanation": "Packet analyzers capture and inspect network traffic to support troubleshooting and investigation."
+  },
+  {
+    "id": 4077,
+    "domain": "Network Security",
+    "question": "A company configures network devices to send logs to a centralized collector using a secure management network. What is the benefit?",
+    "options": [
+      "Automatic removal of vulnerabilities",
+      "Guaranteed zero packet loss",
+      "Centralized monitoring and investigation",
+      "Replacement of access controls"
+    ],
+    "answer": "C",
+    "explanation": "Central collection supports correlation, retention, and detection while reducing reliance on local device logs."
+  },
+  {
+    "id": 4078,
+    "domain": "Network Security",
+    "question": "An attacker scans a range of TCP ports to identify listening services. What is the likely purpose?",
+    "options": [
+      "Recovering deleted files",
+      "Encrypting network traffic",
+      "Validating employee identity",
+      "Discovering exposed services and potential attack paths"
+    ],
+    "answer": "D",
+    "explanation": "Port scanning maps reachable services that may warrant further assessment or exploitation."
+  },
+  {
+    "id": 4079,
+    "domain": "Network Security",
+    "question": "An organization deploys an intrusion prevention system inline so it can block traffic matching malicious patterns. How does this differ from a passive IDS?",
+    "options": [
+      "An IPS can actively prevent or drop detected malicious traffic",
+      "An IDS always encrypts traffic",
+      "An IPS only records physical entry",
+      "There is no functional difference"
+    ],
+    "answer": "A",
+    "explanation": "An IDS primarily alerts; an inline IPS can take preventive action."
+  },
+  {
+    "id": 4080,
+    "domain": "Network Security",
+    "question": "A network engineer disables insecure legacy protocols and enables secure administrative protocols. Which security objective is being pursued?",
+    "options": [
+      "Increasing broadcast domains",
+      "Reducing exposure from weak or obsolete network services",
+      "Avoiding network documentation",
+      "Allowing anonymous management"
+    ],
+    "answer": "B",
+    "explanation": "Removing insecure protocols reduces opportunities for interception, downgrade, and exploitation."
   }
 ]
