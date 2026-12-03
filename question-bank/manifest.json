@@ -5,7 +5,7 @@
       "name": "Access Controls Concepts",
       "weight": 0.22,
       "file": "question-bank/access-controls-set2.json",
-      "question_count": 50
+      "question_count": 44
     },
     {
       "name": "Access Controls Concepts",
@@ -17,25 +17,25 @@
       "name": "Business Continuity, DR & Incident Response",
       "weight": 0.1,
       "file": "question-bank/bc-dr-incident-response-set2.json",
-      "question_count": 50
+      "question_count": 44
     },
     {
       "name": "Network Security",
       "weight": 0.24,
       "file": "question-bank/network-security-set2.json",
-      "question_count": 50
+      "question_count": 80
     },
     {
       "name": "Security Operations",
       "weight": 0.18,
       "file": "question-bank/security-operations-set2.json",
-      "question_count": 50
+      "question_count": 44
     },
     {
       "name": "Security Principles",
       "weight": 0.26,
       "file": "question-bank/security-principles-set2.json",
-      "question_count": 50
+      "question_count": 80
     }
   ]
 }
