@@ -184,470 +184,470 @@
   {
     "id": 4015,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #15)",
+    "question": "A network administrator wants to limit broadcast traffic and separate departments while using the same physical switch infrastructure. Which technology provides logical Layer 2 separation?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "VLANs",
+      "NAT",
+      "TLS",
+      "Port mirroring"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "VLANs create separate logical broadcast domains on shared switching infrastructure, helping contain traffic and support segmentation."
   },
   {
     "id": 4016,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #16)",
+    "question": "A company needs to allow only approved devices to use wired network ports. Which switch feature can restrict access based on device identity or MAC address?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Port security",
+      "Dynamic routing",
+      "Network address translation",
+      "DNS forwarding"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "Switch port security can limit which MAC addresses are permitted on a switch port and can take action when an unauthorized address appears."
   },
   {
     "id": 4017,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #17)",
+    "question": "A security analyst sees repeated connection attempts to many sequential ports on one server from a single source. What activity is most likely occurring?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "Port scanning",
+      "Data encryption",
+      "Load balancing",
+      "Address resolution"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "Sequential connection attempts across ports are characteristic of port scanning, often used to discover exposed services."
   },
   {
     "id": 4018,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #18)",
+    "question": "A company wants to prevent employees from connecting personal laptops to its internal network unless they meet security requirements. Which solution is designed for this purpose?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Network access control (NAC)",
+      "A content delivery network",
+      "A public DNS resolver",
+      "A network hub"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "NAC can authenticate devices and assess compliance with policies before granting or limiting network access."
   },
   {
     "id": 4019,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #19)",
+    "question": "An organization places externally accessible services in a network separated from its trusted internal LAN. What is the primary purpose of this design?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "To limit the impact of a compromise of a public-facing service",
+      "To eliminate the need for patching",
+      "To make all traffic anonymous",
+      "To replace endpoint protection"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "A screened subnet or DMZ isolates public-facing systems so compromise of one does not automatically provide access to the internal network."
   },
   {
     "id": 4020,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #20)",
+    "question": "A network administrator wants to ensure that only a specific management workstation can administer a router. Which control is most direct?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Restrict management access with an ACL to the approved source address",
+      "Enable broadcast forwarding",
+      "Allow management from every subnet",
+      "Disable authentication"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "An access control list can restrict management-plane services to trusted source addresses or management networks."
   },
   {
     "id": 4021,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #21)",
+    "question": "Which protocol securely provides remote command-line administration of network devices?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "SSH",
+      "Telnet",
+      "FTP",
+      "HTTP"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "SSH encrypts the administrative session, unlike Telnet, which sends session data in cleartext."
   },
   {
     "id": 4022,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #22)",
+    "question": "A network uses SNMP to monitor device health. Which configuration is preferable for protecting management information and authentication?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "SNMPv3 with authentication and privacy",
+      "SNMPv1 with a public community string",
+      "SNMPv2c with a shared default community",
+      "Unrestricted SNMP polling from the internet"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "SNMPv3 supports authentication and encryption (privacy), providing stronger protection than earlier community-string versions."
   },
   {
     "id": 4023,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #23)",
+    "question": "A company wants to ensure that internal DNS queries cannot be easily altered while traveling between a client and a resolver. Which technology can protect DNS query transport?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "DNS over TLS (DoT)",
+      "TFTP",
+      "ARP",
+      "ICMP redirect"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "DNS over TLS encrypts DNS traffic between the client and resolver, helping protect query confidentiality and integrity in transit."
   },
   {
     "id": 4024,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #24)",
+    "question": "An organization wants to reduce the risk that attackers can use forged source IP addresses to bypass network filters. Which measure helps address this?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Ingress and egress filtering",
+      "Disabling all routing",
+      "Using hubs instead of switches",
+      "Increasing DHCP lease duration"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "Ingress and egress filtering can reject traffic with source addresses that should not legitimately originate from the relevant network."
   },
   {
     "id": 4025,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #25)",
+    "question": "A router receives a packet whose destination is not in its routing table and has no default route. What should the router generally do?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "Drop the packet",
+      "Broadcast it on every interface",
+      "Encrypt it and forward it",
+      "Convert it into an Ethernet frame for all networks"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "Without a matching route or default route, the router cannot determine a next hop and generally discards the packet."
   },
   {
     "id": 4026,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #26)",
+    "question": "A network engineer configures redundant links between switches. Which protocol helps prevent Layer 2 switching loops?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Spanning Tree Protocol (STP)",
+      "File Transfer Protocol (FTP)",
+      "Simple Mail Transfer Protocol (SMTP)",
+      "Dynamic Host Configuration Protocol (DHCP)"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "STP identifies and blocks redundant Layer 2 paths as needed to prevent switching loops and broadcast storms."
   },
   {
     "id": 4027,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #27)",
+    "question": "A company wants to prioritize voice traffic over less time-sensitive downloads during congestion. Which network capability should it configure?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "Quality of Service (QoS)",
+      "Port address translation",
+      "DNS caching",
+      "MAC filtering"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "QoS classifies and prioritizes traffic so latency-sensitive applications such as voice can receive appropriate treatment."
   },
   {
     "id": 4028,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #28)",
+    "question": "A security team wants to observe copies of network packets without placing a monitoring device inline. Which switch capability can provide this?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Port mirroring (SPAN)",
+      "Port security shutdown",
+      "DHCP snooping",
+      "Link aggregation"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "Port mirroring copies traffic from selected ports or VLANs to a monitoring port for analysis without forwarding the monitored traffic through the sensor."
   },
   {
     "id": 4029,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #29)",
+    "question": "A network administrator wants to prevent rogue DHCP servers from assigning addresses to clients. Which switch security feature is designed to help?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "DHCP snooping",
+      "Spanning Tree Protocol",
+      "Network time protocol",
+      "Port aggregation"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "DHCP snooping distinguishes trusted and untrusted switch ports and can block unauthorized DHCP server messages."
   },
   {
     "id": 4030,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #30)",
+    "question": "A company wants to reduce the risk of ARP-based attacks on a switched network. Which control can validate ARP messages against trusted IP-to-MAC bindings?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Dynamic ARP Inspection (DAI)",
+      "DNS round robin",
+      "Static route redistribution",
+      "TLS inspection"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "Dynamic ARP Inspection checks ARP packets against trusted binding information, helping prevent forged ARP responses."
   },
   {
     "id": 4031,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #31)",
+    "question": "An attacker sends forged IPv6 router advertisements to redirect hosts to a malicious gateway. Which protocol feature is being abused?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "IPv6 Neighbor Discovery",
+      "IPv4 DHCP relay",
+      "TCP window scaling",
+      "DNSSEC"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "IPv6 Neighbor Discovery includes router advertisement messages; rogue advertisements can mislead hosts about network configuration."
   },
   {
     "id": 4032,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #32)",
+    "question": "A network team wants to protect IPv6 networks against unauthorized devices sending router advertisements. Which control is relevant on managed switches?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "RA Guard",
+      "NAT overload",
+      "WPA2-PSK",
+      "Port forwarding"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "RA Guard can filter unauthorized IPv6 router advertisement messages on switch ports."
   },
   {
     "id": 4033,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #33)",
+    "question": "A company uses 802.1X on wired switch ports. What is the primary purpose of 802.1X?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "Port-based network access authentication",
+      "Encrypting files stored on endpoints",
+      "Translating private addresses to public addresses",
+      "Resolving domain names"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "IEEE 802.1X provides port-based access control, commonly using an authenticator, supplicant, and authentication server."
   },
   {
     "id": 4034,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #34)",
+    "question": "In an 802.1X deployment, what role does a RADIUS server commonly perform?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Centralized authentication, authorization, and accounting",
+      "Packet fragmentation",
+      "IP address translation",
+      "Wireless signal amplification"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "RADIUS commonly provides centralized AAA services for network access, including 802.1X authentication decisions."
   },
   {
     "id": 4035,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #35)",
+    "question": "A wireless administrator selects WPA3-Personal for a small network. Which authentication method is associated with this mode?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "SAE (Simultaneous Authentication of Equals)",
+      "PAP",
+      "CHAP",
+      "Kerberos delegation"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "WPA3-Personal uses SAE, which improves resistance to offline password-guessing attacks compared with the older PSK handshake."
   },
   {
     "id": 4036,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #36)",
+    "question": "A company wants each employee to authenticate to enterprise Wi-Fi using individual credentials rather than a shared passphrase. Which approach is appropriate?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "WPA2/WPA3-Enterprise with 802.1X",
+      "An open wireless network",
+      "WEP with a shared key",
+      "MAC address randomization alone"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "Enterprise Wi-Fi uses 802.1X and an authentication service to authenticate users or devices individually."
   },
   {
     "id": 4037,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #37)",
+    "question": "A wireless access point is configured with a hidden SSID. What is the most accurate security assessment?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "It provides little meaningful security because the SSID can still be discovered",
+      "It encrypts all wireless traffic automatically",
+      "It prevents unauthorized clients from associating",
+      "It replaces strong wireless authentication"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "Disabling SSID broadcast does not provide meaningful access control; attackers can discover the network through wireless traffic."
   },
   {
     "id": 4038,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #38)",
+    "question": "A wireless network uses WEP. What should the administrator do?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Replace WEP with a modern secure configuration such as WPA2 or WPA3",
+      "Increase the WEP key length and keep it permanently",
+      "Hide the SSID to make WEP safe",
+      "Disable logging to reduce exposure"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "WEP is cryptographically broken and should be replaced with WPA2 or WPA3 using strong authentication and encryption."
   },
   {
     "id": 4039,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #39)",
+    "question": "A company needs to connect two offices over a public network while protecting traffic between their gateways. Which VPN arrangement is commonly used?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "Site-to-site VPN",
+      "Remote desktop without encryption",
+      "Open proxy",
+      "Guest wireless bridge"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "A site-to-site VPN creates a protected tunnel between network gateways, connecting the offices across an untrusted network."
   },
   {
     "id": 4040,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #40)",
+    "question": "A remote employee connects to the corporate network through a VPN. What additional control is important because a VPN alone does not guarantee that the endpoint is safe?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Endpoint security and device compliance checks",
+      "Disabling multifactor authentication",
+      "Allowing unrestricted access to every server",
+      "Sharing the VPN credentials with coworkers"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "VPN encryption protects traffic in transit, but endpoint controls and access policies are still needed to manage compromised or noncompliant devices."
   },
   {
     "id": 4041,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #41)",
+    "question": "A network security device blocks traffic based on known attack signatures but may miss previously unseen attacks. What is a key limitation of this approach?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "It may not recognize novel threats without matching signatures",
+      "It cannot inspect network packets",
+      "It automatically encrypts malicious traffic",
+      "It prevents all insider threats"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "Signature-based detection depends on known patterns and may fail to identify new or modified attacks that lack a matching signature."
   },
   {
     "id": 4042,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #42)",
+    "question": "An IDS generates an alert after detecting suspicious traffic. What must generally happen for the traffic to be blocked automatically?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "A prevention capability or inline enforcement action must be configured",
+      "The IDS must be connected to a printer",
+      "The alert must be exported to a spreadsheet",
+      "The network must disable all routing"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "A passive IDS primarily detects and alerts; automatic blocking typically requires an inline IPS or integration with an enforcement control."
   },
   {
     "id": 4043,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #43)",
+    "question": "A company wants to detect abnormal outbound data transfers that may indicate exfiltration. Which monitoring approach is most useful?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "Establish normal traffic baselines and alert on unusual volume or destinations",
+      "Disable outbound logging",
+      "Monitor only keyboard activity",
+      "Allow all outbound destinations by default"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "Baseline and anomaly monitoring can reveal unusual transfer volumes, destinations, or timing that may indicate data exfiltration."
   },
   {
     "id": 4044,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #44)",
+    "question": "A network administrator needs to verify that a firewall rule is not unintentionally exposing a service to the internet. What should be done?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Review the effective rule set and test the externally reachable service exposure",
+      "Assume the default policy is secure",
+      "Disable firewall logging",
+      "Rely only on the server's desktop firewall icon"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "Reviewing effective rules and validating exposure helps identify overly broad or shadowed rules that unintentionally permit inbound access."
   },
   {
     "id": 4045,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #45)",
+    "question": "A firewall rule allows inbound TCP connections to a server's port 3389 from any internet address. What is the primary concern?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "Remote Desktop is exposed broadly and may be targeted for compromise",
+      "DNS records will stop resolving",
+      "The server will no longer receive updates",
+      "All outbound traffic will be encrypted"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "Exposing remote administration services to the entire internet increases attack surface; access should be restricted and protected with strong authentication and other controls."
   },
   {
     "id": 4046,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #46)",
+    "question": "A network administrator configures an outbound rule to prevent workstations from connecting directly to external DNS servers. What is the likely security objective?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Ensure DNS requests use approved resolvers and policies",
+      "Increase the number of public IP addresses",
+      "Disable all name resolution",
+      "Prevent users from accessing internal file shares"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "Restricting direct external DNS can enforce approved resolvers, filtering, logging, and threat protection policies."
   },
   {
     "id": 4047,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #47)",
+    "question": "A company deploys DNS filtering that blocks requests to domains associated with malware. Which security benefit does this provide?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "It can prevent users from resolving known malicious domains",
+      "It guarantees that downloaded files are harmless",
+      "It replaces endpoint detection and response",
+      "It encrypts all application traffic"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "DNS filtering can block access to known malicious domains, reducing exposure to phishing, malware hosting, and command-and-control infrastructure."
   },
   {
     "id": 4048,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #48)",
+    "question": "A network engineer wants to protect the integrity of DNS records by allowing resolvers to validate digitally signed DNS data. Which technology is designed for this?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "DNSSEC",
+      "SNMPv3",
+      "SFTP",
+      "802.1X"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "DNSSEC uses digital signatures to help resolvers verify the authenticity and integrity of DNS data."
   },
   {
     "id": 4049,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #49)",
+    "question": "A company uses a reverse proxy in front of several internal web servers. What is a common security-related benefit?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "It can conceal backend servers and centralize TLS termination and request controls",
+      "It eliminates the need for application updates",
+      "It prevents all denial-of-service attacks",
+      "It replaces network routing"
     ],
     "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "explanation": "A reverse proxy can shield backend infrastructure and centralize functions such as TLS handling, filtering, and request routing."
   },
   {
     "id": 4050,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #50)",
+    "question": "A business distributes incoming web requests across multiple servers to improve availability. Which technology is being used?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "Load balancing",
+      "Packet sniffing",
+      "Address resolution",
+      "Network time synchronization"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "Load balancing distributes requests across multiple servers to improve capacity and availability."
   },
   {
     "id": 4051,
