@@ -1,0 +1,39 @@
+name: Update Question Bank Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "question-bank/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Regenerate question-bank/manifest.json
+        run: python3 scripts/generate_manifest.py
+
+      - name: Commit and push updated manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet question-bank/manifest.json; then
+            echo "No manifest changes detected."
+          else
+            git add question-bank/manifest.json
+            git commit -m "chore(question-bank): update manifest.json"
+            git push
+          fi
