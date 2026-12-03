@@ -2,1041 +2,1561 @@
   {
     "id": 4001,
     "domain": "Network Security",
-    "question": "Which OSI layer is responsible for end-to-end reliable or best-effort delivery, segmentation, and port/protocol addressing (such as TCP and UDP)?",
+    "question": "At which OSI layer do port numbers operate, and what does that enable a firewall to do?",
     "options": [
-      "Layer 4 — Transport Layer",
-      "Layer 1 — Physical Layer",
-      "Layer 2 — Data Link Layer",
-      "Layer 3 — Network Layer"
+      "Layer 4, allowing rules that permit or deny specific services such as TCP 443",
+      "Layer 3, allowing rules based on source and destination IP addresses",
+      "Layer 2, allowing rules based on MAC addresses within a broadcast domain",
+      "Layer 7, allowing rules based on the content of application requests"
     ],
     "answer": "A",
-    "explanation": "Layer 4 (Transport) handles segmentation, flow control, reliability (TCP) or low-latency datagrams (UDP), and port numbers."
+    "explanation": "TCP and UDP port numbers are transport layer constructs, which is why a stateful firewall can distinguish web traffic from database traffic without inspecting payloads. Layer 3 filtering sees only addresses, layer 2 sees hardware addresses, and layer 7 inspection requires a proxy or application-aware device."
   },
   {
     "id": 4002,
     "domain": "Network Security",
-    "question": "Which OSI layer handles data formatting, character encoding, compression, and encryption/decryption representation?",
+    "question": "Which OSI layer is responsible for translating data representation, including character encoding and encryption formatting, between applications?",
     "options": [
-      "Layer 6 — Presentation Layer",
-      "Layer 2 — Data Link Layer",
-      "Layer 3 — Network Layer",
-      "Layer 4 — Transport Layer"
+      "Layer 7, the application layer",
+      "Layer 4, the transport layer",
+      "Layer 6, the presentation layer",
+      "Layer 5, the session layer"
     ],
-    "answer": "A",
-    "explanation": "Layer 6 (Presentation) deals with data syntax, translation, compression, and encryption presentation."
+    "answer": "C",
+    "explanation": "The presentation layer handles format conversion, character sets, compression and the representation of encrypted data so that differing systems can interpret each other's output. The session layer manages dialogue setup and teardown, and the application layer provides the interface to the user's program."
   },
   {
     "id": 4003,
     "domain": "Network Security",
-    "question": "Which OSI layer manages establishing, maintaining, and terminating communication sessions between applications?",
+    "question": "Two applications establish a long-running dialogue with checkpoints that allow it to resume after interruption. Which OSI layer provides this?",
     "options": [
-      "Layer 5 — Session Layer",
-      "Layer 1 — Physical Layer",
-      "Layer 2 — Data Link Layer",
-      "Layer 3 — Network Layer"
+      "Layer 3, the network layer",
+      "Layer 5, the session layer",
+      "Layer 4, the transport layer",
+      "Layer 6, the presentation layer"
     ],
-    "answer": "A",
-    "explanation": "Layer 5 (Session) coordinates session setup, maintenance, checkpoints, and teardown between endpoints."
+    "answer": "B",
+    "explanation": "Session layer functions include establishing, maintaining, synchronizing and terminating conversations between applications. Reliable delivery, sequencing and retransmission are transport layer services, which is a separate concern from managing the dialogue itself."
   },
   {
     "id": 4004,
     "domain": "Network Security",
-    "question": "What is the primary security purpose of network segmentation (such as VLANs and subnets)?",
+    "question": "After a compromise of a single workstation, an attacker reached servers across the entire corporate network. Which design weakness MOST directly enabled this?",
     "options": [
-      "Isolating sensitive systems and limiting how easily an attacker can move laterally across the network",
-      "Eliminating the need for firewalls or access controls",
-      "Making all devices share one giant broadcast domain",
-      "Disabling encryption on internal traffic"
+      "An absence of antivirus software on the affected workstation",
+      "Use of private IPv4 addressing throughout the internal network",
+      "Lack of encryption on internal application traffic",
+      "A flat network with no segmentation between user and server zones"
     ],
-    "answer": "A",
-    "explanation": "Segmentation contains breaches within specific zones and restricts lateral movement to unrelated or high-value systems."
+    "answer": "D",
+    "explanation": "Segmentation limits how far an attacker can move once inside, which is why east-west controls matter as much as the perimeter. Endpoint protection might have stopped the initial infection but would not bound the spread, and addressing and encryption do not restrict reachability between hosts."
   },
   {
     "id": 4005,
     "domain": "Network Security",
-    "question": "What is a 'firewall' rulebase evaluated top-to-bottom typically expected to end with?",
+    "question": "A firewall rule base is evaluated from top to bottom. A broad permit rule is placed above a narrower deny rule for the same traffic. What is the result?",
     "options": [
-      "An explicit or implicit 'deny all' (default-deny) rule",
-      "An 'allow all from anywhere' rule",
-      "A rule that disables logging",
-      "A rule that forwards all traffic to public IP 0.0.0.0"
+      "The traffic is denied, because deny rules always take precedence over permit rules",
+      "The traffic is permitted but logged as a rule conflict for administrator review",
+      "The traffic is denied, because the most specific rule is evaluated first",
+      "The traffic is permitted, because evaluation stops at the first matching rule"
     ],
-    "answer": "A",
-    "explanation": "Ending firewall policy evaluation with default-deny ensures traffic not explicitly permitted is blocked."
+    "answer": "D",
+    "explanation": "Rule order determines the outcome in a first-match system, so a permissive rule above a restrictive one silently nullifies it. This is why rule bases are ordered from specific to general and end with an explicit deny-all, and why periodic rule review matters."
   },
   {
     "id": 4006,
     "domain": "Network Security",
-    "question": "Why is unencrypted management traffic (such as HTTP, Telnet, or SNMPv1/v2c) risky on networks?",
+    "question": "A network team still manages switches using Telnet on an internal VLAN. Which argument BEST justifies migrating to SSH?",
     "options": [
-      "Credentials, commands, and configuration data can be intercepted or modified in transit",
-      "It automatically blocks port 443",
-      "It prevents switches from forwarding frames",
-      "It requires hardware tokens on every packet"
+      "Telnet cannot support the number of concurrent sessions the team needs",
+      "Telnet sends credentials and commands in cleartext across the segment",
+      "Telnet consumes more bandwidth than SSH for an equivalent session",
+      "Telnet is unable to reach devices located on a different IP subnet"
     ],
-    "answer": "A",
-    "explanation": "Plaintext protocols expose credentials and sensitive data to eavesdropping or tampering; encrypted alternatives like SSH, HTTPS, and SNMPv3 protect them."
+    "answer": "B",
+    "explanation": "The problem is confidentiality and integrity: a device on the path, a mirrored port or an ARP spoofing attack yields full administrative credentials. Internal networks are not trustworthy by default, which is the core reasoning behind zero trust and secure management protocols."
   },
   {
     "id": 4007,
     "domain": "Network Security",
-    "question": "What is a 'Man-in-the-Middle (MitM)' attack?",
+    "question": "An attacker positions themselves between a user and a web service, relaying and modifying traffic in both directions. Which control MOST directly prevents this?",
     "options": [
-      "An attack where an adversary intercepts, reads, or alters communication between two parties without their knowledge",
-      "A physical lockpicking technique",
-      "A hard drive formatting command",
-      "A type of backup tape"
+      "A stateful firewall that tracks the state of each permitted session",
+      "Network address translation that conceals the client's real address",
+      "TLS with certificate validation, so a substituted server is rejected",
+      "An intrusion detection sensor watching a mirrored copy of the traffic"
     ],
-    "answer": "A",
-    "explanation": "In a MitM attack, an attacker positions themselves in the communication path to observe or manipulate traffic between endpoints."
+    "answer": "C",
+    "explanation": "On-path attacks are defeated by authenticating the endpoint and protecting the channel, which is what certificate validation plus encryption provides. Firewalls and NAT do not verify who is at the other end, and passive detection may notice anomalies but does not prevent the interception."
   },
   {
     "id": 4008,
     "domain": "Network Security",
-    "question": "What is 'DNS poisoning / spoofing'?",
+    "question": "Users are reaching a convincing fake banking site despite typing the correct domain name. Which attack should be suspected?",
     "options": [
-      "Corrupting DNS resolution or returning forged DNS responses so users are directed to malicious or unintended IP addresses",
-      "Overheating a DNS server fan",
-      "Encrypting all DNS queries with TLS",
-      "Assigning static IPv6 addresses"
+      "DNS poisoning or spoofing, returning a forged address for a real name",
+      "A SYN flood that exhausts the connection table on the bank's servers",
+      "ARP spoofing carried out on the bank's own internal network segment",
+      "Session hijacking performed with a stolen authentication cookie"
     ],
     "answer": "A",
-    "explanation": "DNS spoofing/poisoning manipulates name-to-IP resolution so clients connect to attacker-controlled infrastructure instead of the real destination."
+    "explanation": "When the correct name resolves to the wrong address, the resolution path has been manipulated through cache poisoning, a compromised resolver, or modified host settings. ARP spoofing affects only the local segment, a SYN flood causes denial of service, and session hijacking requires an existing authenticated session."
   },
   {
     "id": 4009,
     "domain": "Network Security",
-    "question": "What does a 'Virtual Private Network (VPN)' provide over an untrusted network like the public internet?",
+    "question": "A remote worker connects through a corporate VPN. Which statement accurately describes what the VPN does and does not provide?",
     "options": [
-      "Encrypted tunneling (confidentiality and integrity) between endpoints or networks",
-      "Guaranteed immunity from endpoint malware",
-      "Free high-speed fiber cabling",
-      "Automatic removal of phishing emails"
+      "It protects traffic in transit and verifies the device is free of malware",
+      "It protects traffic in transit and the endpoints, but not a compromised device",
+      "It conceals user activity from the corporate security team and outsiders",
+      "It removes the need to authenticate separately to internal applications"
     ],
-    "answer": "A",
-    "explanation": "A VPN encrypts and encapsulates traffic in a tunnel over untrusted networks, though endpoint security is still required."
+    "answer": "B",
+    "explanation": "A VPN creates an encrypted, authenticated tunnel over an untrusted network, which addresses eavesdropping and tampering on the path. It says nothing about the health of the connecting device, which is why posture checking, endpoint protection and per-application authorization remain necessary."
   },
   {
     "id": 4010,
     "domain": "Network Security",
-    "question": "Which network security control inspects traffic specifically aimed at web applications (HTTP/HTTPS) to help block attacks like SQL injection and XSS?",
+    "question": "An online store needs protection against SQL injection and cross-site scripting attempts aimed at its application. Which control is designed for this?",
     "options": [
-      "Web Application Firewall (WAF)",
-      "Patch cable",
-      "Loopback adapter",
-      "UPS battery"
+      "A stateful network firewall filtering by port and protocol",
+      "An intrusion detection system monitoring a mirrored network segment",
+      "A reverse proxy performing TLS termination without inspection",
+      "A web application firewall inspecting HTTP and HTTPS requests"
     ],
-    "answer": "A",
-    "explanation": "A WAF focuses on web application traffic patterns and payloads to defend web apps against common web exploits."
+    "answer": "D",
+    "explanation": "Application-layer attacks arrive inside permitted HTTPS traffic, so a device must parse the request content to recognize them. Port-based firewalls allow the traffic by design, passive detection does not block, and TLS termination alone only decrypts without examining the payload."
   },
   {
     "id": 4011,
     "domain": "Network Security",
-    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #11)",
+    "question": "A guest wireless network shares the same VLAN as internal workstations and printers. What is the MOST significant risk?",
     "options": [
-      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
-      "To let guests administer internal routers",
-      "To disable WPA2/WPA3 encryption",
-      "To merge all broadcast traffic"
+      "Untrusted devices can reach internal systems directly at layers 2 and 3",
+      "Visiting users will consume bandwidth intended for business applications",
+      "The wireless encryption keys become visible to guests during association",
+      "The internal DHCP scope will be exhausted far more quickly than planned"
     ],
     "answer": "A",
-    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+    "explanation": "Placing untrusted devices in the same broadcast domain as corporate assets removes the boundary entirely, enabling scanning, exploitation and layer 2 attacks. Bandwidth contention and address exhaustion are operational concerns that do not carry comparable security impact."
   },
   {
     "id": 4012,
     "domain": "Network Security",
-    "question": "A network team places sensitive application servers in small isolated segments and permits only explicitly required application-to-application traffic. What technique is being used?",
+    "question": "Sensitive application servers are placed in individual policy zones where only explicitly required workload-to-workload flows are permitted. What is this approach called?",
     "options": [
-      "Microsegmentation",
-      "Port mirroring",
-      "Network address translation",
-      "Dynamic routing"
+      "VLAN trunking, which carries multiple VLANs over one link",
+      "Quality of service, which prioritizes critical application traffic",
+      "Microsegmentation, which enforces least privilege at the workload level",
+      "Network address translation, which hides internal addressing"
     ],
-    "answer": "A",
-    "explanation": "Microsegmentation divides a network into granular security zones and limits communication between workloads to reduce lateral movement."
+    "answer": "C",
+    "explanation": "Microsegmentation applies fine-grained policy between individual workloads rather than between broad network zones, which sharply limits lateral movement. Trunking, NAT and QoS are transport and addressing functions with no access control purpose."
   },
   {
     "id": 4013,
     "domain": "Network Security",
-    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #13)",
+    "question": "On a local Ethernet segment, an attacker sends falsified ARP replies associating their MAC address with the default gateway's IP. What is the immediate consequence?",
     "options": [
-      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
-      "Encrypting all Layer 2 frames",
-      "Replacing fiber with copper",
-      "Configuring a static default route"
+      "The switch automatically disables the attacker's port under default settings",
+      "The gateway's routing table is rewritten to point at the attacker's subnet",
+      "Traffic for the gateway reaches the attacker, who can read or alter it",
+      "Every host on the segment loses IP connectivity immediately and totally"
     ],
-    "answer": "A",
-    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+    "answer": "C",
+    "explanation": "ARP has no authentication, so a forged reply poisons the cache of neighboring hosts and redirects their traffic through the attacker. Mitigations include dynamic ARP inspection with DHCP snooping bindings, port security and segmentation; switches do not detect it by default."
   },
   {
     "id": 4014,
     "domain": "Network Security",
-    "question": "Why is keeping network device firmware and security patches current important? (Network #14)",
+    "question": "Why is patching VPN concentrators and firewalls treated as a higher priority than patching an internal print server?",
     "options": [
-      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
-      "Firmware updates never fix security bugs",
-      "Outdated firmware improves encryption",
-      "Patching removes routing tables"
+      "They face the internet and hold privileged positions in the network",
+      "They run proprietary systems that endpoint tools are unable to monitor",
+      "They handle more traffic, so flaws are more likely to be triggered",
+      "They are excluded from scanning and so require manual review instead"
     ],
     "answer": "A",
-    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+    "explanation": "Edge security devices are directly reachable by attackers and sit at the boundary of trust, so a vulnerability there can expose the entire internal network and is typically exploited within days of disclosure. Traffic volume and manageability are secondary considerations."
   },
   {
     "id": 4015,
     "domain": "Network Security",
-    "question": "A network administrator wants to limit broadcast traffic and separate departments while using the same physical switch infrastructure. Which technology provides logical Layer 2 separation?",
+    "question": "A company wants separate broadcast domains for Finance and Engineering using the existing switch infrastructure. What is needed for the two to communicate?",
     "options": [
-      "VLANs",
-      "NAT",
-      "TLS",
-      "Port mirroring"
+      "VLANs to separate them, which allow inter-VLAN traffic automatically",
+      "Port security on every access port, which creates the separation needed",
+      "A separate physical switch per department, as VLANs cannot be routed",
+      "VLANs to separate them, with a router or layer 3 switch between them"
     ],
-    "answer": "A",
-    "explanation": "VLANs create separate logical broadcast domains on shared switching infrastructure, helping contain traffic and support segmentation."
+    "answer": "D",
+    "explanation": "VLANs create logically distinct layer 2 domains, and traffic between them must be routed at layer 3, which is exactly where access control policy can be applied. Port security restricts which devices may connect rather than separating broadcast domains."
   },
   {
     "id": 4016,
     "domain": "Network Security",
-    "question": "A company needs to allow only approved devices to use wired network ports. Which switch feature can restrict access based on device identity or MAC address?",
+    "question": "Which limitation should be understood when relying on switch port security that filters by MAC address?",
     "options": [
-      "Port security",
-      "Dynamic routing",
-      "Network address translation",
-      "DNS forwarding"
+      "Port security applies only to trunk ports and not to access ports",
+      "MAC addresses can be spoofed, so it deters only the casual attacker",
+      "Port security blocks all traffic until an administrator approves a frame",
+      "Port security requires a RADIUS server to validate each MAC address"
     ],
-    "answer": "A",
-    "explanation": "Switch port security can limit which MAC addresses are permitted on a switch port and can take action when an unauthorized address appears."
+    "answer": "B",
+    "explanation": "An attacker can read an allowed address from a label or from captured traffic and clone it, so MAC filtering is a basic hygiene control. Stronger assurance comes from 802.1X, which authenticates the device or user cryptographically before the port is opened."
   },
   {
     "id": 4017,
     "domain": "Network Security",
-    "question": "A security analyst sees repeated connection attempts to many sequential ports on one server from a single source. What activity is most likely occurring?",
+    "question": "Logs show a single source making brief connection attempts to hundreds of consecutive ports on one server over two minutes. What is the MOST likely activity and appropriate response?",
     "options": [
-      "Port scanning",
-      "Data encryption",
-      "Load balancing",
-      "Address resolution"
+      "A port scan during reconnaissance; confirm which services are exposed",
+      "A distributed denial-of-service attack; engage the upstream provider",
+      "Normal load balancer health checks; add the source to the exclusions",
+      "A brute force password attack; enable account lockout on the server"
     ],
     "answer": "A",
-    "explanation": "Sequential connection attempts across ports are characteristic of port scanning, often used to discover exposed services."
+    "explanation": "Sequential probing across many ports from one source is service discovery, which usually precedes targeted exploitation. Health checks target a small fixed set of ports, denial of service involves volume rather than breadth, and brute forcing concentrates on one authenticating service."
   },
   {
     "id": 4018,
     "domain": "Network Security",
-    "question": "A company wants to prevent employees from connecting personal laptops to its internal network unless they meet security requirements. Which solution is designed for this purpose?",
+    "question": "An organization wants unmanaged personal laptops to be denied access to the internal network while corporate devices connect normally. Which technology enforces this?",
     "options": [
-      "Network access control (NAC)",
-      "A content delivery network",
-      "A public DNS resolver",
-      "A network hub"
+      "A content delivery network, distributing content across edge locations",
+      "A reverse proxy, publishing internal web applications to remote users",
+      "Network access control, authenticating devices and checking posture",
+      "Dynamic routing, adapting forwarding paths as the topology changes"
     ],
-    "answer": "A",
-    "explanation": "NAC can authenticate devices and assess compliance with policies before granting or limiting network access."
+    "answer": "C",
+    "explanation": "NAC combines device authentication, usually through 802.1X, with posture assessment and policy-based placement into an appropriate VLAN or quarantine. The other technologies address content delivery, application publishing and path selection rather than admission control."
   },
   {
     "id": 4019,
     "domain": "Network Security",
-    "question": "An organization places externally accessible services in a network separated from its trusted internal LAN. What is the primary purpose of this design?",
+    "question": "A public-facing web server is placed in a screened subnet rather than on the internal LAN. What is the primary security rationale?",
     "options": [
-      "To limit the impact of a compromise of a public-facing service",
-      "To eliminate the need for patching",
-      "To make all traffic anonymous",
-      "To replace endpoint protection"
+      "Once isolated, the server no longer needs to be patched or maintained",
+      "If compromised, firewall policy still limits what it can reach internally",
+      "Traffic to the server becomes encrypted automatically by the design",
+      "The server can be left out of monitoring as it holds no internal data"
     ],
-    "answer": "A",
-    "explanation": "A screened subnet or DMZ isolates public-facing systems so compromise of one does not automatically provide access to the internal network."
+    "answer": "B",
+    "explanation": "Internet-facing services are the most likely to be compromised, so they are placed where inbound and outbound policy limits the damage, particularly any path back toward internal resources. Isolation does not reduce the need for patching, encryption or monitoring; if anything it increases it."
   },
   {
     "id": 4020,
     "domain": "Network Security",
-    "question": "A network administrator wants to ensure that only a specific management workstation can administer a router. Which control is most direct?",
+    "question": "Which approach BEST protects a router's management plane?",
     "options": [
-      "Restrict management access with an ACL to the approved source address",
-      "Enable broadcast forwarding",
-      "Allow management from every subnet",
-      "Disable authentication"
+      "Move the management interface to a high port reachable from all subnets",
+      "Allow management from any internal address but set a long admin password",
+      "Disable logging of management sessions so credentials are never recorded",
+      "Restrict management to out-of-band or named sources, using SSH and MFA"
     ],
-    "answer": "A",
-    "explanation": "An access control list can restrict management-plane services to trusted source addresses or management networks."
+    "answer": "D",
+    "explanation": "Limiting who can even reach the management interface reduces the attack surface far more than strengthening what happens after they connect. Port changes are obscurity, broad internal access exposes the device to any compromised workstation, and disabling logging removes the record needed to detect misuse."
   },
   {
     "id": 4021,
     "domain": "Network Security",
-    "question": "Which protocol securely provides remote command-line administration of network devices?",
+    "question": "Which pairing correctly matches an insecure protocol with its secure replacement?",
     "options": [
-      "SSH",
-      "Telnet",
-      "FTP",
-      "HTTP"
+      "SSH with Telnet, SFTP with FTP, and HTTPS with HTTP",
+      "SNMPv3 with SNMPv1, and SMTP with Telnet",
+      "FTP with TFTP, and HTTP with SNMP",
+      "Telnet with SSH, FTP with SFTP, and HTTP with HTTPS"
     ],
-    "answer": "A",
-    "explanation": "SSH encrypts the administrative session, unlike Telnet, which sends session data in cleartext."
+    "answer": "D",
+    "explanation": "Each secure replacement adds encryption and stronger authentication to a legacy protocol that transmits credentials and data in cleartext. TFTP is less secure than FTP rather than more, and SNMP and SMTP serve entirely different functions."
   },
   {
     "id": 4022,
     "domain": "Network Security",
-    "question": "A network uses SNMP to monitor device health. Which configuration is preferable for protecting management information and authentication?",
+    "question": "A monitoring platform polls network devices using SNMP. Which configuration is appropriate for a production environment?",
     "options": [
-      "SNMPv3 with authentication and privacy",
-      "SNMPv1 with a public community string",
-      "SNMPv2c with a shared default community",
-      "Unrestricted SNMP polling from the internet"
+      "SNMPv2c with a community string that differs from the default",
+      "SNMPv3 with authentication and privacy, restricted to the poller",
+      "SNMPv1 with read-only access, as read-only cannot be misused",
+      "SNMPv3 without privacy, as device metrics are not confidential"
     ],
-    "answer": "A",
-    "explanation": "SNMPv3 supports authentication and encryption (privacy), providing stronger protection than earlier community-string versions."
+    "answer": "B",
+    "explanation": "Only version 3 provides real authentication and encryption; earlier versions pass a community string in cleartext that functions as a reusable password. Read-only access still exposes interface details, routing data and device inventory that is valuable for reconnaissance."
   },
   {
     "id": 4023,
     "domain": "Network Security",
-    "question": "A company wants to ensure that internal DNS queries cannot be easily altered while traveling between a client and a resolver. Which technology can protect DNS query transport?",
+    "question": "What does DNS over TLS protect, and what does it leave unprotected?",
     "options": [
-      "DNS over TLS (DoT)",
-      "TFTP",
-      "ARP",
-      "ICMP redirect"
+      "It protects the authenticity of records, but leaves queries in cleartext",
+      "It protects both query privacy and record authenticity, replacing DNSSEC",
+      "It protects queries in transit, but not the authenticity of the records",
+      "It protects the resolver against denial-of-service attacks on port 53"
     ],
-    "answer": "A",
-    "explanation": "DNS over TLS encrypts DNS traffic between the client and resolver, helping protect query confidentiality and integrity in transit."
+    "answer": "C",
+    "explanation": "Encrypted transport stops observation and tampering on the path to the resolver, but a malicious or poisoned resolver can still return false answers. DNSSEC addresses the separate problem of validating that records are genuine through digital signatures."
   },
   {
     "id": 4024,
     "domain": "Network Security",
-    "question": "An organization wants to reduce the risk that attackers can use forged source IP addresses to bypass network filters. Which measure helps address this?",
+    "question": "A provider configures its edge to drop inbound packets whose source addresses claim to originate from inside its own network. What does this prevent?",
     "options": [
-      "Ingress and egress filtering",
-      "Disabling all routing",
-      "Using hubs instead of switches",
-      "Increasing DHCP lease duration"
+      "IP spoofing used to bypass address-based trust or to reflect attacks",
+      "Exhaustion of the DHCP address pool by unauthorized client devices",
+      "Routing loops that arise from incorrectly configured path metrics",
+      "Fragmentation of oversized packets as they cross the provider core"
     ],
     "answer": "A",
-    "explanation": "Ingress and egress filtering can reject traffic with source addresses that should not legitimately originate from the relevant network."
+    "explanation": "Ingress filtering rejects impossible source addresses, which frustrates spoofing used to impersonate trusted internal hosts and to launch reflection and amplification attacks. Address assignment, routing stability and fragmentation are unrelated to source address validation."
   },
   {
     "id": 4025,
     "domain": "Network Security",
-    "question": "A router receives a packet whose destination is not in its routing table and has no default route. What should the router generally do?",
+    "question": "A router receives a packet for a destination not present in its routing table, and no default route is configured. What happens?",
     "options": [
-      "Drop the packet",
-      "Broadcast it on every interface",
-      "Encrypt it and forward it",
-      "Convert it into an Ethernet frame for all networks"
+      "The packet is flooded out of every interface except the one it arrived on",
+      "The packet is dropped, and ICMP unreachable may be sent to the source",
+      "The packet is queued until a matching route is learned from a neighbor",
+      "The packet is forwarded to the broadcast address of the local segment"
     ],
-    "answer": "A",
-    "explanation": "Without a matching route or default route, the router cannot determine a next hop and generally discards the packet."
+    "answer": "B",
+    "explanation": "Routers forward based on the most specific matching route and discard what they cannot route, optionally signaling the sender through ICMP. Flooding unknown destinations is switch behavior at layer 2, not router behavior at layer 3."
   },
   {
     "id": 4026,
     "domain": "Network Security",
-    "question": "A network engineer configures redundant links between switches. Which protocol helps prevent Layer 2 switching loops?",
+    "question": "An engineer adds a second link between two switches for redundancy. Without spanning tree, what is the likely result?",
     "options": [
-      "Spanning Tree Protocol (STP)",
-      "File Transfer Protocol (FTP)",
-      "Simple Mail Transfer Protocol (SMTP)",
-      "Dynamic Host Configuration Protocol (DHCP)"
+      "Automatic load balancing across both links with no further configuration",
+      "The second link stays inactive until the first one physically fails",
+      "Duplicate IP address conflicts appearing across the connected VLANs",
+      "A broadcast storm, as frames loop endlessly and degrade the segment"
     ],
-    "answer": "A",
-    "explanation": "STP identifies and blocks redundant Layer 2 paths as needed to prevent switching loops and broadcast storms."
+    "answer": "D",
+    "explanation": "Ethernet frames have no time-to-live field, so a layer 2 loop causes broadcasts to circulate indefinitely and multiply, saturating the network. STP prevents this by logically blocking redundant paths until they are needed; aggregating links for load sharing requires explicit configuration."
   },
   {
     "id": 4027,
     "domain": "Network Security",
-    "question": "A company wants to prioritize voice traffic over less time-sensitive downloads during congestion. Which network capability should it configure?",
+    "question": "Voice calls degrade whenever large file transfers occur on the same links. Which capability addresses this, and which security property does it support?",
     "options": [
-      "Quality of Service (QoS)",
-      "Port address translation",
-      "DNS caching",
-      "MAC filtering"
+      "Quality of service, which supports availability by prioritizing time-sensitive traffic",
+      "Network address translation, which supports confidentiality by hiding internal addresses",
+      "Port mirroring, which supports integrity by duplicating traffic for inspection",
+      "Spanning tree, which supports availability by preventing switching loops"
     ],
     "answer": "A",
-    "explanation": "QoS classifies and prioritizes traffic so latency-sensitive applications such as voice can receive appropriate treatment."
+    "explanation": "QoS classifies and prioritizes traffic so latency-sensitive services remain usable during congestion, which is an availability control. Spanning tree also protects availability but addresses loops rather than contention, and the other options serve different purposes entirely."
   },
   {
     "id": 4028,
     "domain": "Network Security",
-    "question": "A security team wants to observe copies of network packets without placing a monitoring device inline. Which switch capability can provide this?",
+    "question": "A security team needs to capture traffic for analysis without introducing a device into the data path. Which approach fits, and what is its main constraint?",
     "options": [
-      "Port mirroring (SPAN)",
-      "Port security shutdown",
-      "DHCP snooping",
-      "Link aggregation"
+      "An inline network tap, limited by having to break the link to install it",
+      "A host firewall log, limited to recording only the traffic that was denied",
+      "A SPAN or mirror port, limited by the switch's ability to copy at load",
+      "A NetFlow export, limited by carrying full packet payloads in each record"
     ],
-    "answer": "A",
-    "explanation": "Port mirroring copies traffic from selected ports or VLANs to a monitoring port for analysis without forwarding the monitored traffic through the sensor."
+    "answer": "C",
+    "explanation": "Mirroring copies selected traffic to a monitoring port without interrupting the path, but oversubscribing the mirror destination silently drops frames and skews analysis. Taps are physically inline, and flow records summarize conversations rather than carrying payloads."
   },
   {
     "id": 4029,
     "domain": "Network Security",
-    "question": "A network administrator wants to prevent rogue DHCP servers from assigning addresses to clients. Which switch security feature is designed to help?",
+    "question": "An attacker connects a rogue DHCP server to an office network and begins issuing addresses with itself as the default gateway. Which switch feature prevents this?",
     "options": [
-      "DHCP snooping",
-      "Spanning Tree Protocol",
-      "Network time protocol",
-      "Port aggregation"
+      "Spanning tree protocol, which blocks redundant paths in the topology",
+      "Link aggregation, which bundles several physical links into one logical link",
+      "DHCP snooping, which allows server replies only on trusted ports",
+      "Storm control, which limits the rate of broadcast traffic on an interface"
     ],
-    "answer": "A",
-    "explanation": "DHCP snooping distinguishes trusted and untrusted switch ports and can block unauthorized DHCP server messages."
+    "answer": "C",
+    "explanation": "DHCP snooping classifies ports as trusted or untrusted and discards server messages arriving from untrusted ports, defeating rogue servers used to redirect traffic. It also builds the binding table that dynamic ARP inspection and IP source guard rely on."
   },
   {
     "id": 4030,
     "domain": "Network Security",
-    "question": "A company wants to reduce the risk of ARP-based attacks on a switched network. Which control can validate ARP messages against trusted IP-to-MAC bindings?",
+    "question": "Which control validates ARP messages against known IP-to-MAC bindings before they are allowed on the network?",
     "options": [
-      "Dynamic ARP Inspection (DAI)",
-      "DNS round robin",
-      "Static route redistribution",
-      "TLS inspection"
+      "Dynamic ARP inspection, using the DHCP snooping binding table",
+      "Port security, using a configured maximum number of MAC addresses",
+      "802.1X, using RADIUS authentication of the connecting device",
+      "Private VLANs, using isolation between ports in the same subnet"
     ],
     "answer": "A",
-    "explanation": "Dynamic ARP Inspection checks ARP packets against trusted binding information, helping prevent forged ARP responses."
+    "explanation": "DAI intercepts ARP packets on untrusted ports and verifies them against legitimate bindings, dropping forgeries. Port security limits how many addresses appear on a port, 802.1X controls whether the port opens at all, and private VLANs restrict peer-to-peer communication."
   },
   {
     "id": 4031,
     "domain": "Network Security",
-    "question": "An attacker sends forged IPv6 router advertisements to redirect hosts to a malicious gateway. Which protocol feature is being abused?",
+    "question": "An attacker sends forged IPv6 router advertisements so that hosts select a malicious default gateway. What makes this possible?",
     "options": [
-      "IPv6 Neighbor Discovery",
-      "IPv4 DHCP relay",
-      "TCP window scaling",
-      "DNSSEC"
+      "IPv6 depends on DHCP, which the attacker can impersonate more easily",
+      "IPv6 addresses are too long for switches to validate in the forwarding table",
+      "IPv6 disables the layer 2 security features of the interface it runs on",
+      "Neighbor Discovery messages are unauthenticated and trusted on the link"
     ],
-    "answer": "A",
-    "explanation": "IPv6 Neighbor Discovery includes router advertisement messages; rogue advertisements can mislead hosts about network configuration."
+    "answer": "D",
+    "explanation": "Neighbor Discovery replaces ARP and several ICMP functions in IPv6, and like ARP it trusts messages on the local link unless protections such as RA Guard are enabled. This is a common oversight because IPv6 is often active on hosts even where it was never deliberately deployed."
   },
   {
     "id": 4032,
     "domain": "Network Security",
-    "question": "A network team wants to protect IPv6 networks against unauthorized devices sending router advertisements. Which control is relevant on managed switches?",
+    "question": "Which switch feature blocks unauthorized IPv6 router advertisements from reaching other hosts on a segment?",
     "options": [
-      "RA Guard",
-      "NAT overload",
-      "WPA2-PSK",
-      "Port forwarding"
+      "DHCP snooping, validating the IPv4 address assignments clients receive",
+      "RA Guard, permitting advertisements only on ports facing real routers",
+      "Storm control, rate-limiting the multicast traffic on a given interface",
+      "BPDU Guard, disabling ports that unexpectedly receive spanning tree data"
     ],
-    "answer": "A",
-    "explanation": "RA Guard can filter unauthorized IPv6 router advertisement messages on switch ports."
+    "answer": "B",
+    "explanation": "RA Guard is the IPv6 equivalent of protecting against rogue gateways, filtering advertisements on access ports where no router should exist. The other features protect IPv4 addressing, limit traffic rates and defend the spanning tree topology respectively."
   },
   {
     "id": 4033,
     "domain": "Network Security",
-    "question": "A company uses 802.1X on wired switch ports. What is the primary purpose of 802.1X?",
+    "question": "In an 802.1X deployment, which component acts as the authenticator?",
     "options": [
-      "Port-based network access authentication",
-      "Encrypting files stored on endpoints",
-      "Translating private addresses to public addresses",
-      "Resolving domain names"
+      "The switch or access point, which relays credentials and controls the port",
+      "The endpoint device, which supplies the credentials to be validated",
+      "The RADIUS server, which evaluates policy and makes the decision",
+      "The directory service, which stores the user and device account records"
     ],
     "answer": "A",
-    "explanation": "IEEE 802.1X provides port-based access control, commonly using an authenticator, supplicant, and authentication server."
+    "explanation": "802.1X defines three roles: the supplicant on the endpoint, the authenticator on the network device enforcing the port state, and the authentication server making the decision. Confusing the authenticator with the authentication server is a common error."
   },
   {
     "id": 4034,
     "domain": "Network Security",
-    "question": "In an 802.1X deployment, what role does a RADIUS server commonly perform?",
+    "question": "Which statement BEST describes the role of RADIUS in network access deployments?",
     "options": [
-      "Centralized authentication, authorization, and accounting",
-      "Packet fragmentation",
-      "IP address translation",
-      "Wireless signal amplification"
+      "It encrypts all of the traffic that passes through the network device",
+      "It assigns IP configuration to clients once they have been authenticated",
+      "It centralizes authentication, authorization and accounting for devices",
+      "It assesses the patch level and health posture of the connecting endpoint"
     ],
-    "answer": "A",
-    "explanation": "RADIUS commonly provides centralized AAA services for network access, including 802.1X authentication decisions."
+    "answer": "C",
+    "explanation": "RADIUS provides a central point for credential validation, policy assignment such as VLAN placement, and session accounting, which avoids managing accounts on every switch and access point. Address assignment is DHCP's role, and posture checking is a NAC function that may consume RADIUS results."
   },
   {
     "id": 4035,
     "domain": "Network Security",
-    "question": "A wireless administrator selects WPA3-Personal for a small network. Which authentication method is associated with this mode?",
+    "question": "What improvement does WPA3-Personal provide over WPA2-Personal?",
     "options": [
-      "SAE (Simultaneous Authentication of Equals)",
-      "PAP",
-      "CHAP",
-      "Kerberos delegation"
+      "It removes the passphrase entirely, using open authentication with encryption",
+      "SAE replaces the handshake, resisting offline attacks on captured traffic",
+      "It requires a RADIUS server, which removes shared credentials from the network",
+      "It raises the maximum passphrase length, which is the principal security gain"
     ],
-    "answer": "A",
-    "explanation": "WPA3-Personal uses SAE, which improves resistance to offline password-guessing attacks compared with the older PSK handshake."
+    "answer": "B",
+    "explanation": "Under WPA2-Personal an attacker who captures the four-way handshake can guess the passphrase offline at high speed. SAE performs a key exchange that does not expose material usable for offline guessing and provides forward secrecy. Enterprise mode, not WPA3-Personal, introduces RADIUS."
   },
   {
     "id": 4036,
     "domain": "Network Security",
-    "question": "A company wants each employee to authenticate to enterprise Wi-Fi using individual credentials rather than a shared passphrase. Which approach is appropriate?",
+    "question": "An organization wants each employee to authenticate to the corporate wireless network with their own credentials. Which deployment is required?",
     "options": [
-      "WPA2/WPA3-Enterprise with 802.1X",
-      "An open wireless network",
-      "WEP with a shared key",
-      "MAC address randomization alone"
+      "WPA3-Personal with a long, regularly rotated passphrase",
+      "An open network with a captive portal requiring a username",
+      "MAC address filtering combined with a hidden network name",
+      "WPA2 or WPA3-Enterprise with 802.1X and a RADIUS server"
     ],
-    "answer": "A",
-    "explanation": "Enterprise Wi-Fi uses 802.1X and an authentication service to authenticate users or devices individually."
+    "answer": "D",
+    "explanation": "Enterprise mode authenticates each user or device individually, which allows revocation of one credential without affecting others and supports per-user policy. Shared passphrases cannot be revoked individually, captive portals on open networks leave traffic unencrypted, and MAC filtering is trivially bypassed."
   },
   {
     "id": 4037,
     "domain": "Network Security",
-    "question": "A wireless access point is configured with a hidden SSID. What is the most accurate security assessment?",
+    "question": "An administrator disables SSID broadcast as a security measure. What is the accurate assessment?",
     "options": [
-      "It provides little meaningful security because the SSID can still be discovered",
-      "It encrypts all wireless traffic automatically",
-      "It prevents unauthorized clients from associating",
-      "It replaces strong wireless authentication"
+      "Effective, since unauthorized clients can no longer associate at all",
+      "Effective, since the network name is encrypted against passive observers",
+      "Effective, provided that MAC address filtering is also configured",
+      "Negligible, since the name appears in client probe and association frames"
     ],
-    "answer": "A",
-    "explanation": "Disabling SSID broadcast does not provide meaningful access control; attackers can discover the network through wireless traffic."
+    "answer": "D",
+    "explanation": "Hiding the SSID only removes it from beacon frames; it is still transmitted in the clear whenever clients connect, and it causes managed devices to broadcast the name while searching, which can aid an attacker. Real protection comes from strong authentication and encryption."
   },
   {
     "id": 4038,
     "domain": "Network Security",
-    "question": "A wireless network uses WEP. What should the administrator do?",
+    "question": "A site survey finds an operational wireless network still using WEP. What is the correct recommendation?",
     "options": [
-      "Replace WEP with a modern secure configuration such as WPA2 or WPA3",
-      "Increase the WEP key length and keep it permanently",
-      "Hide the SSID to make WEP safe",
-      "Disable logging to reduce exposure"
+      "Increase the WEP key from 64-bit to 128-bit as an interim improvement",
+      "Replace it with WPA2 or WPA3, as WEP keys are recoverable in minutes",
+      "Keep WEP in place but hide the SSID and enable MAC address filtering",
+      "Keep WEP in place but position the wireless behind another firewall"
     ],
-    "answer": "A",
-    "explanation": "WEP is cryptographically broken and should be replaced with WPA2 or WPA3 using strong authentication and encryption."
+    "answer": "B",
+    "explanation": "WEP's initialization vector design allows the key to be recovered from captured traffic regardless of key length, so no configuration makes it safe. Only migration to a modern standard resolves it; firewalls and SSID hiding do not restore confidentiality of the wireless link."
   },
   {
     "id": 4039,
     "domain": "Network Security",
-    "question": "A company needs to connect two offices over a public network while protecting traffic between their gateways. Which VPN arrangement is commonly used?",
+    "question": "Two branch offices must exchange internal traffic securely over the public internet, transparently to users and applications. Which arrangement fits?",
     "options": [
-      "Site-to-site VPN",
-      "Remote desktop without encryption",
-      "Open proxy",
-      "Guest wireless bridge"
+      "A reverse proxy published at each office for internal applications",
+      "A dedicated private circuit, which is the only secure option available",
+      "A site-to-site IPsec VPN between the two edge gateways",
+      "A remote access VPN client installed on every user workstation"
     ],
-    "answer": "A",
-    "explanation": "A site-to-site VPN creates a protected tunnel between network gateways, connecting the offices across an untrusted network."
+    "answer": "C",
+    "explanation": "Gateway-to-gateway tunnels encrypt traffic between networks without any client software or user action, which suits fixed site interconnection. Client VPNs suit mobile users, reverse proxies publish individual applications, and private circuits are an alternative with different cost and threat assumptions."
   },
   {
     "id": 4040,
     "domain": "Network Security",
-    "question": "A remote employee connects to the corporate network through a VPN. What additional control is important because a VPN alone does not guarantee that the endpoint is safe?",
+    "question": "A company grants VPN users full access to the internal network once connected. Which improvement aligns with zero trust principles?",
     "options": [
-      "Endpoint security and device compliance checks",
-      "Disabling multifactor authentication",
-      "Allowing unrestricted access to every server",
-      "Sharing the VPN credentials with coworkers"
+      "Grant access per application based on identity and device posture",
+      "Shorten the VPN session lifetime so that users reconnect more often",
+      "Require a longer pre-shared key to be configured on the concentrator",
+      "Send all VPN connection records to the SIEM for retrospective review"
     ],
     "answer": "A",
-    "explanation": "VPN encryption protects traffic in transit, but endpoint controls and access policies are still needed to manage compromised or noncompliant devices."
+    "explanation": "Network-level access means one compromised endpoint reaches everything, so the zero trust alternative brokers access to individual applications after evaluating identity, device state and context on each request. Session timers, key strength and logging are useful but leave the implicit trust model intact."
   },
   {
     "id": 4041,
     "domain": "Network Security",
-    "question": "A network security device blocks traffic based on known attack signatures but may miss previously unseen attacks. What is a key limitation of this approach?",
+    "question": "What is the fundamental limitation of signature-based detection?",
     "options": [
-      "It may not recognize novel threats without matching signatures",
-      "It cannot inspect network packets",
-      "It automatically encrypts malicious traffic",
-      "It prevents all insider threats"
+      "It cannot operate on encrypted traffic even where decryption is available",
+      "It cannot recognize threats for which no signature has been written",
+      "It produces more false positives than any behavior-based approach does",
+      "It can only inspect traffic at the perimeter and never on the endpoint"
     ],
-    "answer": "A",
-    "explanation": "Signature-based detection depends on known patterns and may fail to identify new or modified attacks that lack a matching signature."
+    "answer": "B",
+    "explanation": "Signatures match known patterns, so zero-day exploits and polymorphic malware pass undetected until a signature is written and deployed. Their strength is precision and low false positives for known threats, which is why they are paired with anomaly and behavioral detection."
   },
   {
     "id": 4042,
     "domain": "Network Security",
-    "question": "An IDS generates an alert after detecting suspicious traffic. What must generally happen for the traffic to be blocked automatically?",
+    "question": "What is the practical difference between an IDS and an IPS deployment?",
     "options": [
-      "A prevention capability or inline enforcement action must be configured",
-      "The IDS must be connected to a printer",
-      "The alert must be exported to a spreadsheet",
-      "The network must disable all routing"
+      "An IDS inspects encrypted traffic, while an IPS can inspect only cleartext",
+      "An IPS operates at the application layer, while an IDS operates at the network layer",
+      "An IDS requires signatures, while an IPS relies entirely on anomaly detection",
+      "An IPS sits inline and can drop traffic, while an IDS observes passively and only alerts"
     ],
-    "answer": "A",
-    "explanation": "A passive IDS primarily detects and alerts; automatic blocking typically requires an inline IPS or integration with an enforcement control."
+    "answer": "D",
+    "explanation": "Placement determines capability: inline devices can block but risk dropping legitimate traffic and becoming a point of failure, while passive sensors cannot interrupt an attack. Both can use signature and anomaly methods at various layers."
   },
   {
     "id": 4043,
     "domain": "Network Security",
-    "question": "A company wants to detect abnormal outbound data transfers that may indicate exfiltration. Which monitoring approach is most useful?",
+    "question": "Which monitoring approach is MOST likely to reveal slow data exfiltration to an unfamiliar external host?",
     "options": [
-      "Establish normal traffic baselines and alert on unusual volume or destinations",
-      "Disable outbound logging",
-      "Monitor only keyboard activity",
-      "Allow all outbound destinations by default"
+      "Baseline normal outbound volume and destinations, then alert on deviation",
+      "Block all outbound traffic that does not use TCP 443 to reach the internet",
+      "Scan outbound email attachments for keywords indicating sensitive content",
+      "Review inbound firewall denies for patterns that indicate reconnaissance"
     ],
     "answer": "A",
-    "explanation": "Baseline and anomaly monitoring can reveal unusual transfer volumes, destinations, or timing that may indicate data exfiltration."
+    "explanation": "Exfiltration frequently hides inside permitted protocols, so detection depends on knowing what normal looks like per host and noticing unusual destinations, volumes or timing. Restricting ports and inspecting email cover specific channels, and inbound denies say nothing about data leaving."
   },
   {
     "id": 4044,
     "domain": "Network Security",
-    "question": "A network administrator needs to verify that a firewall rule is not unintentionally exposing a service to the internet. What should be done?",
+    "question": "An administrator wants to confirm that no unintended services are exposed to the internet. What is the MOST reliable verification?",
     "options": [
-      "Review the effective rule set and test the externally reachable service exposure",
-      "Assume the default policy is secure",
-      "Disable firewall logging",
-      "Rely only on the server's desktop firewall icon"
+      "Review the firewall configuration for rules referencing the outside interface",
+      "Ask the hosting provider to confirm that only approved ports are permitted",
+      "Scan the public addresses externally and compare against the rule base",
+      "Confirm that host-based firewalls are enabled and running on each server"
     ],
-    "answer": "A",
-    "explanation": "Reviewing effective rules and validating exposure helps identify overly broad or shadowed rules that unintentionally permit inbound access."
+    "answer": "C",
+    "explanation": "Intended configuration and actual exposure often differ because of overlapping rules, NAT behavior, forgotten entries and provider-level settings, so the authoritative test is observing what responds from outside. Configuration review is a useful complement but cannot account for every interacting layer."
   },
   {
     "id": 4045,
     "domain": "Network Security",
-    "question": "A firewall rule allows inbound TCP connections to a server's port 3389 from any internet address. What is the primary concern?",
+    "question": "A firewall rule allows inbound TCP 3389 from any internet source to a file server. What is the MOST appropriate remediation?",
     "options": [
-      "Remote Desktop is exposed broadly and may be targeted for compromise",
-      "DNS records will stop resolving",
-      "The server will no longer receive updates",
-      "All outbound traffic will be encrypted"
+      "Restrict the rule to the countries in which employees are located",
+      "Change the external port number while leaving the service reachable",
+      "Remove the rule and require VPN or a brokered gateway with MFA",
+      "Enable account lockout on the server to limit password guessing"
     ],
-    "answer": "A",
-    "explanation": "Exposing remote administration services to the entire internet increases attack surface; access should be restricted and protected with strong authentication and other controls."
+    "answer": "C",
+    "explanation": "Exposed RDP is among the most commonly exploited initial access vectors, through credential attacks and protocol vulnerabilities alike, so it should not be reachable from the internet at all. Geographic filtering and port changes are easily bypassed, and lockout does not stop exploitation of the service itself."
   },
   {
     "id": 4046,
     "domain": "Network Security",
-    "question": "A network administrator configures an outbound rule to prevent workstations from connecting directly to external DNS servers. What is the likely security objective?",
+    "question": "An organization blocks workstations from querying external DNS servers directly, forcing them to use internal resolvers. What is the primary security objective?",
     "options": [
-      "Ensure DNS requests use approved resolvers and policies",
-      "Increase the number of public IP addresses",
-      "Disable all name resolution",
-      "Prevent users from accessing internal file shares"
+      "Name resolution is logged and filtered centrally and cannot be bypassed",
+      "Internet bandwidth consumption from repeated external lookups is reduced",
+      "Internal hostnames are prevented from being registered in public DNS zones",
+      "Resolution becomes faster because the queries stay on the local network"
     ],
     "answer": "A",
-    "explanation": "Restricting direct external DNS can enforce approved resolvers, filtering, logging, and threat protection policies."
+    "explanation": "If endpoints can reach any resolver, malware and users can evade blocklists and the organization loses visibility of the queries, which are among the most valuable detection signals available. Performance and bandwidth are side benefits of caching rather than the security goal."
   },
   {
     "id": 4047,
     "domain": "Network Security",
-    "question": "A company deploys DNS filtering that blocks requests to domains associated with malware. Which security benefit does this provide?",
+    "question": "A protective DNS service blocks resolution of domains associated with malware. What protection does this provide, and what are its limits?",
     "options": [
-      "It can prevent users from resolving known malicious domains",
-      "It guarantees that downloaded files are harmless",
-      "It replaces endpoint detection and response",
-      "It encrypts all application traffic"
+      "It inspects downloaded files and strips malicious content before delivery",
+      "It prevents malware from executing on any endpoint that uses the service",
+      "It encrypts DNS traffic so that attackers cannot observe user lookups",
+      "It can break command and control early, but not direct connections by IP"
     ],
-    "answer": "A",
-    "explanation": "DNS filtering can block access to known malicious domains, reducing exposure to phishing, malware hosting, and command-and-control infrastructure."
+    "answer": "D",
+    "explanation": "Most malicious infrastructure is reached by name, so filtering resolution is a cheap, high-value control that often interrupts an attack chain before payload delivery. It cannot help where no lookup occurs, such as hardcoded addresses, and it does not inspect content or execute any endpoint protection function."
   },
   {
     "id": 4048,
     "domain": "Network Security",
-    "question": "A network engineer wants to protect the integrity of DNS records by allowing resolvers to validate digitally signed DNS data. Which technology is designed for this?",
+    "question": "What does DNSSEC provide?",
     "options": [
-      "DNSSEC",
-      "SNMPv3",
-      "SFTP",
-      "802.1X"
+      "Confidentiality of queries as they travel between the client and resolver",
+      "Origin authentication and integrity of records, through digital signatures",
+      "Protection against denial-of-service attacks aimed at authoritative servers",
+      "Automatic blocking of any domain that has been reported to be malicious"
     ],
-    "answer": "A",
-    "explanation": "DNSSEC uses digital signatures to help resolvers verify the authenticity and integrity of DNS data."
+    "answer": "B",
+    "explanation": "DNSSEC signs records so a validating resolver can detect forged or tampered answers, which defeats cache poisoning. It does not encrypt queries, which is what DNS over TLS or HTTPS addresses, and it makes no judgment about whether a domain is malicious."
   },
   {
     "id": 4049,
     "domain": "Network Security",
-    "question": "A company uses a reverse proxy in front of several internal web servers. What is a common security-related benefit?",
+    "question": "A reverse proxy is deployed in front of several internal web applications. Which security benefits does it provide?",
     "options": [
-      "It can conceal backend servers and centralize TLS termination and request controls",
-      "It eliminates the need for application updates",
-      "It prevents all denial-of-service attacks",
-      "It replaces network routing"
+      "It hides backends, centralizes TLS, and filters and authenticates requests",
+      "It guarantees availability by absorbing any volume of inbound traffic",
+      "It removes the need to patch the web applications published behind it",
+      "It encrypts the databases that the published applications depend upon"
     ],
     "answer": "A",
-    "explanation": "A reverse proxy can shield backend infrastructure and centralize functions such as TLS handling, filtering, and request routing."
+    "explanation": "A reverse proxy consolidates inbound access so that certificate management, header handling, rate limiting, authentication and WAF inspection happen in one controlled place while backends stay unreachable directly. It does not patch, scale infinitely, or protect data at rest."
   },
   {
     "id": 4050,
     "domain": "Network Security",
-    "question": "A business distributes incoming web requests across multiple servers to improve availability. Which technology is being used?",
+    "question": "A load balancer distributes requests across several web servers. Which security property does this primarily support, and what should be considered?",
     "options": [
-      "Load balancing",
-      "Packet sniffing",
-      "Address resolution",
-      "Network time synchronization"
+      "Confidentiality, since requests are split and cannot be reassembled",
+      "Integrity, since each backend independently validates request content",
+      "Availability, provided the balancer itself is deployed redundantly",
+      "Non-repudiation, since each request is attributed to a named server"
     ],
-    "answer": "A",
-    "explanation": "Load balancing distributes requests across multiple servers to improve capacity and availability."
+    "answer": "C",
+    "explanation": "Distributing load removes dependence on any one server and enables maintenance without downtime, which is an availability control. The balancer then becomes critical infrastructure itself, so it is normally deployed in a redundant pair with health checking."
   },
   {
     "id": 4051,
     "domain": "Network Security",
-    "question": "A router forwards packets between different IP networks. At which OSI layer does this primary function occur?",
+    "question": "A device makes forwarding decisions using IP addresses and connects different networks together. Which layer does it primarily operate at, and what is the device?",
     "options": [
-      "Layer 3 — Network",
-      "Layer 1 — Physical",
-      "Layer 2 — Data Link",
-      "Layer 7 — Application"
+      "Layer 7, a proxy",
+      "Layer 3, a router",
+      "Layer 2, a switch",
+      "Layer 1, a repeater"
     ],
-    "answer": "A",
-    "explanation": "The network layer handles logical addressing and routing between networks."
+    "answer": "B",
+    "explanation": "Routers operate at the network layer using logical addressing to move packets between networks and are a natural policy enforcement point. Switches forward frames by MAC address within a broadcast domain, repeaters regenerate signals, and proxies terminate application sessions."
   },
   {
     "id": 4052,
     "domain": "Network Security",
-    "question": "A switch forwards Ethernet frames based on MAC addresses within a local network. Which OSI layer is primarily involved?",
+    "question": "Why is a traditional switch considered more secure than a hub for a shared network segment?",
     "options": [
-      "Layer 3 — Network",
-      "Layer 2 — Data Link",
-      "Layer 4 — Transport",
-      "Layer 6 — Presentation"
+      "It encrypts frames between ports, whereas a hub sends them in cleartext",
+      "It authenticates each connected device before it forwards any frame",
+      "It operates at layer 3 and can filter using access control lists",
+      "It forwards frames only toward the destination address in its table"
     ],
-    "answer": "B",
-    "explanation": "Layer 2 uses MAC addresses and frame switching within a local network segment."
+    "answer": "D",
+    "explanation": "Hubs repeat every frame to every port, making passive capture trivial, whereas switches limit delivery based on a learned address table. This is a default behavior and not an authentication or encryption feature, which is why MAC flooding attacks that overwhelm the table remain a concern."
   },
   {
     "id": 4053,
     "domain": "Network Security",
-    "question": "A firewall rule permits HTTPS traffic to a public web server while blocking unsolicited inbound connections to other ports. What is the firewall enforcing?",
+    "question": "A firewall permits inbound HTTPS to a web server and denies other unsolicited inbound traffic. Which security principle is being implemented?",
     "options": [
-      "Data classification",
-      "Password aging",
-      "Network traffic access control",
-      "File integrity hashing"
+      "Separation of duties between the web and network teams",
+      "Defense in depth, because a single device is performing filtering",
+      "Non-repudiation, because connections are recorded in the firewall log",
+      "Least privilege at the network layer, permitting only what is required"
     ],
-    "answer": "C",
-    "explanation": "Firewall rules allow or deny traffic based on defined attributes such as source, destination, protocol, and port."
+    "answer": "D",
+    "explanation": "Allowing only the specific service needed and denying everything else applies minimum necessary access to network traffic. Defense in depth would describe multiple independent layers rather than one device, and logging supports accountability rather than non-repudiation in the cryptographic sense."
   },
   {
     "id": 4054,
     "domain": "Network Security",
-    "question": "A network administrator separates guest Wi-Fi from internal corporate systems using VLANs and firewall rules. What is the primary benefit?",
+    "question": "An organization separates guest wireless, corporate workstations, servers and building management systems into distinct zones with controlled flows between them. What is the main benefit?",
     "options": [
-      "Faster password recovery",
-      "Automatic encryption of all files",
-      "Elimination of phishing",
-      "Network segmentation"
+      "Every zone is able to reuse the same IP address range without conflict",
+      "A compromise in one zone does not automatically grant access to others",
+      "Traffic inside each zone becomes encrypted automatically by the design",
+      "Monitoring inside each individual zone is no longer necessary to perform"
     ],
-    "answer": "D",
-    "explanation": "Segmentation limits direct connectivity and can reduce lateral movement between trust zones."
+    "answer": "B",
+    "explanation": "Segmentation contains incidents and creates enforcement and inspection points between groups of differing trust, which is especially important for unmanaged building and IoT systems. It does not encrypt anything or remove the need for monitoring within a zone."
   },
   {
     "id": 4055,
     "domain": "Network Security",
-    "question": "A company wants remote employees to create an encrypted connection to its internal network over the internet. Which technology is commonly used?",
+    "question": "Which protocol suite operates at the network layer to provide confidentiality, integrity and authentication for IP traffic?",
     "options": [
-      "Virtual Private Network (VPN)",
-      "DNS zone transfer",
-      "Network address translation only",
-      "Simple Network Management Protocol"
+      "SSH, using public keys to authenticate the client",
+      "S/MIME, using certificates to protect message content",
+      "IPsec, using AH and ESP with IKE for key exchange",
+      "TLS, using certificates to authenticate the server"
     ],
-    "answer": "A",
-    "explanation": "A VPN creates an encrypted tunnel over an untrusted network."
+    "answer": "C",
+    "explanation": "IPsec protects at layer 3, so it secures any upper-layer protocol transparently, which makes it the common choice for site-to-site tunnels. TLS and SSH protect specific sessions at higher layers, and S/MIME secures email messages end to end."
   },
   {
     "id": 4056,
     "domain": "Network Security",
-    "question": "A VPN uses IPsec to protect traffic at the network layer. What security service can IPsec provide?",
+    "question": "Which statement correctly describes IPsec transport mode compared with tunnel mode?",
     "options": [
-      "Application rendering",
-      "Confidentiality, integrity, and peer authentication",
-      "Email spam filtering only",
-      "Physical access logging"
+      "Transport protects the payload; tunnel encapsulates the entire packet",
+      "Transport encrypts the whole packet; tunnel encrypts only the payload",
+      "Transport is used between gateways; tunnel is used between two hosts",
+      "Transport provides authentication only; tunnel provides encryption only"
     ],
-    "answer": "B",
-    "explanation": "IPsec can protect IP packets using encryption, integrity checks, and authentication mechanisms."
+    "answer": "A",
+    "explanation": "Tunnel mode hides the original addressing by wrapping the whole packet, which is why it suits gateway-to-gateway VPNs across untrusted networks. Transport mode is typically used for host-to-host protection where the original routing information can remain visible."
   },
   {
     "id": 4057,
     "domain": "Network Security",
-    "question": "A network sensor detects suspicious traffic by comparing packets against known malicious signatures. What detection method is this?",
+    "question": "A sensor identifies malicious traffic by matching packets against a database of known attack patterns. What are the strengths and weaknesses of this method?",
     "options": [
-      "Anomaly-only detection",
-      "Physical inspection",
-      "Signature-based detection",
-      "Risk acceptance"
+      "Effective against novel attacks, but prone to many false positives",
+      "Accurate and quiet for known attacks, but blind to novel techniques",
+      "Able to work only on encrypted traffic, not on cleartext protocols",
+      "Accurate for insider misuse, but unable to see external attacks"
     ],
-    "answer": "C",
-    "explanation": "Signature detection matches observed activity to known patterns or indicators."
+    "answer": "B",
+    "explanation": "Signature matching gives high confidence when it fires because the pattern is specific, and that same specificity is why variations evade it. Anomaly-based detection has the inverse profile: it can catch unknown activity but produces more false positives and needs a reliable baseline."
   },
   {
     "id": 4058,
     "domain": "Network Security",
-    "question": "A monitoring system alerts when network behavior deviates significantly from an established baseline. What method is this?",
+    "question": "An anomaly-based detection system is deployed on a network that has never been baselined. What is the MOST likely outcome?",
     "options": [
-      "Signature-only detection",
-      "Static routing",
-      "Data masking",
-      "Anomaly-based detection"
+      "No detection at all, until attack signatures are loaded onto the sensor",
+      "Accurate detection at once, since anomaly methods need no learning",
+      "Detection of insider activity only, since external patterns are unknown",
+      "Many false positives, because normal behavior was never characterized"
     ],
     "answer": "D",
-    "explanation": "Anomaly detection identifies deviations from expected behavior, including potentially unknown threats."
+    "explanation": "Anomaly detection compares observed activity against an established model of normal, so without a representative learning period almost everything looks unusual. Worse, if the baseline is built while compromised activity is present, that activity becomes part of normal."
   },
   {
     "id": 4059,
     "domain": "Network Security",
-    "question": "A company places a public-facing web server in a separate network zone between the internet and its internal network. What is this zone commonly called?",
+    "question": "What traffic policy characterizes a properly designed screened subnet, commonly called a DMZ?",
     "options": [
-      "Demilitarized zone (DMZ)",
-      "Management plane",
-      "Loopback interface",
-      "Storage area network"
+      "The internet reaches published services; the DMZ's path inward is limited",
+      "The DMZ may open any connection inward, as both networks are owned",
+      "The internal network may not reach the DMZ, so no administration occurs",
+      "All internet and internal traffic crosses the DMZ without being filtered"
     ],
     "answer": "A",
-    "explanation": "A DMZ hosts externally accessible systems while separating them from the trusted internal network."
+    "explanation": "The point of the design is asymmetry: inbound service access is permitted, but a compromised DMZ host should not be able to pivot inward except through explicitly defined, minimal flows. Internal administration of DMZ systems is permitted through controlled paths."
   },
   {
     "id": 4060,
     "domain": "Network Security",
-    "question": "A company publishes SPF, DKIM, and DMARC records for its email domain. What is the primary security goal?",
+    "question": "An organization publishes SPF, DKIM and DMARC records. What does each contribute?",
     "options": [
-      "Reduce domain spoofing and improve email sender validation",
-      "Encrypt all email message contents end to end",
-      "Prevent users from visiting malicious websites",
-      "Block all inbound attachments"
+      "SPF encrypts content, DKIM authorizes senders, DMARC archives the receipts",
+      "SPF signs messages, DKIM sets handling policy, DMARC authorizes senders",
+      "SPF authorizes senders, DKIM signs messages, DMARC sets policy and reporting",
+      "All three encrypt mail in transit using mechanisms that complement each other"
     ],
-    "answer": "A",
-    "explanation": "SPF, DKIM, and DMARC help receiving systems evaluate whether email claiming to come from a domain is authorized and properly authenticated."
+    "answer": "C",
+    "explanation": "The three work together against domain spoofing: SPF publishes which servers may send for the domain, DKIM adds a cryptographic signature receivers can verify, and DMARC tells receivers what to do when alignment fails while providing visibility through reports. None of them encrypts message content."
   },
   {
     "id": 4061,
     "domain": "Network Security",
-    "question": "A network team configures edge routers to reject outbound packets whose source addresses do not belong to the organization’s assigned address space. What control is this?",
+    "question": "An organization configures its edge routers to drop outbound packets whose source addresses do not belong to its own allocation. What does this achieve?",
     "options": [
-      "Egress filtering",
-      "Port mirroring",
-      "Dynamic host configuration",
-      "Wireless encryption"
+      "External attackers are prevented from scanning the internal network",
+      "Internal users are prevented from reaching unapproved external sites",
+      "Compromised internal hosts cannot join spoofed reflection attacks",
+      "Outbound packets are prevented from fragmenting across the provider link"
     ],
-    "answer": "A",
-    "explanation": "Egress filtering checks outbound traffic and can block packets with invalid or spoofed source addresses, reducing the ability of internal systems to send traffic using forged identities."
+    "answer": "C",
+    "explanation": "Egress filtering is largely about being a responsible network: it stops internal machines from forging source addresses, which is what makes amplification and reflection attacks effective. Inbound scanning is addressed by ingress filtering and firewall policy, and web access control is handled by a proxy or DNS filtering."
   },
   {
     "id": 4062,
     "domain": "Network Security",
-    "question": "A network team configures switches to prevent unauthorized devices from connecting to unused wall ports. Which control is most relevant?",
+    "question": "A conference room has several live wall ports that anyone can use. Which combination addresses the risk MOST effectively?",
     "options": [
-      "Open wireless authentication",
-      "Unrestricted trunking",
-      "Public DNS recursion",
-      "Port security and disabling unused switch ports"
+      "Administratively disable unused ports and require 802.1X authentication on the remainder",
+      "Apply MAC address filtering to each port and document the approved addresses",
+      "Place the conference room ports on the same VLAN as corporate workstations for simplicity",
+      "Monitor the ports with a SPAN session and review the captures weekly"
     ],
-    "answer": "D",
-    "explanation": "Switch port controls restrict access and reduce opportunities for unauthorized network attachment."
+    "answer": "A",
+    "explanation": "Shutting down what is not needed removes the opportunity entirely, and authenticating what remains ensures only known devices gain access. MAC filtering is easily spoofed, placing visitor-accessible ports on the corporate VLAN increases risk, and weekly capture review detects long after the fact."
   },
   {
     "id": 4063,
     "domain": "Network Security",
-    "question": "A wireless access point is configured with a look-alike network name near a company office. What should users and administrators suspect?",
+    "question": "What distinguishes an evil twin from a rogue access point?",
     "options": [
-      "An evil-twin access point",
-      "A VLAN hopping attack",
-      "A DHCP starvation attack",
-      "A MAC flooding attack"
+      "An evil twin is installed by staff for convenience; a rogue AP by an attacker",
+      "An evil twin operates only on 5 GHz, while a rogue AP operates on 2.4 GHz",
+      "An evil twin requires building access, while a rogue AP works from outside",
+      "An evil twin impersonates a known network name; a rogue AP is unauthorized"
     ],
-    "answer": "A",
-    "explanation": "An evil twin is a rogue access point that imitates a legitimate wireless network to lure users into connecting and potentially expose their traffic or credentials."
+    "answer": "D",
+    "explanation": "The evil twin attack is about deception of clients, often from outside the building with a stronger signal, while a rogue AP is an unauthorized device creating an unmanaged entry point into the wired network. An employee's unsanctioned access point is a rogue AP and is a common accidental risk."
   },
   {
     "id": 4064,
     "domain": "Network Security",
-    "question": "A network access control solution checks whether a connecting laptop has current patches and endpoint protection before granting access. What is being evaluated?",
+    "question": "A NAC solution checks whether a connecting laptop has current patches and an active endpoint agent before admitting it. What happens to a device that fails?",
     "options": [
-      "Domain registration age",
-      "Endpoint compliance or posture",
-      "User’s desk location",
-      "Printer toner level"
+      "It should be admitted to the guest network with unrestricted internet access",
+      "It should be placed in a quarantine segment with access only to remediation resources",
+      "It should be permanently blocked from the network and the user's account disabled",
+      "It should be admitted with full access and flagged for review by the help desk"
     ],
     "answer": "B",
-    "explanation": "Network access control can evaluate device health before allowing access to network resources."
+    "explanation": "Quarantine with remediation access balances enforcement against usability: the device cannot reach production systems but can obtain patches and return to compliance. Permanent blocking is disproportionate, and admitting a non-compliant device defeats the control."
   },
   {
     "id": 4065,
     "domain": "Network Security",
-    "question": "An organization wants to block malicious websites and enforce domain-based policies for users. Which control can help?",
+    "question": "A secure web gateway inspects user web traffic, including HTTPS, using TLS interception. Which consideration MOST needs to be addressed?",
     "options": [
-      "DHCP relay",
-      "Network time protocol",
-      "Secure web gateway or DNS filtering",
-      "File compression"
+      "Privacy, legal and pinning implications, and weakening of the sessions",
+      "Inability of the gateway to apply category-based web filtering policies",
+      "A requirement that every endpoint run a local proxy service of its own",
+      "Complete loss of logging visibility once the HTTPS traffic is decrypted"
     ],
-    "answer": "C",
-    "explanation": "Web gateways and DNS filtering can block access to known malicious or prohibited destinations."
+    "answer": "A",
+    "explanation": "Interception gives visibility into encrypted traffic but makes the gateway a man in the middle: it must be trusted by every endpoint, must not degrade cipher strength, breaks applications that pin certificates, and may expose personal data, so policy exemptions and legal review are required."
   },
   {
     "id": 4066,
     "domain": "Network Security",
-    "question": "A server should accept SSH administration only from a designated management subnet. What is the best way to enforce this?",
+    "question": "A Linux server should accept SSH only from the management subnet. Which implementation is MOST robust?",
     "options": [
-      "Allow SSH from any address",
-      "Disable authentication",
-      "Publish the private key",
-      "Restrict inbound firewall rules to the management subnet"
+      "An SSH configuration change restricting which accounts are allowed to log in",
+      "A warning banner telling unauthorized users that access to this host is barred",
+      "A host firewall rule limiting port 22 to the management range, plus upstream",
+      "A change moving the SSH service to a high port known only to administrators"
     ],
-    "answer": "D",
-    "explanation": "Source-based firewall restrictions limit the systems that can reach the administrative service."
+    "answer": "C",
+    "explanation": "Layered network restriction at the host and at the network means a single misconfiguration does not expose the service, and the daemon never sees traffic from unauthorized sources. User restrictions still expose the service to anyone, banners are purely legal, and port changes are discovered by any scan."
   },
   {
     "id": 4067,
     "domain": "Network Security",
-    "question": "A network engineer observes a large volume of unsolicited traffic overwhelming a public service. What type of attack may be occurring?",
+    "question": "A public web service becomes unreachable because of an overwhelming flood of requests from a single source network. Which response is MOST appropriate first?",
     "options": [
-      "Denial-of-service (DoS)",
-      "Credential stuffing",
-      "Data classification",
-      "Privilege escalation"
+      "Add further application servers behind the load balancer to absorb requests",
+      "Apply rate limiting or filtering upstream, since the circuit is saturated",
+      "Increase the connection timeout values configured on the web servers",
+      "Disable logging on the web servers to reduce contention for disk writes"
     ],
-    "answer": "A",
-    "explanation": "DoS attacks attempt to exhaust service or network resources and make them unavailable."
+    "answer": "B",
+    "explanation": "If the saturation occurs on the inbound circuit, nothing done inside the perimeter can restore service, which is why mitigation must happen upstream at the provider or through a scrubbing service. Scaling servers and tuning timeouts help with application-layer floods that do not exhaust bandwidth."
   },
   {
     "id": 4068,
     "domain": "Network Security",
-    "question": "Many compromised devices send traffic toward one target to overwhelm it. What is this attack commonly called?",
+    "question": "Why is a distributed denial-of-service attack harder to mitigate than a single-source denial of service?",
     "options": [
-      "Man-in-the-middle",
-      "Distributed denial-of-service (DDoS)",
-      "SQL injection",
-      "Tailgating"
+      "Distributed attacks always use encryption that cannot be inspected",
+      "Distributed attacks exploit software flaws instead of consuming capacity",
+      "Distributed attacks target only the application layer of the service",
+      "Traffic comes from many distributed sources, so source blocking fails"
     ],
-    "answer": "B",
-    "explanation": "A DDoS attack uses multiple sources to overwhelm a target and complicate filtering."
+    "answer": "D",
+    "explanation": "A botnet spreads the load across thousands of hosts, so no single address or small range can be filtered without also blocking real users, and the aggregate volume can exceed any single organization's capacity. Mitigation relies on upstream scrubbing, anycast distribution and behavioral filtering."
   },
   {
     "id": 4069,
     "domain": "Network Security",
-    "question": "A network administrator enables certificate validation and strict hostname checking for encrypted client connections. Which threat does this help reduce?",
+    "question": "A client application is configured to validate the server's certificate chain and verify the hostname. Which attack does this specifically counter?",
     "options": [
-      "Impersonation by an untrusted server",
-      "A volumetric denial-of-service attack",
-      "A local broadcast storm",
-      "A physical cable cut"
+      "A volumetric flood that exhausts the available bandwidth to the server",
+      "SQL injection submitted through input fields exposed by the application",
+      "A rogue DHCP server handing clients an incorrect default gateway address",
+      "An on-path attacker presenting a substituted certificate for the server"
     ],
-    "answer": "A",
-    "explanation": "Certificate and hostname validation help clients detect servers that cannot prove the expected identity, reducing server impersonation and interception risks."
+    "answer": "D",
+    "explanation": "Chain and hostname validation is what turns encryption into authenticated encryption; without it a client will happily establish a protected session with an attacker. Disabling validation to make certificate errors go away is a common and serious misconfiguration."
   },
   {
     "id": 4070,
     "domain": "Network Security",
-    "question": "A network administrator enables TLS for a website. What is the main security benefit?",
+    "question": "A website enables TLS. Which statement accurately describes the protection obtained?",
     "options": [
-      "Encrypts every file at rest automatically",
-      "Prevents all endpoint malware",
-      "Replaces user authorization",
-      "Protects data in transit and helps authenticate the server"
+      "All data stored at rest on the web server is encrypted automatically",
+      "Data in transit is protected and the server authenticated, nothing more",
+      "All input submitted to the application is validated during the handshake",
+      "The website becomes resistant to denial-of-service attacks of any size"
     ],
-    "answer": "D",
-    "explanation": "TLS provides encrypted transport and integrity protection; certificates help authenticate the server identity."
+    "answer": "B",
+    "explanation": "TLS protects the channel: confidentiality, integrity and server identity. It does nothing about application vulnerabilities, server hardening, stored data or availability, which is why a vulnerable site is still vulnerable over HTTPS."
   },
   {
     "id": 4071,
     "domain": "Network Security",
-    "question": "A firewall tracks the state of network connections and allows return traffic associated with an established session. What type is it?",
+    "question": "What capability does a stateful firewall have that a stateless packet filter lacks?",
     "options": [
-      "Stateful firewall",
-      "Packet repeater",
-      "Hub",
-      "Unmanaged bridge"
+      "It inspects application payloads for content that is known to be malicious",
+      "It performs address translation on connections leaving the internal network",
+      "It tracks connection state, so return traffic needs no separate rule",
+      "It authenticates each user before allowing that user's traffic to pass"
     ],
-    "answer": "A",
-    "explanation": "A stateful firewall maintains connection state and evaluates traffic in that context."
+    "answer": "C",
+    "explanation": "A state table lets the firewall relate packets to existing sessions, which both simplifies rule sets and blocks unsolicited packets crafted to look like replies. Payload inspection requires deeper application awareness, and NAT and user authentication are separate functions."
   },
   {
     "id": 4072,
     "domain": "Network Security",
-    "question": "A firewall evaluates each packet independently using addresses, ports, and protocol fields without tracking sessions. What type is this?",
+    "question": "Which scenario is MOST appropriate for a stateless packet filter rather than a stateful firewall?",
     "options": [
-      "Stateful inspection firewall",
-      "Stateless packet-filtering firewall",
-      "Web application firewall",
-      "Endpoint detection platform"
+      "High-speed filtering of simple rules, such as a router ACL blocking ranges",
+      "Protection of an e-commerce application from injection and scripting attacks",
+      "Termination of remote access VPN tunnels for a mobile employee population",
+      "Inspection of email attachments for malware before they reach the mailbox"
     ],
-    "answer": "B",
-    "explanation": "Stateless filters make decisions from packet headers without maintaining connection state."
+    "answer": "A",
+    "explanation": "Stateless filtering is fast and cheap and suits coarse rules applied at line rate, which is why routers use ACLs. Anything requiring session awareness, payload inspection or user context needs a stateful or application-layer device."
   },
   {
     "id": 4073,
     "domain": "Network Security",
-    "question": "A web application firewall is deployed in front of an online store. What is its primary focus?",
+    "question": "How does a web application firewall differ from a next-generation network firewall?",
     "options": [
-      "Routing between autonomous systems",
-      "Encrypting laptop disks",
-      "Inspecting and filtering HTTP/HTTPS application traffic",
-      "Assigning IP addresses"
+      "A WAF operates at layer 3, whereas a network firewall operates at layer 7",
+      "A WAF parses HTTP semantics; a network firewall controls flows between zones",
+      "A WAF needs no rule tuning, whereas a network firewall needs constant care",
+      "A WAF protects database servers, whereas a network firewall protects web servers"
     ],
-    "answer": "C",
-    "explanation": "A WAF helps protect web applications from attacks such as injection and cross-site scripting."
+    "answer": "B",
+    "explanation": "A WAF understands requests, parameters, sessions and encoding, which is required to recognize injection, scripting and logic abuse inside otherwise permitted HTTPS traffic. Network firewalls, even application-aware ones, are oriented around identifying and permitting flows rather than defending one application's logic."
   },
   {
     "id": 4074,
     "domain": "Network Security",
-    "question": "A network uses DHCP to automatically provide clients with IP configuration. What risk should administrators manage?",
+    "question": "What makes a rogue DHCP server particularly damaging on an unprotected network?",
     "options": [
-      "Excessive disk encryption",
-      "Expired digital signatures",
-      "Weak physical locks",
-      "Rogue DHCP servers providing malicious network settings"
+      "It can exhaust the legitimate server's address pool, which is the main impact",
+      "It can rewrite the MAC address tables held by the connected switches",
+      "It can disable the legitimate DHCP server by issuing a protocol command",
+      "It can set itself as gateway and DNS, placing the attacker on the path"
     ],
     "answer": "D",
-    "explanation": "An unauthorized DHCP server can supply attacker-controlled gateways or DNS resolvers."
+    "explanation": "DHCP delivers far more than an address: gateway, DNS servers and other options, so a client that accepts a rogue lease routes its traffic through the attacker and resolves names using their server. Pool exhaustion through DHCP starvation is often the precursor used to make clients ask again."
   },
   {
     "id": 4075,
     "domain": "Network Security",
-    "question": "A network team uses network address translation at the internet edge. What does NAT primarily do?",
+    "question": "An administrator states that NAT provides security because internal addresses are hidden. What is the accurate assessment?",
     "options": [
-      "Translate IP address information between network address spaces",
-      "Encrypt application payloads",
-      "Authenticate users with biometrics",
-      "Detect malicious file hashes"
+      "NAT obscures addressing, but stateful filtering provides the protection",
+      "NAT offers protection equivalent to a firewall and can replace one",
+      "NAT encrypts the internal addresses as packets leave the network",
+      "NAT prevents outbound connections made by compromised internal hosts"
     ],
     "answer": "A",
-    "explanation": "NAT maps addresses, commonly allowing private internal addresses to share public address space."
+    "explanation": "The inability of outsiders to initiate connections to internal hosts comes from the translation device tracking state, and that benefit disappears with port forwarding or protocols that punch through. NAT does nothing about outbound command and control traffic, which is how most compromises communicate."
   },
   {
     "id": 4076,
     "domain": "Network Security",
-    "question": "A packet capture is needed to investigate suspicious communication. Which tool category is appropriate?",
+    "question": "An analyst needs to determine exactly what an unknown host is sending to an external address. Which tool category is appropriate, and what is a key constraint?",
     "options": [
-      "Password vault",
-      "Protocol analyzer or packet sniffer",
-      "Disk imaging tool",
-      "Badge management system"
+      "A vulnerability scanner, limited by the need for administrative credentials",
+      "A SIEM dashboard, limited by how long the platform retains event data",
+      "A protocol analyzer, limited by capture placement and by encryption",
+      "A configuration management tool, limited by the agent's reporting interval"
     ],
-    "answer": "B",
-    "explanation": "Packet analyzers capture and inspect network traffic to support troubleshooting and investigation."
+    "answer": "C",
+    "explanation": "Packet capture reveals conversation details and, where traffic is unencrypted, content, but it requires suitable placement through a tap or mirror and legal authorization. Encrypted payloads still yield valuable metadata such as destinations, timing, volumes and certificate details."
   },
   {
     "id": 4077,
     "domain": "Network Security",
-    "question": "A company configures network devices to send logs to a centralized collector using a secure management network. What is the benefit?",
+    "question": "Network devices are configured to send logs to a central collector over a dedicated management network. What is the main security advantage of the dedicated path?",
     "options": [
-      "Automatic removal of vulnerabilities",
-      "Guaranteed zero packet loss",
-      "Centralized monitoring and investigation",
-      "Replacement of access controls"
+      "Logs become encrypted automatically because they use a separate VLAN",
+      "The collector can keep logs indefinitely without any additional storage",
+      "Management and telemetry survive even when the production path is hit",
+      "Devices no longer require local authentication for administrative access"
     ],
     "answer": "C",
-    "explanation": "Central collection supports correlation, retention, and detection while reducing reliance on local device logs."
+    "explanation": "An out-of-band management network keeps control and telemetry functioning when the production path is saturated or compromised, and it removes administrative interfaces from the reach of ordinary users. Separation is not encryption, and it has no bearing on retention or authentication requirements."
   },
   {
     "id": 4078,
     "domain": "Network Security",
-    "question": "An attacker scans a range of TCP ports to identify listening services. What is the likely purpose?",
+    "question": "A scan of the internet-facing address range reveals a listening service on a port no one recognizes. What should happen first?",
     "options": [
-      "Recovering deleted files",
-      "Encrypting network traffic",
-      "Validating employee identity",
-      "Discovering exposed services and potential attack paths"
+      "Identify the service and its owner before changing anything at the edge",
+      "Block the port at the perimeter immediately without any investigation",
+      "Add the finding to the next quarterly report for discussion with owners",
+      "Treat it as a scanning artifact and repeat the external scan in a month"
     ],
-    "answer": "D",
-    "explanation": "Port scanning maps reachable services that may warrant further assessment or exploitation."
+    "answer": "A",
+    "explanation": "Unidentified exposure must be resolved quickly, but blindly blocking a service that turns out to be business-critical causes an outage and erodes trust in the security team. Identification determines whether the right action is removal, restriction or documentation."
   },
   {
     "id": 4079,
     "domain": "Network Security",
-    "question": "An organization deploys an intrusion prevention system inline so it can block traffic matching malicious patterns. How does this differ from a passive IDS?",
+    "question": "An organization places an IPS inline on its internet link. Which operational risk must be planned for?",
     "options": [
-      "An IPS can actively prevent or drop detected malicious traffic",
-      "An IDS always encrypts traffic",
-      "An IPS only records physical entry",
-      "There is no functional difference"
+      "The device can no longer raise alerts once it is configured to block traffic",
+      "The device prevents the firewall from maintaining its connection state table",
+      "The device requires all inspected traffic to be unencrypted to work at all",
+      "A false positive blocks real traffic, and a failure can break connectivity"
     ],
-    "answer": "A",
-    "explanation": "An IDS primarily alerts; an inline IPS can take preventive action."
+    "answer": "D",
+    "explanation": "Moving from detection to prevention introduces availability risk, which is why inline devices are deployed with fail-open hardware or bypass paths, tuned carefully, and often run in alert-only mode first. They continue to log and alert while blocking."
   },
   {
     "id": 4080,
     "domain": "Network Security",
-    "question": "A network engineer disables insecure legacy protocols and enables secure administrative protocols. Which security objective is being pursued?",
+    "question": "A network team disables legacy services such as Telnet, TFTP and SNMPv1 across all devices. Which objective does this serve?",
     "options": [
-      "Increasing broadcast domains",
-      "Reducing exposure from weak or obsolete network services",
-      "Avoiding network documentation",
-      "Allowing anonymous management"
+      "Performance improvement, by freeing memory used on the network devices",
+      "Attack surface reduction, by removing weakly protected legacy services",
+      "Compliance with spanning tree requirements covering redundant links",
+      "Simplification of IP address management across the wider enterprise"
     ],
     "answer": "B",
-    "explanation": "Removing insecure protocols reduces opportunities for interception, downgrade, and exploitation."
+    "explanation": "Every enabled service is a potential entry point, and these particular protocols transmit credentials or data without protection. Removing them is basic hardening; any performance benefit is incidental."
+  },
+  {
+    "id": 4081,
+    "domain": "Network Security",
+    "question": "An organization moves from IaaS to SaaS for a business application. How does its security responsibility change?",
+    "options": [
+      "It narrows to data, identity, access and configuration under the provider",
+      "It disappears, because the provider becomes accountable for customer data",
+      "It broadens, because the customer must now patch the hosted application",
+      "It stays identical, because service models do not alter responsibility"
+    ],
+    "answer": "A",
+    "explanation": "Responsibility shifts along a continuum: in IaaS the customer handles the operating system upward, in PaaS the runtime is managed, and in SaaS only data, identity, access and configuration remain. Accountability for the organization's data never transfers regardless of model."
+  },
+  {
+    "id": 4082,
+    "domain": "Network Security",
+    "question": "Several hospitals jointly build a shared cloud environment governed by common regulatory requirements and restricted to their sector. Which deployment model is this?",
+    "options": [
+      "Private cloud operated by each hospital",
+      "Hybrid cloud spanning on-premises and public infrastructure",
+      "Community cloud",
+      "Public cloud with dedicated tenancy"
+    ],
+    "answer": "C",
+    "explanation": "A community cloud serves organizations with shared concerns such as regulation, mission or security requirements, and its costs and governance are shared among them. Hybrid describes the combination of two or more distinct models with portability between them."
+  },
+  {
+    "id": 4083,
+    "domain": "Network Security",
+    "question": "A small company outsources monitoring and response to a managed security service provider. Which responsibility remains with the company?",
+    "options": [
+      "Day-to-day triage of alerts and the initial investigation of events",
+      "Accountability for risk decisions, requirements and provider oversight",
+      "Maintenance of the monitoring platform and its detection content",
+      "Round-the-clock staffing of the security monitoring function itself"
+    ],
+    "answer": "B",
+    "explanation": "Operational tasks can be delegated, but accountability for the organization's risk cannot: the customer must set expectations, review performance against the agreement, and make decisions the provider is not empowered to make. This is the same principle that governs all third-party arrangements."
+  },
+  {
+    "id": 4084,
+    "domain": "Network Security",
+    "question": "Which element of a service level agreement is MOST relevant when assessing a provider against a recovery requirement?",
+    "options": [
+      "The number of support personnel the provider employs around the world",
+      "Financial penalties expressed as a percentage of the monthly service fee",
+      "The provider's published uptime achievement over the preceding year",
+      "Committed restoration times, with the measurement and exclusion terms"
+    ],
+    "answer": "D",
+    "explanation": "Recovery commitments and how they are measured determine whether the service can actually meet the organization's RTO, including what outages are excluded from the calculation. Penalties compensate but do not restore service, and historical performance indicates trend rather than obligation."
+  },
+  {
+    "id": 4085,
+    "domain": "Network Security",
+    "question": "Why is humidity control, not just temperature control, important in a data center?",
+    "options": [
+      "Humidity changes how wireless signals propagate between equipment racks",
+      "Humidity governs how effective the gaseous fire suppression agent will be",
+      "Humidity affects nothing technical and is monitored for staff comfort only",
+      "Low humidity invites static discharge; high humidity brings condensation"
+    ],
+    "answer": "D",
+    "explanation": "HVAC in a data center manages temperature, humidity and airflow together, because both extremes of humidity damage equipment through different mechanisms. This is an availability control and belongs in the environmental monitoring and alerting scope."
+  },
+  {
+    "id": 4086,
+    "domain": "Network Security",
+    "question": "Which fire suppression approach is MOST appropriate for a room full of operating servers?",
+    "options": [
+      "A wet pipe sprinkler system charged with water throughout the room",
+      "A clean agent system that suppresses fire without harming electronics",
+      "A foam-based system that smothers the fire at floor level in the aisles",
+      "Portable water extinguishers positioned at the end of every rack row"
+    ],
+    "answer": "B",
+    "explanation": "Clean agents interrupt combustion without leaving residue or conducting electricity, which protects equipment and allows safe egress at designed concentrations. Water and foam cause extensive secondary damage, although pre-action sprinkler systems are often installed as a required backup layer."
+  },
+  {
+    "id": 4087,
+    "domain": "Network Security",
+    "question": "An extinguisher is needed for a fire involving energized electrical equipment. Which type is appropriate?",
+    "options": [
+      "A water extinguisher, since water is effective against most classes of fire",
+      "A dry powder extinguisher of the type rated for combustible metal fires",
+      "A non-conductive agent rated for electrical fires, such as carbon dioxide",
+      "A wet chemical extinguisher of the type designed for cooking oil fires"
+    ],
+    "answer": "C",
+    "explanation": "Water conducts electricity and creates a shock hazard as well as equipment damage, so energized electrical fires require a non-conductive agent. Metal and cooking-oil extinguishers address entirely different fire classes and would be ineffective or dangerous here."
+  },
+  {
+    "id": 4088,
+    "domain": "Network Security",
+    "question": "What is the correct division of roles between a UPS and a standby generator?",
+    "options": [
+      "The UPS carries the load instantly until the generator starts and settles",
+      "The generator carries the load instantly and the UPS sustains it long term",
+      "The UPS only conditions power quality and cannot carry load in an outage",
+      "Either one is sufficient alone, as both supply power for an unlimited time"
+    ],
+    "answer": "A",
+    "explanation": "Generators take time to start and synchronize, so a battery system must cover the transition with no interruption; conversely batteries cannot sustain a data center for hours. The combination, with tested fuel supply and regular load testing, is what delivers continuity."
+  },
+  {
+    "id": 4089,
+    "domain": "Network Security",
+    "question": "A server has dual power supplies, but both are plugged into the same power distribution unit. What is the weakness?",
+    "options": [
+      "The server draws excessive current and will eventually trip the breaker",
+      "Redundancy is defeated, since the shared unit is a single point of failure",
+      "The second power supply stays permanently idle and degrades over time",
+      "The arrangement prevents the server being monitored for power events"
+    ],
+    "answer": "B",
+    "explanation": "Redundant components only help when their dependencies are also independent, so each supply should be fed from a separate PDU, circuit and ideally a separate upstream source. The same reasoning applies to network links, cooling and internet circuits."
+  },
+  {
+    "id": 4090,
+    "domain": "Network Security",
+    "question": "Why are water detection sensors installed beneath a raised data center floor?",
+    "options": [
+      "To measure humidity more accurately than sensors mounted at ceiling level",
+      "To detect unauthorized people entering through the raised floor void",
+      "To satisfy the fire code requirements that apply to suppression systems",
+      "To catch cooling or plumbing leaks before water reaches the equipment"
+    ],
+    "answer": "D",
+    "explanation": "Cooling loops and drains run under the floor, so leaks collect there unseen until they reach power distribution or equipment. Early detection with an alert to a monitored party is the control, and it is an availability protection distinct from humidity or fire monitoring."
+  },
+  {
+    "id": 4091,
+    "domain": "Network Security",
+    "question": "Which characteristic distinguishes a worm from a virus?",
+    "options": [
+      "A worm spreads by itself; a virus needs a host file and user action",
+      "A worm infects only servers, whereas a virus infects only workstations",
+      "A worm encrypts data for ransom, whereas a virus simply deletes files",
+      "A worm runs only in memory, whereas a virus must be written to disk"
+    ],
+    "answer": "A",
+    "explanation": "Self-propagation is the defining property of a worm, which is why worm outbreaks spread at machine speed and why network segmentation is such an effective containment measure. Payload behavior and target platform vary independently of the propagation mechanism."
+  },
+  {
+    "id": 4092,
+    "domain": "Network Security",
+    "question": "A user installs what appears to be a free PDF utility, which works as advertised while also installing a remote access tool. What is this?",
+    "options": [
+      "A worm, spreading automatically to other hosts across the local network",
+      "A rootkit, concealing its presence at the level of the operating system",
+      "A trojan, hiding malicious functionality inside apparently useful software",
+      "A logic bomb, waiting to trigger on a particular condition or calendar date"
+    ],
+    "answer": "C",
+    "explanation": "The deception about the program's nature is what makes it a trojan, and the user's willing installation is the delivery mechanism. The hidden component may itself be a rootkit or backdoor, but the classification here describes how it arrived."
+  },
+  {
+    "id": 4093,
+    "domain": "Network Security",
+    "question": "Modern ransomware operators frequently steal data before encrypting it. What does this change for the victim?",
+    "options": [
+      "Backups become irrelevant, so paying the ransom is the only option left",
+      "The incident is reclassified as espionage rather than a ransomware event",
+      "Backups fix availability but not disclosure, so notification may still apply",
+      "The encryption keys become recoverable because the data left the network"
+    ],
+    "answer": "C",
+    "explanation": "Double extortion separates the two impacts: good backups defeat the encryption leverage, but the stolen copy remains with the attacker, triggering privacy, contractual and regulatory consequences regardless of recovery. Paying provides no assurance that copies are destroyed."
+  },
+  {
+    "id": 4094,
+    "domain": "Network Security",
+    "question": "Why is a rootkit particularly difficult to detect and remove?",
+    "options": [
+      "It runs with high privilege and subverts the system's own reporting",
+      "It encrypts itself with a fresh key per host, defeating every signature",
+      "It exists only in memory and vanishes whenever the system is restarted",
+      "It is written in a language that antivirus engines are unable to parse"
+    ],
+    "answer": "A",
+    "explanation": "By hooking kernel functions or installing below the operating system, a rootkit can hide files, processes and network connections from local tools, which is why detection relies on external examination, behavioral telemetry, boot integrity and why rebuilding is the usual remedy."
+  },
+  {
+    "id": 4095,
+    "domain": "Network Security",
+    "question": "A departing administrator leaves code that deletes records if their account is removed from the payroll system. What is this?",
+    "options": [
+      "A worm, because it will spread to other systems after triggering",
+      "A trojan, because it was hidden inside legitimate code",
+      "Ransomware, because it destroys the organization's access to its data",
+      "A logic bomb, dormant code that activates when a defined condition is met"
+    ],
+    "answer": "D",
+    "explanation": "The defining feature is the trigger condition, which is why logic bombs can sit undiscovered for long periods and are typically an insider threat. Code review, separation of duties and monitoring of administrative changes are the relevant controls."
+  },
+  {
+    "id": 4096,
+    "domain": "Network Security",
+    "question": "Which indicator would MOST suggest a keylogger is present on a workstation?",
+    "options": [
+      "A sudden rise in inbound traffic reaching the workstation from a file server",
+      "An unexpected process hooking input and sending small bursts of data out",
+      "A spike in processor usage occurring during the nightly antivirus scan",
+      "Repeated authentication failures for the account from a distant country"
+    ],
+    "answer": "B",
+    "explanation": "Keyloggers capture input and must exfiltrate it, so the detectable pattern is input hooking plus periodic small outbound transfers. Remote authentication failures suggest credentials are already being used elsewhere, which may be a consequence rather than evidence of the local mechanism."
+  },
+  {
+    "id": 4097,
+    "domain": "Network Security",
+    "question": "Several internal hosts periodically contact the same external address with small, regular, encrypted messages. What should be suspected?",
+    "options": [
+      "Command and control beaconing from hosts awaiting further instructions",
+      "Routine software update checks, which always use an encrypted channel",
+      "A misconfigured time client synchronizing far more often than it should",
+      "A DNS amplification attack being launched from inside the organization"
+    ],
+    "answer": "A",
+    "explanation": "Regular low-volume callbacks with consistent timing are the classic signature of botnet or implant beaconing, and detection relies on noticing the periodicity rather than the content. Legitimate update and time services exist too, which is why correlation with the destination's reputation and the host's software inventory matters."
+  },
+  {
+    "id": 4098,
+    "domain": "Network Security",
+    "question": "An attack executes entirely through built-in scripting tools and leaves no malicious executable on disk. Why is this effective?",
+    "options": [
+      "Scripting languages cannot be logged by the underlying operating system",
+      "The activity runs below the operating system and is invisible to software",
+      "Nothing is on disk, so detection depends on behavior of legitimate tools",
+      "No administrative privileges are required at any stage of such an attack"
+    ],
+    "answer": "C",
+    "explanation": "Living-off-the-land techniques abuse signed, legitimate utilities, so the question becomes whether their use is normal in context rather than whether the binary is malicious. Script block logging, command-line auditing and constrained execution policies are the practical countermeasures."
+  },
+  {
+    "id": 4099,
+    "domain": "Network Security",
+    "question": "Which set of default port assignments is correct?",
+    "options": [
+      "SSH 22, Telnet 21, HTTP 443, HTTPS 80",
+      "SSH 22, Telnet 23, HTTP 80, HTTPS 443",
+      "SSH 23, Telnet 22, HTTP 443, HTTPS 80",
+      "SSH 21, Telnet 25, HTTP 8080, HTTPS 8443"
+    ],
+    "answer": "B",
+    "explanation": "These four are among the most commonly referenced ports, and the pairing matters operationally because firewall rules and scan results are read by port. Port 21 is FTP control and port 25 is SMTP, which are frequently confused with the secure shell and mail submission ports."
+  },
+  {
+    "id": 4100,
+    "domain": "Network Security",
+    "question": "Which port is associated with SMTP for server-to-server mail transfer?",
+    "options": [
+      "TCP 110",
+      "TCP 143",
+      "TCP 389",
+      "TCP 25"
+    ],
+    "answer": "D",
+    "explanation": "SMTP uses TCP 25 between mail servers, while submission from clients typically uses 587 with authentication and encryption. POP3 on 110 and IMAP on 143 retrieve mail, and 389 is LDAP, which is unrelated to mail transport."
+  },
+  {
+    "id": 4101,
+    "domain": "Network Security",
+    "question": "DNS uses UDP 53 for most queries but also uses TCP 53. When is TCP required?",
+    "options": [
+      "For every query that originates from a client on a corporate network",
+      "For queries protected by DNSSEC, which cannot be carried over UDP",
+      "For reverse lookups, which require a connection-oriented transport",
+      "For responses too large for one datagram, and for zone transfers"
+    ],
+    "answer": "D",
+    "explanation": "UDP is used for speed and low overhead, with TCP as the fallback when the answer exceeds what a datagram carries and for zone transfers, which should be restricted to authorized secondaries. Blocking TCP 53 entirely breaks resolution for large responses."
+  },
+  {
+    "id": 4102,
+    "domain": "Network Security",
+    "question": "Why are TCP 445 and TCP 3389 specifically singled out in perimeter hardening guidance?",
+    "options": [
+      "They are used only by legacy systems that no longer receive vendor support",
+      "File sharing and remote desktop are heavily targeted and must not be exposed",
+      "They carry traffic in cleartext that cannot be protected by any mechanism",
+      "They are reserved ports that stateful firewalls are unable to filter on"
+    ],
+    "answer": "B",
+    "explanation": "Both have been the vector for widespread worms, ransomware intrusions and brute force campaigns, so exposure is treated as a critical finding. Both can be used safely on internal networks with segmentation, patching and authentication controls."
+  },
+  {
+    "id": 4103,
+    "domain": "Network Security",
+    "question": "A SYN flood works by exploiting which characteristic of the TCP three-way handshake?",
+    "options": [
+      "The client is able to complete the handshake without ever sending a SYN",
+      "The server must transmit its full response before the handshake completes",
+      "The server holds state for each half-open connection awaiting a final ACK",
+      "The handshake obliges the server to authenticate itself to the client first"
+    ],
+    "answer": "C",
+    "explanation": "SYN, SYN-ACK, ACK is the normal sequence; an attacker sends many SYNs with spoofed sources and never completes them, exhausting the backlog of half-open connections. SYN cookies, rate limiting and upstream protection mitigate it."
+  },
+  {
+    "id": 4104,
+    "domain": "Network Security",
+    "question": "Which statement correctly contrasts TCP and UDP?",
+    "options": [
+      "TCP sets up connections and retransmits; UDP has no delivery guarantee",
+      "TCP is faster as it never confirms delivery; UDP is slower as it retransmits",
+      "TCP operates at the network layer, while UDP operates at the transport layer",
+      "TCP is used only for web traffic, while UDP is used only for voice traffic"
+    ],
+    "answer": "A",
+    "explanation": "The reliability machinery of TCP costs latency and state, which is why streaming, voice, DNS queries and similar services often prefer UDP. Both are transport layer protocols, and the choice depends on whether the application prefers completeness or timeliness."
+  },
+  {
+    "id": 4105,
+    "domain": "Network Security",
+    "question": "Which address range is reserved for private use and not routable on the public internet?",
+    "options": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "11.0.0.0/8",
+      "100.0.0.0/8"
+    ],
+    "answer": "B",
+    "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, used internally and translated at the edge. 127.0.0.0/8 is loopback, which is also non-routable but reserved for the local host rather than for private networks."
+  },
+  {
+    "id": 4106,
+    "domain": "Network Security",
+    "question": "Which statement about IPv6 is accurate?",
+    "options": [
+      "Encryption of all traffic is mandatory, which makes IPsec unnecessary",
+      "Broadcast traffic is removed, which eliminates all layer 2 attacks",
+      "Existing firewalls are incompatible and cannot filter IPv6 packets",
+      "Global addressing removes NAT, so firewall policy must be explicit"
+    ],
+    "answer": "D",
+    "explanation": "The common operational risk is assuming the implicit shielding of NAT still applies, when global addressing means policy must be written explicitly for IPv6. IPsec support is defined but not mandatory in use, and although IPv6 replaces broadcast with multicast, local link attacks such as rogue router advertisements remain."
+  },
+  {
+    "id": 4107,
+    "domain": "Network Security",
+    "question": "What is the role of a MAC address, and what is its security limitation?",
+    "options": [
+      "It identifies an interface locally, but software can change it easily",
+      "It identifies a device globally and cannot be altered by any software",
+      "It routes packets between networks using the manufacturer's prefix",
+      "It encrypts frames travelling between the switch and the attached device"
+    ],
+    "answer": "A",
+    "explanation": "Hardware addresses are burned in but overridable by the operating system, so any control that trusts them, such as MAC filtering or address-based licensing, is easily bypassed. They also do not traverse routers, which limits their usefulness beyond the local segment."
+  },
+  {
+    "id": 4108,
+    "domain": "Network Security",
+    "question": "What does a subnet mask determine?",
+    "options": [
+      "Which physical port on the switch a given device is connected through",
+      "Which encryption algorithm will be applied to traffic on the segment",
+      "Which part of an address is network and which is host on that segment",
+      "Which default gateway address the host will receive from the DHCP server"
+    ],
+    "answer": "C",
+    "explanation": "The mask tells a host whether a destination is local or must be sent to the gateway, which is fundamental to both routing and to how segmentation boundaries are drawn. Mismatched masks are a frequent cause of partial connectivity faults."
+  },
+  {
+    "id": 4109,
+    "domain": "Network Security",
+    "question": "As data moves down the OSI stack from an application to the wire, what happens at each layer?",
+    "options": [
+      "Each layer encrypts the data again, producing several layers of protection",
+      "Each layer compresses the data further to reduce the size transmitted",
+      "Each layer adds its own header, which the peer layer removes on receipt",
+      "Each layer discards the header from the layer above to conserve bandwidth"
+    ],
+    "answer": "C",
+    "explanation": "Encapsulation is why a single frame contains the frame header, the packet header, the segment header and the application data, and why each protocol analyzer view peels back one layer at a time. Encryption and compression occur only where specific protocols provide them."
+  },
+  {
+    "id": 4110,
+    "domain": "Network Security",
+    "question": "How do the TCP/IP model layers map onto the OSI model?",
+    "options": [
+      "Its application layer covers OSI 5 to 7, and its link layer covers 1 and 2",
+      "The two models define identical layers that are simply given different names",
+      "The TCP/IP model defines seven layers, while the OSI model defines four",
+      "The TCP/IP transport layer corresponds to the OSI network layer instead"
+    ],
+    "answer": "A",
+    "explanation": "TCP/IP condenses session, presentation and application into one layer and combines physical and data link into a network access layer, while internet and transport align with OSI layers 3 and 4. OSI is primarily a reference and teaching model, whereas TCP/IP describes what is actually implemented."
+  },
+  {
+    "id": 4111,
+    "domain": "Network Security",
+    "question": "A host has an IP address and mask but no default gateway configured. What is the practical effect?",
+    "options": [
+      "It cannot communicate at all until a gateway is configured",
+      "It can reach other networks but cannot resolve domain names",
+      "It will automatically select the first router that responds to a broadcast",
+      "It can communicate within its own subnet but cannot reach any other network"
+    ],
+    "answer": "D",
+    "explanation": "The gateway is where a host sends traffic destined for addresses outside its own subnet, so local communication continues to work while everything else fails. This symptom pattern is a standard troubleshooting indicator for a missing or incorrect gateway."
+  },
+  {
+    "id": 4112,
+    "domain": "Network Security",
+    "question": "A security team debates blocking all ICMP at the perimeter. What is the balanced position?",
+    "options": [
+      "Block every type, as the protocol serves no purpose on modern networks",
+      "Permit necessary types such as fragmentation-needed, limit the rest",
+      "Permit every type, as the protocol cannot carry data or be misused",
+      "Permit it inbound but block it outbound to stop data leaving the network"
+    ],
+    "answer": "B",
+    "explanation": "ICMP supports essential functions including path MTU discovery, and blocking it indiscriminately causes obscure connectivity failures. It can also be abused for sweeps, tunneling and redirects, so the practical approach is selective filtering rather than a blanket decision either way."
+  },
+  {
+    "id": 4113,
+    "domain": "Network Security",
+    "question": "What characterizes a side-channel attack?",
+    "options": [
+      "Secrets are derived from timing, power or other physical characteristics",
+      "A secondary network path is attacked because it is monitored less closely",
+      "A third-party component is exploited rather than the main application code",
+      "An alternative port is used that administrators have forgotten to close off"
+    ],
+    "answer": "A",
+    "explanation": "Side channels leak information through unintended observable effects of computation, so a mathematically sound cipher can still be broken by measuring how long operations take or how much power they draw. Countermeasures include constant-time implementations and physical shielding."
+  },
+  {
+    "id": 4114,
+    "domain": "Network Security",
+    "question": "An attacker captures a valid authentication exchange and later resends it to gain access. Which attack is this, and which control prevents it?",
+    "options": [
+      "An on-path attack, prevented by address translation at the network edge",
+      "A brute force attack, prevented by setting account lockout thresholds",
+      "A replay attack, prevented by nonces, timestamps or sequence numbers",
+      "A spoofing attack, prevented by MAC address filtering on the switch"
+    ],
+    "answer": "C",
+    "explanation": "Replay works whenever a captured message remains valid later, so protocols defeat it by binding each exchange to something that cannot be reused. Encryption alone does not help, since the attacker resends the ciphertext without needing to read it."
+  },
+  {
+    "id": 4115,
+    "domain": "Network Security",
+    "question": "A company replaces its remote access VPN with a zero trust network access service. What is the principal difference in outcome?",
+    "options": [
+      "Traffic is no longer encrypted, since trust is proven at the identity layer",
+      "Users reach only permitted applications instead of joining a network",
+      "Device posture is no longer assessed, since the network is assumed hostile",
+      "Authentication happens monthly rather than at the start of each session"
+    ],
+    "answer": "B",
+    "explanation": "ZTNA brokers per-application access after evaluating identity, device and context, so there is no implicit network reachability and no broad lateral movement from a compromised client. Encryption and posture assessment remain central rather than being removed."
+  },
+  {
+    "id": 4116,
+    "domain": "Network Security",
+    "question": "A factory connects legacy industrial controllers that cannot be patched or run security agents. What is the MOST appropriate protection strategy?",
+    "options": [
+      "Connect them to the corporate network so existing endpoint tools apply",
+      "Expose their management interfaces so the vendor can maintain them remotely",
+      "Replace every controller immediately, whatever the cost or production impact",
+      "Isolate them in dedicated segments with controlled, monitored gateways"
+    ],
+    "answer": "D",
+    "explanation": "When a device cannot defend itself, protection comes from the network around it: segmentation, unidirectional or brokered connections, strict allow-listing and monitoring of the few flows required. Replacement is the long-term answer but must be planned around safety and production constraints."
+  },
+  {
+    "id": 4117,
+    "domain": "Network Security",
+    "question": "Which practice MOST reduces the risk from Bluetooth and other short-range wireless interfaces on corporate devices?",
+    "options": [
+      "Rely on the short range, which keeps attackers outside the building",
+      "Leave devices permanently discoverable so pairing faults are easy to find",
+      "Use one standard pairing PIN across all devices to keep support simple",
+      "Disable unused radios, keep firmware current, and avoid public pairing"
+    ],
+    "answer": "D",
+    "explanation": "Range limits are not a security control, since directional antennas extend reach considerably, and discoverability plus default or shared PINs make unauthorized pairing straightforward. Disabling unused radios is the simplest and most effective measure."
+  },
+  {
+    "id": 4118,
+    "domain": "Network Security",
+    "question": "An employee connects a personal wireless access point to a wall port so colleagues can use a laptop in the break room. What is the MOST significant risk?",
+    "options": [
+      "Degraded wireless performance from interference with the corporate network",
+      "An unmanaged bridge into the internal network that bypasses controls",
+      "Consumption of additional addresses from the corporate DHCP address scope",
+      "Extra load placed on the switch's spanning tree topology calculations"
+    ],
+    "answer": "B",
+    "explanation": "A rogue access point extends the internal network into the parking lot with whatever security its default configuration provides, defeating NAC, segmentation and wireless authentication in one step. Detection relies on wireless scanning and on port-level controls such as 802.1X."
+  },
+  {
+    "id": 4119,
+    "domain": "Network Security",
+    "question": "During wireless design, why does the security team care about access point placement and transmit power?",
+    "options": [
+      "Higher transmit power automatically weakens the encryption used on the link",
+      "Placement determines which encryption standards the access points support",
+      "Signal spilling outside the building extends the reachable attack surface",
+      "Transmit power settings decide which users are authorized to connect"
+    ],
+    "answer": "C",
+    "explanation": "Wireless cannot be contained by walls or doors, so coverage planning is a security consideration: limiting propagation beyond the premises reduces opportunities for passive capture, evil twins and offline attacks. Authentication and encryption remain the primary controls regardless of coverage."
+  },
+  {
+    "id": 4120,
+    "domain": "Network Security",
+    "question": "An organization subscribes to a DDoS mitigation service that reroutes traffic through scrubbing centers during an attack. What should be validated before an incident occurs?",
+    "options": [
+      "That diversion works quickly and that the origin cannot be reached directly",
+      "That the provider guarantees no attack traffic will ever reach the origin",
+      "That the service removes the need for capacity planning at the network edge",
+      "That the provider will notify law enforcement on the organization's behalf"
+    ],
+    "answer": "A",
+    "explanation": "Mitigation services only help if activation is practiced and if attackers cannot bypass them by targeting the origin address directly, which requires the origin to be hidden and restricted to the scrubbing provider. No service can guarantee immunity, and testing is what reveals the gaps."
   }
 ]

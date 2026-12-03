@@ -2,573 +2,651 @@
   {
     "id": 2001,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Which activity systematically identifies critical business functions, maps dependencies, and estimates how operational and financial impacts grow over time during an outage?",
+    "question": "A continuity team must decide which of 40 business processes gets restored first after a regional outage. Which activity produces the information needed to make that decision defensibly?",
     "options": [
-      "Business Impact Analysis (BIA)",
-      "Vulnerability scanning",
-      "Packet sniffing",
-      "Key rotation"
+      "A business impact analysis ranking processes by impact and dependency",
+      "A risk assessment ranking threats by likelihood and exploitability",
+      "A disaster recovery plan documenting rebuild and restoration steps",
+      "A vulnerability assessment ranking findings by technical severity"
     ],
     "answer": "A",
-    "explanation": "A Business Impact Analysis (BIA) maps critical processes and dependencies and quantifies how downtime impact escalates over time."
+    "explanation": "The BIA is the input that establishes criticality: it identifies critical functions, their dependencies, and how impact escalates with elapsed downtime, which is what drives recovery priority, MTD, RTO and RPO. A risk assessment ranks threats, not business criticality; the DRP consumes BIA output rather than producing it; and vulnerability severity says nothing about business impact."
   },
   {
     "id": 2002,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "If a business process has a Maximum Tolerable Downtime (MTD) of 8 hours, which Recovery Time Objective (RTO) is consistent with that ceiling?",
+    "question": "A process has a maximum tolerable downtime of 8 hours. The DR team proposes an RTO of 10 hours because that is what the current budget allows. What is the correct interpretation?",
     "options": [
-      "4 hours (less than or equal to MTD)",
-      "12 hours (exceeding MTD)",
-      "24 hours (exceeding MTD)",
-      "MTD is unrelated to RTO"
+      "Acceptable: the MTD is an advisory target rather than a hard ceiling",
+      "Acceptable: a reduced RPO compensates for the additional recovery time",
+      "Invalid: the RTO exceeds the MTD, so funding or the MTD must change",
+      "Invalid: the RTO must always be set exactly equal to the stated MTD"
     ],
-    "answer": "A",
-    "explanation": "RTO must be shorter than or equal to MTD so systems recover before tolerable disruption limits are breached."
+    "answer": "C",
+    "explanation": "MTD is the absolute ceiling beyond which the organization suffers unacceptable harm, so RTO must be less than or equal to MTD. Reducing the RPO limits data loss but does nothing about the duration of the outage, and RTO is normally set shorter than MTD to leave margin, not equal to it. The gap must be closed with investment or escalated as accepted risk."
   },
   {
     "id": 2003,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A system replicates data asynchronously with a 15-minute lag. In a sudden failure, roughly how much recent data could be lost?",
+    "question": "A database replicates asynchronously to a DR region with a typical 15-minute lag, and full backups run nightly. The primary region fails abruptly. What is the realistic data loss exposure?",
     "options": [
-      "Up to about 15 minutes of data (RPO ≈ 15 minutes)",
-      "Zero data can ever be lost under any failure",
-      "15 hours of recovery time",
-      "15 user accounts"
+      "About 15 minutes of downtime, which defines the RTO rather than the RPO",
+      "About 15 minutes, because the replica is the most current recovery source",
+      "Up to 24 hours, because only the nightly backup is considered trustworthy",
+      "Zero, because asynchronous replication confirms each write at both sites"
     ],
-    "answer": "A",
-    "explanation": "With a 15-minute replication lag, up to 15 minutes of recent changes may not have reached the replica yet, defining the RPO."
+    "answer": "B",
+    "explanation": "The achievable RPO is set by the freshest usable recovery point, which is the replica lagging roughly 15 minutes. Synchronous replication acknowledges writes at both sites and can approach zero RPO, but asynchronous replication does not. The nightly backup is the fallback if the replica is unusable, and replication lag is a measure of data currency (RPO), not of restoration time (RTO)."
   },
   {
     "id": 2004,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the difference between a Business Continuity Plan (BCP) and a Disaster Recovery Plan (DRP)?",
+    "question": "During an extended outage, staff keep taking customer orders on paper and key them in later, while IT rebuilds the order system from backups. Which documents govern each of these two activities?",
     "options": [
-      "BCP covers sustaining critical business operations broadly; DRP focuses specifically on restoring IT systems and infrastructure",
-      "BCP is only for backups; DRP is only for physical guards",
-      "They are identical documents with different titles",
-      "DRP replaces all incident response"
+      "The DRP governs the manual workaround; the BCP governs the technical restoration",
+      "The incident response plan governs both, because an outage is a security incident",
+      "The BCP governs both, because the DRP applies only to declared natural disasters",
+      "The BCP governs the manual workaround; the DRP governs the technical restoration"
     ],
-    "answer": "A",
-    "explanation": "BCP addresses keeping essential business operations running, while DRP focuses on technical recovery of IT systems and data."
+    "answer": "D",
+    "explanation": "Business continuity keeps critical business functions running during disruption, including manual or alternate procedures. Disaster recovery is the IT-focused subset covering restoration of systems, applications and data. The incident response plan addresses security events specifically, and the DRP is not limited to natural disasters."
   },
   {
     "id": 2005,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Which alternate site is typically the most expensive to maintain but offers the fastest recovery time?",
+    "question": "An organization needs an alternate processing site that can take over production within roughly an hour and accepts the highest ongoing cost to achieve it. Which option fits?",
     "options": [
-      "Hot site",
-      "Cold site",
-      "Warm site",
-      "Paper-only plan"
+      "A warm site with hardware and connectivity but data that must be restored",
+      "A reciprocal agreement with a peer organization in the same industry",
+      "A mobile site delivered to the affected location after a disaster is declared",
+      "A hot site with equipment, current data and staffing ready to operate"
     ],
-    "answer": "A",
-    "explanation": "Hot sites maintain active hardware, data replication, and network links for rapid failover, making them costly but fast to bring up."
+    "answer": "D",
+    "explanation": "A hot site is fully provisioned and kept synchronized, which is why it recovers fastest and costs the most to maintain. A warm site still needs data restoration and configuration; reciprocal agreements are inexpensive but depend on a partner's spare capacity and goodwill; mobile sites require transport and setup time measured in days."
   },
   {
     "id": 2006,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Which alternate site is typically the least expensive to maintain but takes the longest to become operational after a disaster?",
+    "question": "A small nonprofit leases empty conditioned space with power and network drops but no servers, no data and no staff. What is the main consequence of this choice?",
     "options": [
-      "Cold site",
-      "Hot site",
-      "Active-active cloud region",
-      "Warm site"
+      "Lowest recurring cost, with recovery in hours once staff reach the site",
+      "Lowest recurring cost, but recovery takes days while hardware is procured",
+      "Moderate cost, with staged hardware that only needs current data loaded",
+      "Highest recurring cost, offset by automatic failover during an outage"
     ],
-    "answer": "A",
-    "explanation": "Cold sites have basic space/utilities without ready servers or live data, costing less upfront but requiring time to provision and restore."
+    "answer": "B",
+    "explanation": "This describes a cold site: cheap to hold, but useless until hardware is acquired or shipped, configured, and data restored, which is why its recovery time is the longest. Partially staged hardware describes a warm site, and automatic failover describes a hot site or an active-active cloud deployment."
   },
   {
     "id": 2007,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Which testing method simulates a disaster scenario in a meeting room or virtual call by walking through roles, decisions, and plans without disrupting live systems?",
+    "question": "Leadership wants to validate decision-making and escalation paths for a ransomware scenario without touching production. Which exercise type is the BEST fit, and what is its main limitation?",
     "options": [
-      "Tabletop exercise",
-      "Live production cutover",
-      "Full data wipe",
-      "Hardware stress burn-in"
+      "A functional exercise; it proves coordination but never involves any systems",
+      "A parallel test; it proves decisions but cannot involve executives or counsel",
+      "A tabletop exercise; it proves coordination but not that the technology works",
+      "A full interruption test; it is the only realistic way to prove escalation"
     ],
-    "answer": "A",
-    "explanation": "Tabletop exercises walk stakeholders through scenarios and responsibilities discussion-style without impacting production."
+    "answer": "C",
+    "explanation": "A tabletop is a discussion-based walkthrough of roles, decisions and communications, which is exactly right for validating escalation at low risk. Its weakness is that nothing is technically proven. Functional exercises do exercise systems in a test environment, parallel tests bring up the alternate site alongside production, and full interruption tests shift live operations and carry real business risk."
   },
   {
     "id": 2008,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "During incident response, why is 'Identification / Detection and Analysis' critical before taking aggressive action?",
+    "question": "An EDR alert fires on a finance workstation. Why does the response process require detection and analysis before containment actions are taken?",
     "options": [
-      "It confirms whether an alert is a true incident, scopes affected assets, and guides accurate containment without unnecessary disruption",
-      "It skips checking logs to save time",
-      "It deletes all evidence immediately",
-      "It turns off all monitoring tools"
+      "To confirm a real incident and scope it, so containment is proportionate",
+      "To obtain management approval, which is required before any technical action",
+      "To give the attacker time to reveal further infrastructure before cutting access",
+      "To patch the exploited weakness before the affected host is isolated"
     ],
     "answer": "A",
-    "explanation": "Accurate detection and analysis help responders scope the issue and choose the right containment steps without breaking unrelated systems."
+    "explanation": "Analysis distinguishes false positives from real incidents and determines how far the activity has spread, which prevents both over-reaction and partial containment that leaves attacker footholds in place. Patching is an eradication activity that comes later, management approval is defined by severity thresholds rather than required per alert, and deliberately allowing an attacker to continue is a specialized decision, not a default."
   },
   {
     "id": 2009,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the main goal of the 'Containment' phase in incident response?",
+    "question": "A worm is spreading across a flat office network. Which outcome best defines successful containment?",
     "options": [
-      "Limiting spread and damage so the threat cannot infect more systems or exfiltrate more data",
-      "Writing the final executive summary",
-      "Ordering new office furniture",
-      "Disabling all user accounts permanently"
+      "All malicious files and persistence mechanisms are removed from the hosts",
+      "Further spread and data loss stop while the team prepares to remove the threat",
+      "Affected systems return to production and are monitored for any recurrence",
+      "The root cause is documented and corrective actions are assigned to owners"
     ],
-    "answer": "A",
-    "explanation": "Containment stops the incident from expanding—such as isolating a host, blocking a malicious IP, or revoking a compromised token."
+    "answer": "B",
+    "explanation": "Containment limits the blast radius, buying time for a controlled cleanup. Removing malware and persistence is eradication, returning systems to service is recovery, and documenting root cause with owners belongs to the post-incident review."
   },
   {
     "id": 2010,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Which actions belong to the 'Eradication' phase after a malware infection is contained?",
+    "question": "After isolating infected hosts, a team deletes the malware binaries and restores the machines to service. Two weeks later the same infection reappears. What was MOST likely omitted during eradication?",
     "options": [
-      "Removing malicious files, persistence mechanisms, and backdoors and addressing the root cause/vulnerability",
-      "Hosting a post-incident celebration",
-      "Ignoring unpatched flaws",
-      "Turning off antivirus"
+      "Verification that the backups used for restoration were encrypted in transit",
+      "Notification of the affected business units before systems returned to service",
+      "Comparison of the actual recovery time against the documented RTO",
+      "Removal of persistence mechanisms and remediation of the exploited weakness"
     ],
-    "answer": "A",
-    "explanation": "Eradication cleans out the threat artifacts and underlying root cause so the attacker cannot easily regain access."
+    "answer": "D",
+    "explanation": "Eradication must remove scheduled tasks, services, registry run keys, rogue accounts and implants, and close the initial access vector such as an unpatched service or a valid stolen credential. Deleting the visible payload alone leaves the attacker's foothold intact. The other options are good practice but would not cause reinfection."
   },
   {
     "id": 2011,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why should an organization maintain off-site or immutable backups as part of disaster recovery? (Scenario #11)",
+    "question": "Ransomware encrypts production file servers and also deletes the online backup repository, which was reachable with the same domain administrator credentials. Which backup design change addresses the root weakness MOST directly?",
     "options": [
-      "To recover from site-wide disasters or ransomware that encrypts or alters online data",
-      "To replace all access controls",
-      "To eliminate network firewalls",
-      "To speed up CPU clock speeds"
+      "Keep immutable or offline copies under separate administrative credentials",
+      "Increase backup frequency from daily to hourly to reduce the achievable RPO",
+      "Encrypt the backup repository so the ransomware cannot read its contents",
+      "Replicate the backup repository to a second server in the same domain"
     ],
     "answer": "A",
-    "explanation": "Offline, segregated, or immutable backups protect recovery capability even if primary systems or online backups are compromised."
+    "explanation": "The failure is that compromise of one credential reached both production and backups, so the fix is an air gap or write-once immutability plus separated administration. More frequent backups and replication inside the same trust boundary are destroyed by the same attack, and encryption protects confidentiality but does not stop an authorized administrator account from deleting the repository."
   },
   {
     "id": 2012,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is a 'warm site' in business continuity and disaster recovery planning? (Scenario #12)",
+    "question": "A company maintains a leased facility with racked servers, network connectivity and licensed software, but data is loaded from backups only when a disaster is declared. How should this site be classified?",
     "options": [
-      "An alternate site with hardware and connectivity partially in place, requiring data updates and configuration before full operation",
-      "An empty parking lot",
-      "A cloud bucket with no compute",
-      "A backup generator only"
+      "A cold site, because no production data is present at the facility",
+      "An active-active deployment, because the environment is continuously licensed",
+      "A warm site, offering moderate cost with recovery measured in hours to a day",
+      "A hot site, because the hardware and software are already installed"
     ],
-    "answer": "A",
-    "explanation": "Warm sites sit between cold and hot sites in cost and recovery speed, needing data synchronization and final setup."
+    "answer": "C",
+    "explanation": "A warm site has infrastructure in place but requires data restoration and final configuration before use, which places its cost and recovery speed between cold and hot. A hot site holds current data and is ready to run; a cold site has no installed equipment; and active-active means both sites carry live production traffic simultaneously."
   },
   {
     "id": 2013,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Why is maintaining an up-to-date emergency contact and escalation list essential before an incident occurs? (Scenario #13)",
+    "question": "A hurricane knocks out the head office and the corporate email system. The continuity plan's notification process still works. What made that possible?",
     "options": [
-      "During an outage or security incident, teams need fast, reliable ways to reach key responders, leadership, and vendors",
-      "Contact lists are only useful during routine audits",
-      "Escalation slows down response",
-      "External parties never need notification"
+      "An escalation matrix stored on the intranet and reviewed at the annual audit",
+      "An automated paging rule configured in the monitoring platform at headquarters",
+      "A call tree with out-of-band contact methods maintained and distributed in advance",
+      "A distribution list in the corporate directory that includes personal mobile numbers"
     ],
-    "answer": "A",
-    "explanation": "Clear contact trees and escalation paths prevent wasted time searching for decision-makers and responders during a crisis."
+    "answer": "C",
+    "explanation": "Notification must not depend on the systems or facility that may be unavailable, so contact information has to be kept current and available offline through alternate channels. A corporate directory, intranet page or on-premises monitoring tool all fail with the very infrastructure the plan is meant to survive."
   },
   {
     "id": 2014,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "What is the value of conducting a 'Lessons Learned' (post-incident) review after an incident is resolved? (Scenario #14)",
+    "question": "A lessons-learned meeting is held two days after an incident closes. Which practice makes the review MOST valuable to the organization?",
     "options": [
-      "It identifies process gaps, improves detection and response playbooks, and strengthens future resilience",
-      "It assigns blame rather than improving systems",
-      "It erases incident documentation",
-      "It skips updating runbooks"
+      "Gaps become tracked corrective actions with named owners and due dates",
+      "The individual whose error allowed the incident is formally identified",
+      "A narrative summary reaches executives and the incident record is closed",
+      "Confirmation is obtained that responders followed the playbook exactly"
     ],
     "answer": "A",
-    "explanation": "Post-incident reviews turn real operational experience into better playbooks, alerts, and preventive controls."
+    "explanation": "The purpose is organizational improvement: findings must become assigned, tracked corrective actions, or the same weaknesses recur. Blame suppresses the honest reporting the process depends on, an executive summary alone changes nothing, and strict playbook adherence may itself be the finding if the playbook was wrong."
   },
   {
     "id": 2015,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company must restore its customer portal within four hours and can tolerate no more than fifteen minutes of data loss. Which two measures express these requirements?",
+    "question": "A customer portal must be back online within four hours of a disruption, and the business can tolerate losing at most fifteen minutes of transactions. Which metrics are being stated?",
     "options": [
-      "RTO of four hours and RPO of fifteen minutes",
       "RPO of four hours and RTO of fifteen minutes",
-      "MTD of fifteen minutes and RTO of four hours",
-      "MTTR of fifteen minutes and MTD of four hours"
+      "MTD of four hours and MTTR of fifteen minutes",
+      "RTO of four hours and MTD of fifteen minutes",
+      "RTO of four hours and RPO of fifteen minutes"
     ],
-    "answer": "A",
-    "explanation": "RTO is the restoration time target; RPO is the tolerable data-loss interval."
+    "answer": "D",
+    "explanation": "RTO measures how quickly service must be restored, while RPO measures how much data loss is acceptable, expressed as a point in time before the disruption. MTD is the outer limit of tolerable downtime rather than a recovery target, and MTTR is an average repair duration metric."
   },
   {
     "id": 2016,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A recovery plan lists critical business processes, required personnel, alternate work methods, and communications during an outage. What plan is this?",
+    "question": "Which item is a required component of a business continuity plan rather than of a disaster recovery plan?",
     "options": [
-      "Disaster Recovery Plan only",
-      "Business Continuity Plan (BCP)",
-      "Acceptable use policy",
-      "Vulnerability management plan"
+      "System restoration sequences and the application dependency order",
+      "Alternate work procedures and the staffing needed to sustain functions",
+      "Backup media rotation schedules and the offsite storage locations",
+      "Server rebuild instructions and the approved configuration baselines"
     ],
     "answer": "B",
-    "explanation": "A BCP addresses how essential business operations continue during disruption."
+    "explanation": "BCP content is business-facing: critical functions, alternate procedures, personnel and succession, facilities, and communications. Restoration sequencing, backup rotation and rebuild instructions are technical recovery content belonging to the DRP."
   },
   {
     "id": 2017,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A plan focuses on rebuilding servers, restoring applications, and recovering data after a facility outage. What plan is this?",
+    "question": "A fire alarm sounds in a data center while an unrelated database migration is mid-flight. What takes precedence in the emergency response plan?",
     "options": [
-      "Business continuity policy",
-      "Data classification standard",
-      "Disaster Recovery Plan (DRP)",
-      "Incident reporting procedure"
+      "Evacuation and personnel safety, ahead of any system or data consideration",
+      "Completing the migration transaction so the database is left in a consistent state",
+      "Initiating failover to the DR site before anyone leaves the building",
+      "Collecting forensic images of affected hosts for the post-incident review"
     ],
-    "answer": "C",
-    "explanation": "A DRP focuses on restoring IT systems and infrastructure after a disruptive event."
+    "answer": "A",
+    "explanation": "Life safety is the first priority in every continuity and emergency response plan; systems and data are replaceable and recovery procedures exist precisely so people never have to stay behind. Failover and evidence collection are performed once personnel are safe, remotely where possible."
   },
   {
     "id": 2018,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A continuity team identifies that a critical business process depends on a single telecommunications provider. What should it establish to reduce this dependency risk?",
+    "question": "A BIA reveals that the two internet circuits serving a critical site are supplied by different resellers but ride the same physical fiber path. What should the continuity team conclude?",
     "options": [
-      "A tested alternate communications provider or service",
-      "A longer password expiration period",
-      "A second copy of the same contact list",
-      "A stricter workstation screen lock"
+      "The risk is acceptable because the RPO for network traffic is effectively zero",
+      "The risk is mitigated automatically once the SLA includes a credit for outages",
+      "The redundancy is illusory because a single cable cut removes both circuits",
+      "The redundancy is adequate because the contracts are with different vendors"
     ],
-    "answer": "A",
-    "explanation": "An alternate provider or service reduces reliance on a single supplier and supports continuity if the primary provider becomes unavailable."
+    "answer": "C",
+    "explanation": "Diversity has to exist at the physical layer, not merely at the contract layer; shared conduit, shared entry point or a shared upstream carrier recreates the single point of failure. SLA credits compensate financially but do not restore service, and RPO is a data-loss metric that is not relevant to circuit availability."
   },
   {
     "id": 2019,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "During recovery planning, what should determine the capacity required at an alternate processing location?",
+    "question": "What should determine the compute and staffing capacity provisioned at an alternate processing site?",
     "options": [
-      "The recovery requirements and workload of the critical services",
-      "The number of employees in the marketing department only",
-      "The age of the primary building",
-      "The number of unused IP addresses"
+      "The maximum capacity the alternate facility's power and cooling can support",
+      "The workload of the critical processes that must run during the recovery window",
+      "A full duplicate of production capacity, so no service is degraded during recovery",
+      "The average utilization of the primary data center over the previous year"
     ],
-    "answer": "A",
-    "explanation": "Alternate-site capacity should be based on the systems, users, processing, storage, and performance needed to meet business recovery requirements."
+    "answer": "B",
+    "explanation": "Alternate sites are sized to sustain prioritized critical functions for the duration of the disruption, which is usually a subset of normal production. Duplicating everything is rarely justifiable, average utilization ignores which workloads actually matter, and facility limits are a constraint rather than a requirement."
   },
   {
     "id": 2020,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A backup strategy performs a full backup periodically and captures changes made since the most recent full backup each day. What type of backup captures those daily changes?",
+    "question": "A company takes a full backup on Sunday and differential backups Monday through Saturday. A failure occurs Thursday evening. What is required to restore?",
     "options": [
-      "Incremental backup",
-      "Differential backup",
-      "Synthetic full backup",
-      "Bare-metal restore"
+      "The Sunday full backup plus each differential from Monday through Thursday",
+      "Thursday's differential backup only, because it contains all changed data",
+      "The Sunday full backup plus Wednesday's and Thursday's differentials",
+      "The Sunday full backup plus Thursday's differential backup"
     ],
-    "answer": "A",
-    "explanation": "An incremental backup captures changes since the most recent backup of any type, while a differential backup captures changes since the last full backup."
+    "answer": "D",
+    "explanation": "A differential captures everything changed since the last full backup, so a restore needs the full plus only the most recent differential. Chaining every intervening set is required for incremental backups, which capture changes since the previous backup of any type; differentials grow larger each day but restore faster."
   },
   {
     "id": 2021,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A disaster recovery team tests whether backups can actually restore a database to a usable state. What is being tested?",
+    "question": "Monitoring confirms that every nightly backup job completes successfully. What risk remains unaddressed?",
     "options": [
-      "Password complexity",
-      "Physical access logs",
-      "Backup restoration and recoverability",
-      "Change approval"
+      "The backups may not be encrypted, which the job status does not report",
+      "The backups may exceed the retention period set in the data policy",
+      "The backup window may overlap batch processing and slow production",
+      "The backups may not restore to a usable state, which only testing proves"
     ],
-    "answer": "C",
-    "explanation": "A successful backup job does not prove that data can be restored; recovery testing validates usability."
+    "answer": "D",
+    "explanation": "A successful job status proves data was written, not that it can be read back, decrypted, and returned to a consistent, functional application state. Regular restoration testing is the only evidence that recovery objectives are achievable. The remaining issues are real but do not threaten recoverability in the same direct way."
   },
   {
     "id": 2022,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A ransomware incident occurs. The team isolates affected endpoints from the network while preserving evidence. Which incident response phase is this?",
+    "question": "During a ransomware incident, responders pull network cables from affected endpoints but leave them powered on. Which phase is this, and why leave them running?",
     "options": [
-      "Preparation",
-      "Eradication",
-      "Lessons learned",
-      "Containment"
+      "Eradication; the malware is cleared from memory once the network is cut",
+      "Containment; powering off would destroy memory-resident evidence and keys",
+      "Recovery; the hosts stay available to users while restoration proceeds",
+      "Preparation; the hosts are being staged for forensic imaging later on"
     ],
-    "answer": "D",
-    "explanation": "Containment limits spread and damage while enabling investigation and recovery."
+    "answer": "B",
+    "explanation": "Isolation that stops spread while preserving the system state is containment. Volatile data in RAM, including network connections, injected code and sometimes encryption keys, is lost on shutdown, so the order of volatility favors capturing memory before powering down. Eradication and recovery occur after the scope is understood."
   },
   {
     "id": 2023,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Responders need to preserve a compromised server for forensic analysis. Which action best protects the integrity of potential evidence?",
+    "question": "A compromised server may become evidence in litigation. Which practice MOST directly preserves its admissibility?",
     "options": [
-      "Document actions and maintain a controlled chain of custody",
-      "Allow multiple administrators to browse the disk independently",
-      "Reinstall the operating system before recording its state",
-      "Delete temporary files to simplify the investigation"
+      "Hashing the production disk weekly so that any later change can be detected",
+      "Storing the server in a locked room until the legal department requests it",
+      "A documented chain of custody recording who handled the evidence, when, and why",
+      "Restricting analysis to a single senior administrator working from the console"
     ],
-    "answer": "A",
-    "explanation": "Documenting collection, handling, transfers, and access helps establish a defensible chain of custody and supports evidence integrity."
+    "answer": "C",
+    "explanation": "Chain of custody documents continuous, accountable control of evidence from acquisition to disposition, which is what allows a court to trust that it was not altered. Physical storage and limiting handlers help but prove nothing without records, and ad-hoc hashing of a live production disk does not establish provenance."
   },
   {
     "id": 2024,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "Following eradication, IT restores systems from known-good backups and validates normal operation. Which phase is this?",
+    "question": "Malware has been removed and the exploited vulnerability patched. Systems are rebuilt from known-good images, data is restored, and the team watches closely for recurrence. Which phase is this?",
     "options": [
-      "Identification",
-      "Recovery",
-      "Containment",
-      "Preparation"
+      "Recovery, which includes validating normal operation and heightened monitoring",
+      "Eradication, which continues until monitoring confirms no further activity",
+      "Containment, because monitoring implies the threat may still be present",
+      "Post-incident activity, because the technical work is complete"
     ],
-    "answer": "B",
-    "explanation": "Recovery returns systems to production and monitors them for signs of reinfection or recurrence."
+    "answer": "A",
+    "explanation": "Recovery restores systems to production, verifies they function correctly, and applies elevated monitoring for a defined period to confirm the threat is gone. Eradication ended when the malware and root cause were addressed; post-incident activity is the review that follows."
   },
   {
     "id": 2025,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A responder suspects a server is compromised but has not yet confirmed the scope. What should happen before wiping the server?",
+    "question": "Responders must collect evidence from a live compromised host. In what order should the sources be captured?",
     "options": [
-      "Immediately erase all disks",
-      "Delete logs to prevent exposure",
-      "Collect and preserve relevant evidence according to the response process",
-      "Publicly disclose unverified details"
+      "Disk contents first, then memory, then archived backups and stored logs",
+      "Memory and active connections first, then disk, then archived backups",
+      "Archived backups first, as they are the only demonstrably unmodified copy",
+      "Centralized log data first, as it is already preserved off the host"
     ],
-    "answer": "C",
-    "explanation": "Evidence preservation supports analysis and potential legal or disciplinary proceedings; premature wiping may destroy it."
+    "answer": "B",
+    "explanation": "The order of volatility says to collect the most perishable data first: CPU and memory contents and active connections disappear at power-off, disk persists, and backups or archives are the most stable of all. Centralized SIEM data is already durable, so it can be gathered without time pressure."
   },
   {
     "id": 2026,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A security incident may involve a criminal investigation. Why should evidence handling be documented?",
+    "question": "An organization discovers that an attacker accessed a database containing customer names and national identification numbers. Which obligation is MOST likely triggered?",
     "options": [
-      "To reduce backup storage costs",
-      "To improve wireless coverage",
-      "To assign employee job titles",
-      "To maintain chain of custody and demonstrate evidence integrity"
+      "Public disclosure of full technical indicators so others can defend themselves",
+      "Destruction of the affected database to prevent any further data exposure",
+      "Notification only once law enforcement closes its criminal investigation",
+      "Breach notification to affected individuals and regulators within set deadlines"
     ],
     "answer": "D",
-    "explanation": "Chain-of-custody records who collected, handled, transferred, and stored evidence."
+    "explanation": "Confirmed unauthorized access to regulated personal data is a breach, and privacy regimes impose notification duties on defined clocks. Destroying the database would destroy evidence and the business record, technical indicators are shared through controlled channels rather than public dumps, and notification deadlines generally run independently of any criminal case."
   },
   {
     "id": 2027,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company’s backup repository is reachable using the same administrator credentials compromised in a ransomware attack. What improvement is most important?",
+    "question": "Which backup arrangement BEST reflects the 3-2-1 guidance for protecting critical data?",
     "options": [
-      "Separate backup administration and protect backups with immutable or offline copies",
-      "Increase the number of shared accounts",
-      "Allow all users to delete backups",
-      "Store the only backup on the production server"
+      "Three copies of the data, on two different media types, with one kept offsite",
+      "Three full backups per week, two of them verified, and one restore test per month",
+      "Three retention tiers, two administrators with delete rights, and one audit per year",
+      "Three replicas in one cloud region, two snapshots per day, and one archive per week"
     ],
     "answer": "A",
-    "explanation": "Separating credentials and using immutable/offline backups reduces the chance attackers can destroy recovery copies."
+    "explanation": "The 3-2-1 rule means three copies including production, stored on at least two distinct media or platforms, with at least one copy offsite or otherwise isolated. The other options describe schedules and governance rather than copy diversity, and replicas confined to a single region share the same fate as the primary."
   },
   {
     "id": 2028,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A business discovers that its primary data center and its backup site share the same floodplain. What is the main concern?",
+    "question": "An auditor notes that the primary data center and its alternate site are 3 km apart on the same power grid and floodplain. Which trade-off should the team weigh when relocating the alternate site?",
     "options": [
-      "The RPO is automatically zero",
-      "A single disaster could affect both locations",
-      "The sites use different passwords",
-      "The backup site is too secure"
+      "Distance improves replication latency because fewer routers are traversed",
+      "Distance is irrelevant provided both sites hold synchronized copies of data",
+      "Distance reduces shared-disaster risk but raises latency and travel time",
+      "Proximity is preferable because the same staff can support both locations"
     ],
-    "answer": "B",
-    "explanation": "Geographic and environmental separation reduces common-cause failure."
+    "answer": "C",
+    "explanation": "Co-located sites share regional hazards such as floods, storms and grid failures, so separation is required; but added distance raises round-trip latency, which constrains synchronous replication, and complicates staffing. Continuity planning balances these factors rather than optimizing one."
   },
   {
     "id": 2029,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "In an incident response exercise, participants carry out assigned tasks using test systems and simulated alerts, while production services remain untouched. What type of exercise is this?",
+    "question": "Responders are given simulated alerts and work the incident on test systems using their real playbooks, while production remains untouched. What type of exercise is this?",
     "options": [
-      "A functional exercise",
-      "A full-interruption test",
-      "A live failover test",
-      "A vulnerability assessment"
+      "A tabletop exercise, with responders discussing decisions around a table",
+      "A parallel test, with the alternate site running alongside live production",
+      "A functional exercise, with responders working real tasks on test systems",
+      "A full interruption test, with production shifted to the recovery site"
     ],
-    "answer": "A",
-    "explanation": "A functional exercise tests roles, coordination, and response activities in a simulated environment without interrupting production operations."
+    "answer": "C",
+    "explanation": "A functional exercise has participants actually perform their tasks against test systems and injected scenarios, validating tools and procedures as well as decisions. A tabletop is discussion only, a parallel test brings the alternate site up alongside live production, and a full interruption test shifts production itself."
   },
   {
     "id": 2030,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company switches live services to its alternate environment to verify that failover works. What kind of test is this?",
+    "question": "A bank brings its recovery site fully online and processes a copy of the day's transactions there while the primary site continues to serve customers. Results from both are compared. What test is this?",
     "options": [
-      "Document review",
-      "Awareness campaign",
-      "Tabletop exercise",
-      "Functional failover test"
+      "A parallel test, which validates the alternate site without risking live service",
+      "A full interruption test, because the recovery site is processing real transaction data",
+      "A functional exercise, because only simulated transactions are involved",
+      "A checklist review, because the outcome is a comparison of recorded results"
     ],
-    "answer": "D",
-    "explanation": "A failover test validates the ability to transfer operations to alternate systems."
+    "answer": "A",
+    "explanation": "In a parallel test the alternate environment runs the real workload in parallel with production so output can be compared, proving capability without an outage. A full interruption test would stop the primary site, a functional exercise uses simulated inputs, and a checklist review is a documentation exercise."
   },
   {
     "id": 2031,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A recovery test shuts down the primary environment to prove the alternate site can operate independently. What type of exercise is this?",
+    "question": "Which disaster recovery test provides the strongest assurance, and what must accompany it?",
     "options": [
-      "Full interruption test",
-      "Checklist review",
-      "Walkthrough only",
-      "Phishing simulation"
+      "A parallel test, accompanied by a freeze on all production changes for its duration",
+      "A tabletop exercise, accompanied by attendance from every department in the company",
+      "A functional exercise, accompanied by an independent auditor observing the results",
+      "A full interruption test, accompanied by executive approval and a tested rollback plan"
     ],
-    "answer": "A",
-    "explanation": "A full interruption test is realistic but carries greater operational risk because primary operations are stopped."
+    "answer": "D",
+    "explanation": "Shutting down the primary environment and running the business from the alternate site proves recovery end to end, but it can itself cause the outage it is meant to prevent, so it requires formal authorization, careful scheduling, and a way back. The other exercise types carry less risk precisely because they prove less."
   },
   {
     "id": 2032,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "During an incident, a team member posts unapproved technical details on social media. What should the organization rely on to prevent inconsistent external messaging?",
+    "question": "During a breach, an engineer posts technical details to a public forum seeking help. What control should have prevented this, and why does it matter?",
     "options": [
-      "Informal personal updates",
-      "A designated communications and escalation process",
-      "Unverified rumors",
-      "Open access to incident channels"
+      "A data loss prevention rule on outbound web traffic; it would have blocked the post before it was published",
+      "A crisis communications plan naming who may speak; uncoordinated detail misleads customers and aids the attacker",
+      "An acceptable use policy prohibiting personal internet use on corporate devices during working hours",
+      "A non-disclosure agreement signed at hire; it makes any external discussion a breach of contract"
     ],
     "answer": "B",
-    "explanation": "An approved communications process ensures accurate, coordinated, and authorized statements."
+    "explanation": "Incident communications must flow through designated roles so that statements are accurate, legally reviewed, and consistent across customers, regulators and media; premature detail also tips off the attacker. DLP and acceptable use rules are useful supporting controls, and an NDA creates liability after the fact rather than guiding behavior during a crisis."
   },
   {
     "id": 2033,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A security alert is generated but has not yet been validated as malicious. What should analysts do first?",
+    "question": "An analyst believes an event qualifies as a major incident. Who should formally declare it, and why does this matter?",
     "options": [
-      "Declare a disaster immediately",
-      "Wipe all potentially affected systems",
-      "Triage and analyze available evidence",
-      "Restore from backup before investigation"
+      "The role named in the response plan, because declaration starts authority and notification clocks",
+      "The analyst who observed the activity, because declaring quickly matters more than process here",
+      "The legal department, because every declaration creates a regulatory reporting obligation",
+      "The owner of the affected system, because they hold accountability for that asset"
     ],
-    "answer": "C",
-    "explanation": "Triage determines whether an alert is a real incident and establishes priority and scope."
+    "answer": "A",
+    "explanation": "Formal declaration is what activates the response structure: it mobilizes the team, authorizes disruptive actions, and starts escalation and notification timelines, so the plan names who holds that authority. Analysts escalate rather than declare, legal advises on reporting duties, and system owners are stakeholders within the process."
   },
   {
     "id": 2034,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A business process cannot meet its RTO because a key supplier is unavailable. What should the continuity team have identified in advance?",
+    "question": "A manufacturer cannot meet its RTO because a sole-source supplier of a critical component is itself offline. What should the BIA have captured?",
     "options": [
-      "Employee social media accounts",
-      "Unrelated office furniture",
-      "Personal device wallpapers",
-      "Critical third-party dependencies and alternate arrangements"
+      "The supplier's internal scan results and its patch deployment cadence",
+      "The number of staff the supplier assigns to the organization's account",
+      "Upstream third-party dependencies and the alternates arranged for each",
+      "The supplier's annual revenue as an indicator of financial stability"
     ],
-    "answer": "D",
-    "explanation": "BIA and continuity planning should identify dependencies and evaluate alternate suppliers or workarounds."
+    "answer": "C",
+    "explanation": "A BIA must trace critical processes to everything they depend on, including suppliers and service providers, so that alternates, contractual recovery terms or stockholding can be arranged in advance. Financial and staffing data inform vendor due diligence but do not establish recovery capability."
   },
   {
     "id": 2035,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company defines a threshold at which an incident must be escalated to senior management. What does this support?",
+    "question": "An organization defines severity levels with explicit criteria for notifying executives and regulators. What is the primary benefit?",
     "options": [
-      "Consistent incident escalation",
-      "Data deduplication",
-      "Encryption key generation",
-      "Network address assignment"
+      "A reduction in the number of events the monitoring tools generate daily",
+      "Consistent escalation that does not depend on one responder's judgment",
+      "Assurance that every incident will be resolved within the documented RTO",
+      "Removal of the need to maintain separate crisis communication procedures"
     ],
-    "answer": "A",
-    "explanation": "Escalation criteria help route incidents to appropriate decision-makers based on severity and impact."
+    "answer": "B",
+    "explanation": "Predefined severity criteria remove ambiguity during a stressful event, so comparable incidents receive comparable attention and notification deadlines are met. They do not reduce event volume, guarantee recovery speed, or replace the communications plan that they feed into."
   },
   {
     "id": 2036,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A disaster recovery plan has not been reviewed since the organization moved critical applications to the cloud. What is the main risk?",
+    "question": "A company migrated its core application to a SaaS provider but has not revised its DRP. Which gap is MOST significant?",
     "options": [
-      "Cloud services eliminate all outages",
-      "The plan may no longer reflect actual systems, dependencies, and recovery steps",
-      "The RPO becomes unlimited",
-      "The plan automatically becomes compliant"
+      "The RPO becomes undefined, since providers do not publish recovery metrics",
+      "The plan is unnecessary, since the contract transfers recovery to the provider",
+      "Only the alternate site section of the existing plan remains applicable",
+      "Recovery now depends on provider commitments and the customer's data export"
     ],
-    "answer": "B",
-    "explanation": "Plans must be updated when technology, business processes, or responsibilities change."
+    "answer": "D",
+    "explanation": "Under the shared responsibility model the provider operates the platform, but the customer retains accountability for its data, its configuration, its access, and for verifying that contractual recovery terms meet its RTO and RPO. Outsourcing an operation never outsources the accountability or the obligation to plan around it."
   },
   {
     "id": 2037,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company wants to prioritize recovery of systems that support revenue and safety-critical operations. Which activity provides the basis?",
+    "question": "Executives question why a rarely used safety-monitoring system is ranked above the customer-facing website for recovery. What provides the defensible basis for that ranking?",
     "options": [
-      "Password audit",
-      "Penetration test",
-      "Business Impact Analysis (BIA)",
-      "Software inventory alone"
+      "The vulnerability management report, which rates the safety system as more exposed",
+      "The asset inventory, which records the safety system's higher replacement cost",
+      "The service level agreement, which carries larger financial penalties for the safety system",
+      "The BIA's impact criteria, which weigh safety and regulatory consequences alongside revenue"
     ],
-    "answer": "C",
-    "explanation": "A BIA identifies critical functions, dependencies, and the consequences of disruption."
+    "answer": "D",
+    "explanation": "Impact in a BIA is multi-dimensional: life safety, legal and regulatory exposure, contractual penalties and reputational harm all count, not just direct revenue. Vulnerability ratings, replacement cost and SLA penalties are inputs to other decisions and do not by themselves establish business criticality."
   },
   {
     "id": 2038,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A response team confirms that an event meets the organization’s definition of a security incident. What should guide subsequent actions?",
+    "question": "Which statement correctly distinguishes an event, an incident and a breach?",
     "options": [
-      "Personal preference of the first analyst",
-      "Unapproved public statements",
-      "Random system shutdowns",
-      "The documented incident response plan and severity criteria"
+      "An event is a false positive, an incident is a true positive, and a breach is any incident involving an external attacker",
+      "An event is any observable occurrence, an incident threatens security, and a breach is confirmed exposure of protected data",
+      "An event is found by a tool, an incident is reported by a user, and a breach is one declared by a supervisory authority",
+      "An event affects one system, an incident affects several systems, and a breach affects the entire organization"
     ],
-    "answer": "D",
-    "explanation": "A documented plan defines roles, communications, escalation, and response steps."
+    "answer": "B",
+    "explanation": "The terms escalate by meaning, not by scale or source. Most events are routine, such as a successful logon. An incident is an event that actually or potentially violates security policy or compromises CIA. A breach is the specific subset where protected data is confirmed to have been accessed, acquired or disclosed without authorization, which is what triggers notification duties."
   },
   {
     "id": 2039,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company needs to keep operating when its office is inaccessible. Which preparation best supports employees?",
+    "question": "A flood makes the main office inaccessible for two weeks. Which prior preparation contributes MOST to sustaining operations?",
     "options": [
-      "Prearranged remote-work capability and alternate communication methods",
-      "A single office landline",
-      "A paper list stored only in the closed office",
-      "Disabling remote access"
+      "A copy of the continuity plan held in a desk at the inaccessible office",
+      "A list of nearby hotels with rooms staff could occupy at short notice",
+      "Tested remote working, with devices, access capacity and alternate comms",
+      "An increased insurance policy covering the replacement of the building"
     ],
-    "answer": "A",
-    "explanation": "Alternate work arrangements help maintain essential functions when a facility cannot be used."
+    "answer": "C",
+    "explanation": "The question is whether people can keep working, which depends on equipment, sufficient concurrent remote access capacity, and communications paths that do not run through the flooded site. A plan stored only at the affected location is unavailable when needed, meeting space alone does not provide systems, and insurance restores money rather than operations."
   },
   {
     "id": 2040,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A backup is encrypted, but the organization has lost the decryption keys. What is the key lesson?",
+    "question": "A company's encrypted offsite backups cannot be restored because the only copy of the decryption key was stored on the failed production server. What is the key lesson?",
     "options": [
-      "Encryption removes the need for testing",
-      "Backup recovery must include secure key management and tested key access",
-      "Keys should be stored only on the failed server",
-      "Backups should never be encrypted"
+      "Keys must be escrowed separately and key access tested during restores",
+      "Critical backups should be left unencrypted so they remain recoverable",
+      "Keys should travel with the backup media so both are always available",
+      "Backup encryption should be handled solely by the backup vendor"
     ],
-    "answer": "B",
-    "explanation": "Encrypted backups are unusable without the required keys; recovery procedures must protect key availability."
+    "answer": "A",
+    "explanation": "Encryption is essential for offsite media, but recoverability depends on the key surviving the same disaster and on someone being able to retrieve it under crisis conditions, which is why escrow and restore testing must include keys. Storing keys with the media defeats the encryption, dropping encryption creates exposure, and handing all keys to a vendor substitutes one single point of failure for another."
   },
   {
     "id": 2041,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A team restores a compromised application but does not address the vulnerable software version that enabled the attack. What is the likely outcome?",
+    "question": "What is a zero-day vulnerability, and what is the practical implication for incident response?",
     "options": [
-      "The RPO automatically improves",
-      "The incident is necessarily eradicated",
-      "The system may be compromised again",
-      "The backup becomes immutable"
+      "A flaw that policy requires to be remediated within 24 hours of disclosure",
+      "A flaw with no patch available, so response relies on detection and containment",
+      "A flaw found during testing before the software is released to production",
+      "A flaw in an unsupported product, resolvable only by replacing the product"
     ],
-    "answer": "C",
-    "explanation": "Recovery should include remediation of the root cause before returning systems to service."
+    "answer": "B",
+    "explanation": "Zero-day refers to defenders having had zero days to fix the issue because no patch exists yet. Since patching is unavailable, response depends on virtual patching, configuration hardening, segmentation, monitoring for exploitation behavior and readiness to contain. The other descriptions confuse zero-day with remediation deadlines, pre-release testing, or end-of-life software."
   },
   {
     "id": 2042,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "An incident response team records decisions, timestamps, actions, and responsible personnel during an event. What is the purpose?",
+    "question": "Which combination BEST describes the makeup of an incident response team?",
     "options": [
-      "Replace technical evidence",
-      "Avoid notifying stakeholders",
-      "Prevent all future incidents",
-      "Create an accurate incident record for coordination, accountability, and review"
+      "A dedicated group of security analysts handling every phase without others",
+      "A rotating pool of administrators assigned on a best-effort basis as needed",
+      "An external forensic retainer that takes over once an incident is declared",
+      "Security, IT, legal, human resources, communications and an executive sponsor"
     ],
     "answer": "D",
-    "explanation": "A contemporaneous record supports handoffs, investigation, reporting, and lessons learned."
+    "explanation": "Incidents raise legal, employment, customer, regulatory and operational questions simultaneously, so the team is deliberately cross-functional with a named executive sponsor who can authorize disruptive action. Purely technical or ad-hoc teams stall on decisions outside their authority, and external retainers supplement the internal team rather than replace it."
   },
   {
     "id": 2043,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company wants to know how quickly it can restore a service after an outage. Which metric should it measure during recovery exercises?",
+    "question": "A business sets an RPO of one hour for a transactional system. What does this most directly require of the backup or replication design?",
     "options": [
-      "Actual recovery time compared with the RTO",
-      "Number of employees with badges",
-      "Password reset frequency",
-      "Number of firewall rules"
+      "Recovery points must be created at least hourly, since newer data is lost",
+      "Restoration must finish within one hour of the outage being declared",
+      "Backups must be held for at least one hour before they are overwritten",
+      "Failover to the alternate site must complete automatically within an hour"
     ],
     "answer": "A",
-    "explanation": "Measuring actual restoration time shows whether the recovery objective is achievable."
+    "explanation": "RPO dictates how frequently recoverable copies are produced, because the maximum data loss equals the interval since the last good recovery point. How fast the system comes back is RTO, and retention periods are driven by business and regulatory requirements rather than by RPO."
   },
   {
     "id": 2044,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "After a major incident, leadership assigns owners and due dates to corrective actions identified in the review. What makes the review useful?",
+    "question": "Six months after a major incident, an auditor finds the lessons-learned report complete but none of its recommendations implemented. Which control was missing?",
     "options": [
-      "Assigning blame without analysis",
-      "Tracking improvements to completion",
-      "Deleting the incident record",
-      "Avoiding plan updates"
+      "A policy requiring the report to be distributed to all staff for awareness",
+      "An annual tabletop exercise based on the scenario described in the report",
+      "A corrective action process that assigns owners and due dates and tracks items to closure",
+      "A requirement that the lessons-learned meeting occur within five days of incident closure"
+    ],
+    "answer": "C",
+    "explanation": "Findings only reduce risk when they become tracked commitments with accountable owners, due dates and management review of overdue items. Faster meetings, wider distribution and follow-up exercises are useful but none of them cause a remediation to be completed."
+  },
+  {
+    "id": 2045,
+    "domain": "Business Continuity, DR & Incident Response",
+    "question": "Which set of activities belongs to the preparation phase of the incident response lifecycle?",
+    "options": [
+      "Determining whether an alert is a genuine incident and establishing scope",
+      "Isolating affected systems and blocking attacker infrastructure at the edge",
+      "Writing plans and playbooks, training responders, and provisioning tooling",
+      "Restoring systems from clean images and confirming they operate normally"
+    ],
+    "answer": "C",
+    "explanation": "Preparation is everything done before an incident so the organization can respond effectively: plans, roles, training, exercises, tooling, logging coverage and contact lists. Validating alerts is detection and analysis, isolation is containment, and restoring service is recovery."
+  },
+  {
+    "id": 2046,
+    "domain": "Business Continuity, DR & Incident Response",
+    "question": "A continuity plan designates who assumes authority if the CIO and the deputy CIO are both unreachable during a disaster. What is this element called?",
+    "options": [
+      "Succession planning, with a documented order of succession and delegated authority",
+      "Separation of duties, applied to decision rights held at the executive level",
+      "A call tree, defining the sequence in which responders are contacted",
+      "A RACI matrix, assigning responsibility for each technical recovery task"
+    ],
+    "answer": "A",
+    "explanation": "Continuity plans pre-authorize who makes binding decisions when designated leaders are unavailable, which prevents paralysis during a crisis. A call tree is a notification mechanism, separation of duties is a fraud control, and a RACI chart allocates task responsibility rather than decision authority."
+  },
+  {
+    "id": 2047,
+    "domain": "Business Continuity, DR & Incident Response",
+    "question": "During an investigation, responders work from a bit-for-bit forensic image rather than the original drive. What is the primary reason?",
+    "options": [
+      "Imaging software strips malware, which makes the analysis work safer",
+      "The copy can be compressed, so searching it is substantially faster",
+      "Working from a copy removes the need to document chain of custody",
+      "Analysis alters the medium, so a verified copy preserves the original"
+    ],
+    "answer": "D",
+    "explanation": "Mounting, searching and running tools against a live drive changes timestamps and may overwrite unallocated space, so investigators hash the original, image it, verify the hash matches, and examine the copy. Imaging does not sanitize anything, and the original still requires full chain-of-custody handling."
+  },
+  {
+    "id": 2048,
+    "domain": "Business Continuity, DR & Incident Response",
+    "question": "An organization is deciding when to activate its continuity plan. What should trigger activation?",
+    "options": [
+      "Any confirmed security incident, whatever its scope or expected duration",
+      "Predefined criteria based on expected impact and duration of the disruption",
+      "A request from a department manager whose service has been interrupted",
+      "Confirmation that the primary facility has sustained physical damage"
     ],
     "answer": "B",
-    "explanation": "Lessons learned should result in actionable changes with accountability and follow-up."
+    "explanation": "Activation criteria are defined in advance so the decision is objective and consistent, typically based on whether the disruption will exceed tolerable downtime for critical functions. Activating for every incident wastes resources and desensitizes staff, while limiting activation to physical damage ignores cyber and supplier disruptions that are just as capable of exceeding MTD."
+  },
+  {
+    "id": 2049,
+    "domain": "Business Continuity, DR & Incident Response",
+    "question": "A vendor's SLA promises 99.9 percent monthly availability for a service whose business MTD is four hours. What should the continuity team conclude?",
+    "options": [
+      "Roughly 43 minutes of monthly downtime is allowed, but no single outage is capped",
+      "The commitment is satisfied, because 99.9 percent always implies sub-hour recovery",
+      "The commitment is irrelevant, because availability percentages do not convert to time",
+      "The commitment exceeds the need, because MTD applies only to systems hosted in house"
+    ],
+    "answer": "A",
+    "explanation": "99.9 percent monthly uptime permits roughly 43 minutes of cumulative downtime, but an availability percentage says nothing about how long a single incident may run or how quickly the provider must restore service. Continuity teams must look for explicit recovery commitments, remedies and exclusions, since MTD applies to the business function wherever it is hosted."
+  },
+  {
+    "id": 2050,
+    "domain": "Business Continuity, DR & Incident Response",
+    "question": "An organization restores an application from backups taken two days before an intrusion was discovered, but the attacker's initial access occurred three weeks earlier. What is the primary risk?",
+    "options": [
+      "The integrity check will fail, because the backup predates the detection date",
+      "The RPO will be exceeded, because the backup is older than the loss window",
+      "Persistence may be restored, because the recovery point postdates the compromise",
+      "Security patches issued during the intrusion will be missing after restore"
+    ],
+    "answer": "C",
+    "explanation": "Recovery point selection must be driven by the attacker's dwell time established during analysis, not by the detection date; otherwise the backdoor is restored along with the data. Missing patches and RPO shortfalls are real considerations, but the reintroduced foothold is what causes the incident to repeat."
   }
 ]

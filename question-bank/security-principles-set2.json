@@ -2,1041 +2,1691 @@
   {
     "id": 1001,
     "domain": "Security Principles",
-    "question": "Which foundational security principle states that security controls should be layered across multiple independent points so a single failure does not compromise the asset?",
+    "question": "An organization layers perimeter filtering, network segmentation, endpoint protection, least privilege and monitoring so that no single control failure exposes its data. Which principle is being applied?",
     "options": [
       "Defense in depth",
-      "Single sign-on",
-      "Split knowledge",
-      "Least astonishment"
+      "Separation of duties",
+      "Fail-secure design",
+      "Security through obscurity"
     ],
     "answer": "A",
-    "explanation": "Defense in depth layers preventive, detective, and corrective controls across people, processes, and technology so no single failure exposes critical assets."
+    "explanation": "Defense in depth assumes individual controls will fail and layers independent measures across people, process and technology so an attacker must defeat several. Separation of duties divides a workflow among people, fail-secure describes default behavior on failure, and obscurity hides details without removing weaknesses."
   },
   {
     "id": 1002,
     "domain": "Security Principles",
-    "question": "When designing a security architecture, minimizing the number of exposed entry points, open ports, and active services on a system directly supports which goal?",
+    "question": "A hardening standard removes unused services, closes unnecessary ports and uninstalls optional components. Which objective is being pursued, and what is the underlying logic?",
     "options": [
-      "Attack surface reduction",
-      "Data remanence",
-      "Rainbow table generation",
-      "Fail-open operation"
+      "Defense in depth, as each component removed adds a protective layer",
+      "Least privilege, as the remaining services now run with fewer rights",
+      "Attack surface reduction, as every exposed function is a possible entry",
+      "Separation of duties, as fewer administrators are needed per system"
     ],
-    "answer": "A",
-    "explanation": "Attack surface reduction shrinks the ways an adversary can reach or probe a system, lowering exploitation likelihood."
+    "answer": "C",
+    "explanation": "The attack surface is the sum of points where an attacker can interact with a system, so the cheapest security improvement is often eliminating functionality that was never needed. Least privilege reduces what a component can do rather than whether it exists at all."
   },
   {
     "id": 1003,
     "domain": "Security Principles",
-    "question": "A system is configured so that if a security control or authentication module encounters an unexpected crash, it blocks access rather than permitting entry. What is this behavior called?",
+    "question": "An authentication service crashes during a software fault and, as designed, denies all access attempts until it recovers. How is this behavior described, and what is the trade-off?",
     "options": [
-      "Fail-secure (fail-closed)",
-      "Fail-open",
-      "Load shedding",
-      "Clock skew"
+      "High availability, which prevents service interruption through redundancy",
+      "Fail-secure, which protects confidentiality and integrity at the cost of availability",
+      "Fail-open, which protects availability at the cost of confidentiality",
+      "Graceful degradation, which maintains partial service with reduced functionality"
     ],
-    "answer": "A",
-    "explanation": "Fail-secure (fail-closed) defaults to denying access when a control fails, prioritizing safety and confidentiality over availability during faults."
+    "answer": "B",
+    "explanation": "Fail-secure means the default on failure is to deny, which is appropriate where unauthorized access would be worse than an outage. The deliberate trade-off is availability, which is why safety-critical systems often choose the opposite behavior."
   },
   {
     "id": 1004,
     "domain": "Security Principles",
-    "question": "A safety-critical alarm system is designed to remain active or permit exit/alerting even if a network link drops so lives are not endangered. What behavior does this illustrate?",
+    "question": "Emergency exit doors unlock automatically when the fire alarm triggers. Which principle governs this design choice?",
     "options": [
-      "Fail-open",
-      "Non-repudiation",
-      "Data masking",
-      "Key escrow"
+      "Fail-secure behavior, because the alarm system is trusted to be accurate",
+      "Defense in depth, because an additional control activates during the emergency",
+      "Risk transference, because liability moves to the alarm provider",
+      "Fail-safe behavior, because human life outweighs asset protection"
     ],
-    "answer": "A",
-    "explanation": "Fail-open allows operations or safety functions to continue when a control fails, which is sometimes chosen where availability or life safety outweighs access restriction."
+    "answer": "D",
+    "explanation": "The terms differ by what is being protected: fail-safe protects people, fail-secure protects assets. Life safety requirements override security preferences, and the resulting exposure is managed with guards, monitoring and alarms during the event."
   },
   {
     "id": 1005,
     "domain": "Security Principles",
-    "question": "In risk management, what is the likelihood that a threat event will materialize and exploit a specific vulnerability within a given timeframe?",
+    "question": "Which pairing correctly defines the components of risk?",
     "options": [
-      "Threat likelihood (probability)",
-      "Asset valuation",
-      "Recovery Point Objective",
-      "Chain of custody"
+      "A threat is a weakness, a vulnerability is an attacker, and risk is remediation cost",
+      "A threat is an incident that occurred, a vulnerability its cause, risk the loss",
+      "A threat and a vulnerability are synonyms, and risk is the control chosen",
+      "A threat may cause harm, a vulnerability is the weakness, risk combines both"
     ],
-    "answer": "A",
-    "explanation": "Risk combines threat likelihood and business impact; likelihood reflects how probable it is that a threat exploits a vulnerability."
+    "answer": "D",
+    "explanation": "Risk requires both a threat capable of acting and a weakness it can act upon, which is why a vulnerability with no plausible threat, or a threat with no exposure, produces little risk. Impact and likelihood then determine how much attention it warrants."
   },
   {
     "id": 1006,
     "domain": "Security Principles",
-    "question": "What term describes the potential magnitude of harm—such as financial loss, regulatory penalties, safety harm, or reputational damage—if a risk event occurs?",
+    "question": "When assessing impact, which consideration is MOST often underestimated by organizations?",
     "options": [
-      "Impact",
-      "Vulnerability",
-      "Deterrence",
-      "Identification"
+      "The original purchase price of the hardware involved in the incident",
+      "Indirect costs such as penalties, lost trust and contractual exposure",
+      "The number of help-desk tickets raised during and after the outage",
+      "The staff time required to write and circulate the incident report"
     ],
-    "answer": "A",
-    "explanation": "Impact measures the severity of consequences to the organization or stakeholders when a threat event succeeds."
+    "answer": "B",
+    "explanation": "Direct costs are visible and easy to tally, while reputational damage, regulatory action, litigation and lost business frequently exceed them by a wide margin and persist long after systems are restored. Impact assessment therefore spans financial, legal, operational, safety and reputational dimensions."
   },
   {
     "id": 1007,
     "domain": "Security Principles",
-    "question": "Which concept represents the amount and type of risk an organization is willing to pursue or retain in pursuit of its strategic objectives?",
+    "question": "What is the difference between risk appetite and risk tolerance?",
     "options": [
-      "Risk appetite",
-      "Mean Time to Repair",
-      "Packet filtering",
-      "Tokenization"
+      "Appetite is fixed by regulators, while tolerance is set by the board",
+      "Appetite covers financial risk, while tolerance covers security risk",
+      "Appetite is the broad level accepted; tolerance is the variation allowed",
+      "Appetite is always quantitative, while tolerance is only descriptive"
     ],
-    "answer": "A",
-    "explanation": "Risk appetite is the broad level and type of risk leadership is willing to take on to achieve organizational goals."
+    "answer": "C",
+    "explanation": "Appetite is strategic and directional, while tolerance expresses the practical limits within which a particular process or system must operate, often as thresholds that trigger escalation. Both are set by organizational leadership rather than by regulators."
   },
   {
     "id": 1008,
     "domain": "Security Principles",
-    "question": "Which term defines the specific, measurable threshold of acceptable variation or deviation from risk appetite around a particular business activity or objective?",
+    "question": "A board states that it will tolerate no more than four hours of cumulative unplanned downtime per quarter for its trading platform. What has been defined?",
     "options": [
-      "Risk tolerance",
-      "Cryptographic salt",
-      "Screen scraping",
-      "Arp spoofing"
+      "A risk tolerance threshold for a specific business service",
+      "A recovery time objective for the disaster recovery plan",
+      "A service level agreement with the platform's users",
+      "A key performance indicator for the operations team"
     ],
     "answer": "A",
-    "explanation": "Risk tolerance sets practical boundaries or thresholds around risk appetite for specific operations or systems."
+    "explanation": "A measurable limit on acceptable deviation for a particular activity is a tolerance statement, and breaching it should trigger escalation. It may inform the RTO and the SLA, but those are derived commitments rather than the expression of acceptable risk itself."
   },
   {
     "id": 1009,
     "domain": "Security Principles",
-    "question": "When evaluating whether a security control is cost-effective, which comparison helps leadership decide if a safeguard makes financial sense?",
+    "question": "A proposed control costs 400,000 per year and addresses a risk whose expected annual loss is estimated at 90,000. What is the appropriate conclusion?",
     "options": [
-      "Comparing control cost and ongoing maintenance against expected risk reduction and asset value",
-      "Picking the most expensive vendor tool regardless of need",
-      "Disabling logging to save disk space permanently",
-      "Ignoring business impact during planning"
+      "Implement it anyway, since any reduction in risk justifies the spending",
+      "Not cost-effective as proposed; seek alternatives or accept the risk",
+      "Implement it if the vendor will offer a discount on a multi-year term",
+      "Reclassify the risk as higher impact so that the control gains approval"
     ],
-    "answer": "A",
-    "explanation": "Controls should be proportionate to asset value and risk; spending far more on a control than the risk warrants is inefficient."
+    "answer": "B",
+    "explanation": "Safeguard cost should be proportionate to the risk reduction achieved, and spending several times the expected loss is difficult to justify except where safety, legal obligation or extreme worst-case scenarios apply. Inflating the risk assessment to fit a desired answer corrupts the process."
   },
   {
     "id": 1010,
     "domain": "Security Principles",
-    "question": "Under the ISC2 Code of Ethics, which canon requires practitioners to act honorably, honestly, justly, responsibly, and legally?",
+    "question": "Which canon of the ISC2 Code of Ethics takes precedence when canons appear to conflict?",
     "options": [
-      "Canon II",
-      "Canon I",
-      "Canon III",
-      "Canon IV"
+      "Act honorably, honestly, justly, responsibly and legally at all times",
+      "Provide diligent and competent service to the principals one serves",
+      "Advance and protect the standing and integrity of the profession",
+      "Protect society, the common good, public trust and the infrastructure"
     ],
-    "answer": "A",
-    "explanation": "Canon II centers on acting honorably, honestly, justly, responsibly, and legally, sitting just below Canon I (protecting society and the common good)."
+    "answer": "D",
+    "explanation": "The canons are listed in order of priority, so obligations to society and public safety come before duties to an employer or client, and before professional self-interest. This ordering is what guides a practitioner asked to conceal a danger to the public."
   },
   {
     "id": 1011,
     "domain": "Security Principles",
-    "question": "Under the ISC2 Code of Ethics, which canon focuses on providing diligent and competent service to principals?",
+    "question": "A consultant is asked to take on an engagement well outside their technical expertise, with no support available. Which canon is MOST directly engaged?",
     "options": [
-      "Canon III",
-      "Canon I",
-      "Canon II",
-      "Canon IV"
+      "Provide diligent and competent service to principals",
+      "Protect society, the common good and necessary public trust",
+      "Act honorably, honestly, justly, responsibly and legally",
+      "Advance and protect the profession"
     ],
     "answer": "A",
-    "explanation": "Canon III directs practitioners to provide diligent and competent service to principals (employers, clients, and stakeholders)."
+    "explanation": "Competence is an explicit ethical duty: accepting work one cannot perform properly harms the client and, by extension, the profession's credibility. The appropriate response is to decline, disclose the limitation, or arrange qualified support."
   },
   {
     "id": 1012,
     "domain": "Security Principles",
-    "question": "Under the ISC2 Code of Ethics, which canon calls on certified professionals to advance and protect the profession?",
+    "question": "A certified professional publicly exaggerates their credentials and disparages a competitor without basis. Which canon does this MOST clearly violate?",
     "options": [
-      "Canon IV",
-      "Canon I",
-      "Canon II",
-      "Canon III"
+      "Protect society, the common good and necessary public trust",
+      "Act honorably, honestly, justly, responsibly and legally",
+      "Advance and protect the profession",
+      "Provide diligent and competent service to principals"
     ],
-    "answer": "A",
-    "explanation": "Canon IV focuses on advancing and protecting the integrity, reputation, and standing of the cybersecurity profession."
+    "answer": "C",
+    "explanation": "Misrepresenting qualifications and unfairly attacking peers damages the standing of the profession as a whole, which the fourth canon addresses directly. The honesty canon is also implicated, but the distinguishing harm here is to the profession's reputation."
   },
   {
     "id": 1013,
     "domain": "Security Principles",
-    "question": "Which governance document provides optional advice, recommended best practices, or helpful tips rather than strict mandatory rules?",
+    "question": "Which governance document is advisory, providing recommended approaches that teams may adapt to their circumstances?",
     "options": [
-      "Guideline",
-      "Policy",
-      "Standard",
-      "Regulation"
+      "A policy",
+      "A procedure",
+      "A guideline",
+      "A standard"
     ],
-    "answer": "A",
-    "explanation": "Guidelines offer flexible recommendations and best practices to help staff apply policies and standards across varying contexts."
+    "answer": "C",
+    "explanation": "Guidelines offer discretionary advice, while policies state mandatory intent, standards specify mandatory, uniform requirements, and procedures give prescriptive step-by-step instructions. Mislabeling a mandatory requirement as a guideline is a common source of inconsistent compliance."
   },
   {
     "id": 1014,
     "domain": "Security Principles",
-    "question": "Which external source of rules comes from government authorities or industry oversight bodies and carries legal or compliance consequences for non-compliance?",
+    "question": "How should an organization treat a legal or regulatory requirement that conflicts with its internal policy?",
     "options": [
-      "Law or regulation",
-      "Internal guideline",
-      "Informal team habit",
-      "Test benchmark"
+      "The external legal requirement prevails, and the internal policy must be revised to comply",
+      "The internal policy prevails, since it reflects the organization's own risk decisions",
+      "Both should be followed simultaneously regardless of the contradiction",
+      "The conflict should be documented as an accepted risk and left unresolved"
     ],
     "answer": "A",
-    "explanation": "Laws and regulations are legally binding mandates imposed by governments or regulators, distinct from internal corporate policies."
+    "explanation": "Laws and binding regulations set the floor an organization cannot negotiate away, so policy is updated to meet or exceed them. Accepting a known legal violation as a risk decision is not a legitimate treatment option."
   },
   {
     "id": 1015,
     "domain": "Security Principles",
-    "question": "A security camera with a visible blinking indicator outside a server room primarily serves which function?",
+    "question": "A visible camera with prominent signage is installed at a loading dock. Which control functions does it serve?",
     "options": [
-      "Deterrence (and detection)",
-      "Data encryption",
-      "Schema validation",
-      "Address translation"
+      "Preventive, because offenders cannot enter while being recorded",
+      "Corrective, because footage allows operations to be restored after an incident",
+      "Compensating, because it substitutes for the absence of a policy",
+      "Deterrent through visibility and detective through recording, but not preventive"
     ],
-    "answer": "A",
-    "explanation": "Visible cameras deter casual or opportunistic intrusions while recording footage for detection and investigation."
+    "answer": "D",
+    "explanation": "Control functions describe what the control does rather than what it is: visibility discourages, recording discovers, and neither physically blocks entry. A control can serve more than one function, which is why this distinction appears frequently."
   },
   {
     "id": 1016,
     "domain": "Security Principles",
-    "question": "An automated alert rule that flags unusual after-hours bulk downloads from a file server is primarily which type of control?",
+    "question": "A rule alerts the security team when an account downloads an unusual volume of files outside business hours. Which control function is this, and what limits its value?",
     "options": [
-      "Detective control",
-      "Preventive control",
-      "Physical control",
-      "Risk transference"
+      "Preventive; it stops the download before any data leaves the organization",
+      "Detective; it finds activity after it starts, so response time governs value",
+      "Corrective; it restores the files that were taken from the file server",
+      "Directive; it instructs users not to download large volumes of material"
     ],
-    "answer": "A",
-    "explanation": "Detective controls identify and alert on suspicious or unauthorized activity as it happens or shortly afterward."
+    "answer": "B",
+    "explanation": "Detection produces knowledge, not protection, so an alert that nobody acts on within a meaningful timeframe provides little risk reduction. Pairing detection with defined response, and where appropriate automated containment, is what converts it into effect."
   },
   {
     "id": 1017,
     "domain": "Security Principles",
-    "question": "Why is 'security through obscurity' considered insufficient as a standalone security strategy?",
+    "question": "Why is security through obscurity insufficient as a primary defense?",
     "options": [
-      "Hiding system details does not fix underlying flaws once an attacker discovers how the system works",
-      "It makes encryption keys mathematically impossible to store",
-      "It prevents legitimate users from ever logging in",
-      "It eliminates all network latency"
+      "The weakness remains, and secrecy ends once the design becomes known",
+      "The approach is prohibited outright by most regulations and standards",
+      "The approach always degrades system performance below acceptable levels",
+      "The approach prevents legitimate users from reaching the system they need"
     ],
     "answer": "A",
-    "explanation": "Relying solely on keeping implementation details secret fails if those details leak; strong controls and sound design must hold up even when mechanisms are known."
+    "explanation": "Kerckhoffs's principle holds that a system should remain secure even if everything except the key is public, because secrets about design leak through staff turnover, reverse engineering and documentation. Obscurity can add minor friction as one layer but must never be the control that matters."
   },
   {
     "id": 1018,
     "domain": "Security Principles",
-    "question": "What does 'asset valuation' accomplish during risk assessment?",
+    "question": "What purpose does asset valuation serve in risk management?",
     "options": [
-      "Helps prioritize protection efforts by estimating how critical or costly an asset is to business operations",
-      "Replaces all technical firewalls with antivirus software",
-      "Deletes historical audit logs automatically",
-      "Guarantees zero vulnerabilities exist"
+      "It determines the depreciation schedule applied by the finance department",
+      "It establishes the insurance premium that the organization has to pay",
+      "It establishes what an asset is worth so protection can be proportionate",
+      "It identifies the technical vulnerabilities currently present in the asset"
     ],
-    "answer": "A",
-    "explanation": "Knowing what an asset is worth operationally, legally, and financially guides where to invest stronger security controls."
+    "answer": "C",
+    "explanation": "Valuation considers replacement cost, revenue dependency, regulatory exposure and reputational significance, which together indicate how much protection is warranted. Without it, controls are distributed by habit or volume rather than by importance."
   },
   {
     "id": 1019,
     "domain": "Security Principles",
-    "question": "If a company has no remaining risk after applying controls—or only the small amount left after controls are in place—what is the risk remaining after controls called?",
+    "question": "After implementing controls, an organization calculates the risk that remains. Who should decide whether that level is acceptable?",
     "options": [
-      "Residual risk",
-      "Inherent risk",
-      "Threat actor",
-      "Shadow IT"
+      "The security team, which best understands the technical exposure",
+      "The accountable business owner, with the decision formally recorded",
+      "The internal audit function, which reviews control effectiveness",
+      "The vendor of the control, which understands the product's limits"
     ],
-    "answer": "A",
-    "explanation": "Residual risk is the risk that remains after existing or planned controls are applied; inherent risk is the risk before controls."
+    "answer": "B",
+    "explanation": "Residual risk acceptance is a business decision with consequences the business bears, so it must be made by someone with the authority and accountability to make it, and documented for later review. Security advises, audit assures, and vendors supply."
   },
   {
     "id": 1020,
     "domain": "Security Principles",
-    "question": "What is 'inherent risk' in risk management?",
+    "question": "What distinguishes inherent risk from residual risk?",
     "options": [
-      "The level of risk present before any security controls or mitigations are applied",
-      "The cost of renewing a software license",
-      "The time required to reboot a router",
-      "The number of user accounts in a directory"
+      "Inherent arises internally, while residual arises from external threats",
+      "Inherent is always quantitative, while residual is always qualitative",
+      "Inherent applies to assets, while residual applies to business processes",
+      "Inherent exists before controls; residual is what remains afterwards"
     ],
-    "answer": "A",
-    "explanation": "Inherent risk reflects natural exposure to threats and vulnerabilities prior to implementing risk-reducing controls."
+    "answer": "D",
+    "explanation": "Comparing the two shows how much a control programme actually achieves, which is why both are tracked in a risk register. Residual risk is never zero, and the remaining exposure is what leadership must consciously accept, transfer or treat further."
   },
   {
     "id": 1021,
     "domain": "Security Principles",
-    "question": "Which principle ensures that critical information or systems are not dependent on a single person, device, or component that could fail or become unavailable?",
+    "question": "A critical business process depends entirely on one employee who holds undocumented knowledge of a legacy system. Which risk is present, and how is it addressed?",
     "options": [
-      "Eliminating single points of failure / redundancy",
-      "Password reuse",
-      "Default-allow routing",
-      "Unencrypted backups"
+      "A separation of duties breach, treated by splitting the role in two",
+      "A privilege creep problem, treated by recertifying the person's access",
+      "A conflict of interest, treated by requiring an annual disclosure form",
+      "A single point of failure, treated by documentation and cross-training"
     ],
-    "answer": "A",
-    "explanation": "Redundancy and avoiding single points of failure keep operations resilient when an individual component or person is unavailable."
+    "answer": "D",
+    "explanation": "Single points of failure apply to people and knowledge just as much as to hardware, and the treatment is to remove the dependency rather than to protect the individual. Separation of duties is a different concern about one person controlling conflicting steps."
   },
   {
     "id": 1022,
     "domain": "Security Principles",
-    "question": "A company requires two separate administrators to enter distinct parts of a master recovery key before vault access is unlocked. What concept is this?",
+    "question": "A recovery key is split so that two administrators each hold a portion and both must participate to reconstruct it. Which principles are combined?",
     "options": [
-      "Split knowledge (and dual control)",
-      "Public key pinning",
-      "Session fixation",
-      "Port forwarding"
+      "Separation of duties and job rotation",
+      "Split knowledge and dual control",
+      "Least privilege and need to know",
+      "Defense in depth and redundancy"
     ],
-    "answer": "A",
-    "explanation": "Splitting secret knowledge across multiple custodians ensures no single person holds the complete secret alone."
+    "answer": "B",
+    "explanation": "No individual holds the complete secret, which is split knowledge, and no individual can act alone, which is dual control. Separation of duties is related but refers to dividing different steps of a process rather than dividing a single secret."
   },
   {
     "id": 1023,
     "domain": "Security Principles",
-    "question": "Why should organizations align security goals with business objectives rather than treating security in isolation?",
+    "question": "A security team repeatedly blocks business initiatives on principle, and departments begin working around them. What does this illustrate?",
     "options": [
-      "Security supports business enablement and protects what the business values without creating unnecessary friction",
-      "Business goals never involve sensitive data",
-      "Security teams do not need budget approval",
-      "Compliance replaces risk management"
+      "Business units are inherently unwilling to accept any necessary security control",
+      "Security requirements should always be relaxed whenever the business objects",
+      "Security misaligned with the business loses influence and drives risk underground",
+      "Shadow IT is fundamentally a technology problem rather than a governance one"
     ],
-    "answer": "A",
-    "explanation": "Effective security enables safe business operations and protects high-value outcomes rather than obstructing work for its own sake."
+    "answer": "C",
+    "explanation": "Security exists to enable the organization to pursue its objectives safely, so an adversarial posture produces unmanaged risk as people route around the function. The constructive position is to present options and risk trade-offs so the business can make informed decisions."
   },
   {
     "id": 1024,
     "domain": "Security Principles",
-    "question": "Which security control category includes fences, security guards, badge readers, and environmental controls like fire suppression and HVAC?",
+    "question": "Which set consists entirely of physical controls?",
     "options": [
-      "Physical controls",
-      "Administrative controls",
-      "Cryptographic controls",
-      "Detective logs"
+      "Bollards, turnstiles, fire suppression systems and security lighting",
+      "Firewall rules, encryption, access control lists and antivirus software",
+      "Security policies, background checks, training and disciplinary processes",
+      "Audit logs, intrusion detection alerts and vulnerability scan reports"
     ],
     "answer": "A",
-    "explanation": "Physical controls protect facilities, hardware, and people in the physical environment."
+    "explanation": "Physical controls act on the tangible environment to protect people, facilities and equipment. The second set is technical, the third is administrative, and the fourth mixes detective mechanisms across categories."
   },
   {
     "id": 1025,
     "domain": "Security Principles",
-    "question": "Which security control category includes firewalls, access control lists, encryption, and endpoint detection software?",
+    "question": "A background screening requirement for new hires falls into which control category, and which function?",
     "options": [
-      "Technical (logical) controls",
-      "Physical controls",
-      "Personnel policies",
-      "Legal contracts"
+      "Administrative in category and corrective in function",
+      "Administrative in category and preventive in function",
+      "Technical in category and detective in function",
+      "Physical in category and deterrent in function"
     ],
-    "answer": "A",
-    "explanation": "Technical or logical controls use hardware, software, and firmware to enforce access and protect data."
+    "answer": "B",
+    "explanation": "Category describes the nature of the control, whether administrative, technical or physical, while function describes its effect, whether preventive, detective, corrective, deterrent, directive or compensating. Screening is a people and process control applied before harm can occur."
   },
   {
     "id": 1026,
     "domain": "Security Principles",
-    "question": "When an organization updates its security policy after a major industry breach or organizational merger, why is policy maintenance necessary?",
+    "question": "Why must security policies be reviewed on a defined cycle and after significant change?",
     "options": [
-      "Outdated policies fail to address new threats, technologies, and business realities",
-      "Policies only need to be written once at founding",
-      "Updates remove accountability from managers",
-      "Policies replace technical configurations"
+      "Regulators require that every policy be entirely rewritten once each year",
+      "Employees are far more likely to read policies that change very frequently",
+      "Frequent revision removes the need to run security awareness activities",
+      "Threats, technology and the business change, so stale policy loses authority"
     ],
-    "answer": "A",
-    "explanation": "Policies must be reviewed and updated periodically so rules stay aligned with current risks, systems, and organizational structure."
+    "answer": "D",
+    "explanation": "A policy that references retired systems or ignores cloud adoption is ignored in practice and provides no defensible basis for enforcement. Triggers for review include mergers, major incidents, new regulation and significant technology change, alongside a scheduled cycle."
   },
   {
     "id": 1027,
     "domain": "Security Principles",
-    "question": "What is the main difference between a standard and a guideline?",
+    "question": "Which statement correctly orders governance documents from highest intent to most specific instruction?",
     "options": [
-      "A standard is mandatory and uniform, whereas a guideline is recommended and flexible",
-      "A guideline is legally binding law, whereas a standard is optional",
-      "A standard is a physical lock, whereas a guideline is a firewall",
-      "There is no difference between them"
+      "Policy, then standard, then procedure, with guidelines advising alongside",
+      "Procedure, then policy, then standard, with guidelines being mandatory",
+      "Standard, then guideline, then policy, with procedures being advisory",
+      "Guideline, then procedure, then policy, with standards being optional"
     ],
     "answer": "A",
-    "explanation": "Standards set mandatory baselines or requirements, while guidelines offer optional recommendations."
+    "explanation": "Policy states what must be achieved and why, standards define mandatory specifics such as approved algorithms or configurations, and procedures describe exactly how to carry out a task. Guidelines sit beside this hierarchy as recommended but non-binding advice."
   },
   {
     "id": 1028,
     "domain": "Security Principles",
-    "question": "Which phrase best describes 'risk' in information security?",
+    "question": "A risk assessment rates a vulnerability as critical, but the affected system is air-gapped, holds no sensitive data, and is scheduled for decommissioning. What is the appropriate conclusion?",
     "options": [
-      "The potential for an adverse outcome when a threat exploits a vulnerability, weighed by likelihood and impact",
-      "A software patch released by a vendor",
-      "A user's forgotten password",
-      "A backup tape stored in a safe"
+      "The finding must still be remediated first because of its severity",
+      "The system should be reconnected to the network so it can be patched",
+      "Severity is one input; exposure and impact make the real risk low",
+      "The severity rating should be formally disputed with the product vendor"
     ],
-    "answer": "A",
-    "explanation": "Risk captures the potential harm from a threat exploiting a vulnerability, evaluated in terms of likelihood and impact."
+    "answer": "C",
+    "explanation": "Severity scores describe the flaw in general terms, while risk depends on whether a threat can reach it and what would be lost. Treating scores as risk leads to effort being spent where it achieves little, which is the core argument for risk-based prioritization."
   },
   {
     "id": 1029,
     "domain": "Security Principles",
-    "question": "If a vulnerability is present in software, but there is no realistic threat or business exposure, what does that mean for risk?",
+    "question": "A newly disclosed vulnerability has no known exploit, requires physical access, and affects a system behind several controls. How should it be prioritized?",
     "options": [
-      "Risk depends on both vulnerability and threat/impact—a flaw without viable exploitation or impact poses lower practical risk",
-      "The vulnerability automatically causes a critical outage",
-      "The system must be physically destroyed immediately",
-      "Confidentiality is permanently lost"
+      "Highest, because every newly disclosed vulnerability demands action",
+      "Lowest permanently, because physical access removes the risk entirely",
+      "Lower than exploitable internet-facing issues, but tracked for change",
+      "Excluded from the register until a working exploit has been published"
     ],
-    "answer": "A",
-    "explanation": "Risk evaluation considers threats, vulnerabilities, likelihood, and impact together rather than viewing a flaw in isolation."
+    "answer": "C",
+    "explanation": "Exploitability and exposure drive urgency, but conditions change when proof-of-concept code appears or when the environment is reconfigured, so the item stays visible and is reassessed. Removing it from the register means no one will notice when that happens."
   },
   {
     "id": 1030,
     "domain": "Security Principles",
-    "question": "Why is 'least privilege' important even for trusted employees?",
+    "question": "Why does least privilege apply to trusted, long-serving employees as well as to new hires?",
     "options": [
-      "Even trusted users can make mistakes or have their accounts compromised, so limiting access reduces potential damage",
-      "Trusted users never need access to work files",
-      "It removes the need for audit logging",
-      "It speeds up internet browsing"
+      "Accounts are compromised and mistakes happen, so limiting access bounds harm",
+      "Longer-serving employees statistically commit more policy violations than others",
+      "Access reviews must treat every employee identically under most regulations",
+      "Trusted employees are the group most likely to share credentials with others"
     ],
     "answer": "A",
-    "explanation": "Human error and account compromise can happen to anyone; limiting privileges restricts how much damage can occur."
+    "explanation": "Least privilege is not a judgment about a person's integrity; it limits what any compromised credential, malware running in a user's context, or honest error can reach. Treating trust as a substitute for the control is how organizations end up with broad standing access."
   },
   {
     "id": 1031,
     "domain": "Security Principles",
-    "question": "A retail store decides not to offer an online payment portal at all to avoid online payment fraud risks. Which risk treatment is this?",
+    "question": "A retailer decides not to launch a planned cryptocurrency payment feature after assessing the fraud and compliance exposure. Which risk treatment is this?",
     "options": [
-      "Risk avoidance",
-      "Risk transference",
-      "Risk acceptance",
-      "Deterrence"
+      "Risk mitigation, because fewer controls are now needed for the service",
+      "Risk transference, because customers now carry the fraud exposure",
+      "Risk acceptance, because the business chose to live with the exposure",
+      "Risk avoidance, because the activity creating the exposure is dropped"
     ],
-    "answer": "A",
-    "explanation": "Avoiding the activity altogether eliminates the specific risk associated with that activity."
+    "answer": "D",
+    "explanation": "Avoidance eliminates exposure by not engaging in the activity, which also forfeits the associated benefit, and that trade-off is why it is used selectively. Mitigation reduces risk while continuing the activity, and transference shifts financial consequences to another party."
   },
   {
     "id": 1032,
     "domain": "Security Principles",
-    "question": "Adding input validation and parameterized queries to a web form to reduce injection flaws is an example of:",
+    "question": "A company implements input validation, parameterized queries and a web application firewall for an online form. Which treatment is this, and what remains afterwards?",
     "options": [
-      "Risk mitigation",
-      "Risk avoidance",
-      "Risk transference",
-      "Risk acceptance"
+      "Avoidance, leaving no remaining exposure for the affected function",
+      "Mitigation, leaving residual risk to be accepted or treated further",
+      "Transference, leaving the exposure with the firewall product vendor",
+      "Acceptance, leaving the original level of risk entirely unchanged"
     ],
-    "answer": "A",
-    "explanation": "Implementing technical fixes that reduce the likelihood or severity of flaws is risk mitigation."
+    "answer": "B",
+    "explanation": "Mitigation reduces likelihood or impact but never to zero, so the organization must determine whether what remains falls within tolerance. Purchasing a product does not transfer the risk; only instruments such as insurance or contractual allocation shift financial consequences."
   },
   {
     "id": 1033,
     "domain": "Security Principles",
-    "question": "Which CIA triad attribute is most directly threatened when an attacker modifies log files or financial records without authorization?",
+    "question": "An attacker alters entries in an application's audit log to conceal their activity. Which security property is primarily violated, and what secondary effect follows?",
     "options": [
-      "Integrity",
-      "Confidentiality",
-      "Availability",
-      "Anomymity"
+      "Integrity, which also destroys accountability and evidentiary value",
+      "Confidentiality, because the attacker was able to read the log entries",
+      "Availability, because the log can no longer be used by administrators",
+      "Authenticity, because an unauthorized process generated the records"
     ],
     "answer": "A",
-    "explanation": "Unauthorized alteration of data directly compromises integrity."
+    "explanation": "Unauthorized modification is an integrity failure, and when the modified data is the audit trail the organization also loses its ability to reconstruct events and attribute actions. This is precisely why logs are forwarded off-host to append-only storage."
   },
   {
     "id": 1034,
     "domain": "Security Principles",
-    "question": "Which CIA triad attribute is most directly affected when a denial-of-service attack takes a customer portal offline?",
+    "question": "A ransomware attack encrypts production data and the organization cannot serve customers. Which CIA properties are affected?",
     "options": [
-      "Availability",
-      "Confidentiality",
-      "Integrity",
-      "Non-repudiation"
+      "Confidentiality only, since the attacker gained access to the data",
+      "Availability only, since the data still exists in an encrypted form",
+      "Availability certainly, and integrity since the data was altered",
+      "Integrity only, since the files have been transformed by the attacker"
     ],
-    "answer": "A",
-    "explanation": "Preventing authorized users from accessing a service disrupts availability."
+    "answer": "C",
+    "explanation": "Encryption by an unauthorized party both denies access and constitutes unauthorized alteration of the data. Where the attacker also exfiltrated copies before encrypting, confidentiality is breached as well, which is why modern incidents routinely affect all three."
   },
   {
     "id": 1035,
     "domain": "Security Principles",
-    "question": "Which CIA triad attribute is most directly threatened when an unencrypted backup drive is stolen?",
+    "question": "An unencrypted backup drive containing customer records is lost in transit. Which property is compromised, and what control would have prevented the impact?",
     "options": [
-      "Confidentiality",
-      "Integrity",
-      "Availability",
-      "Fault tolerance"
+      "Availability, prevented by keeping a second copy of the same backup set",
+      "Confidentiality, prevented by encrypting media before it leaves the site",
+      "Integrity, prevented by hashing the backup contents before shipment",
+      "Non-repudiation, prevented by signing the backup with an organizational key"
     ],
-    "answer": "A",
-    "explanation": "Exposure of unencrypted sensitive data to unauthorized parties threatens confidentiality."
+    "answer": "B",
+    "explanation": "The organization still holds its data, so availability is intact; the harm is that unauthorized parties may read it. Encrypting media before it leaves controlled premises turns a potential breach into a logistics problem, provided the keys are managed separately."
   },
   {
     "id": 1036,
     "domain": "Security Principles",
-    "question": "Why is non-repudiation valuable in electronic commerce and financial transactions?",
+    "question": "Which combination is required for non-repudiation to be meaningful in practice?",
     "options": [
-      "It provides strong evidence tying an action or message to a specific sender so they cannot easily deny it",
-      "It compresses large video files faster",
-      "It hides IP addresses from routers",
-      "It disables firewall rules"
+      "A detailed audit log recording the user's address and the session timestamps",
+      "A password-protected account with multi-factor authentication switched on",
+      "A written policy stating that users are responsible for actions on their account",
+      "A signature using a key under the signer's sole control, bound to an identity"
     ],
-    "answer": "A",
-    "explanation": "Non-repudiation gives verifiable proof of origin/authenticity for accountability and dispute resolution."
+    "answer": "D",
+    "explanation": "Non-repudiation requires evidence a party cannot credibly deny, which depends on exclusive key control and a trustworthy binding between key and identity. Shared credentials, recoverable keys or weak identity proofing all give the signer a plausible defense, and policy alone proves nothing technically."
   },
   {
     "id": 1037,
     "domain": "Security Principles",
-    "question": "What is a 'threat actor'?",
+    "question": "Which categorization of threat actors is MOST useful when assessing risk?",
     "options": [
-      "An individual, group, or organization capable of launching attacks or causing harm to systems or data",
-      "A backup schedule for databases",
-      "A standard cable connector",
-      "A password policy document"
+      "By geographic location, which determines applicable law enforcement",
+      "By the tools used, since tools indicate which controls will be needed",
+      "By internal or external origin, which is the only meaningful distinction",
+      "By capability, resources, motivation and persistence of the adversary"
     ],
-    "answer": "A",
-    "explanation": "A threat actor is an entity—such as a cybercriminal, insider, or nation-state group—that may pose a threat."
+    "answer": "D",
+    "explanation": "Defending against an opportunistic commodity attacker and against a well-resourced, persistent adversary demand different investments, so capability and intent shape the control strategy. Tools change constantly, and the insider or outsider distinction alone says little about the level of threat."
   },
   {
     "id": 1038,
     "domain": "Security Principles",
-    "question": "In governance, what role does a 'procedure' play relative to a 'policy'?",
+    "question": "A policy requires that all privileged access be approved. A document describes exactly which form to complete, who signs it, and how it is recorded. What is the second document?",
     "options": [
-      "A procedure gives detailed step-by-step instructions to execute tasks that support a policy",
-      "A procedure overrides executive leadership mandates",
-      "A procedure is an external government law",
-      "A procedure is a hardware firewall"
+      "A standard, defining the mandatory technical specifications to be met",
+      "A procedure, giving the step-by-step instructions that enact the policy",
+      "A guideline, suggesting an approach that teams may adapt as they see fit",
+      "A baseline, defining the minimum secure configuration for that system"
     ],
-    "answer": "A",
-    "explanation": "Policies state what must be done at a high level; procedures explain how to perform specific steps consistently."
+    "answer": "B",
+    "explanation": "Procedures turn intent into repeatable action, which is what makes a policy operational and auditable. Standards specify required characteristics such as algorithms or versions, and baselines define minimum secure configurations for a class of system."
   },
   {
     "id": 1039,
     "domain": "Security Principles",
-    "question": "Why should security awareness training be ongoing rather than a one-time onboarding slide deck?",
+    "question": "Why is periodic security awareness activity more effective than a single onboarding session?",
     "options": [
-      "Threats evolve and employees need periodic reinforcement to stay vigilant and remember procedures",
-      "Employees memorize every rule after one reading",
-      "Training replaces all technical controls",
-      "Laws forbid annual training"
+      "Regulations specify a minimum number of training hours for each employee",
+      "Repeated sessions let the organization identify employees to discipline",
+      "Threats evolve and retention decays, so reinforcement sustains behavior",
+      "Annual training removes the need for technical controls against phishing"
     ],
-    "answer": "A",
-    "explanation": "Ongoing training keeps security habits fresh as attack techniques and organizational tools change."
+    "answer": "C",
+    "explanation": "Awareness aims to change behavior, and behavior change requires repetition, relevance and feedback rather than a single exposure. It supplements technical controls and should never be treated as the primary defense against attacks that technology can block."
   },
   {
     "id": 1040,
     "domain": "Security Principles",
-    "question": "Which action best demonstrates ethical responsibility when a security practitioner discovers a serious vulnerability affecting users?",
+    "question": "A practitioner discovers a serious flaw in a product used by thousands of organizations. Which course of action BEST reflects professional ethics?",
     "options": [
-      "Report it responsibly through proper channels and prioritize protecting affected people and public safety",
-      "Exploit it for personal gain",
-      "Ignore it because it is outside a ticket queue",
-      "Publish sensitive user data publicly"
+      "Report it to the vendor through coordinated disclosure with time to fix",
+      "Publish the full technical detail at once so defenders can act immediately",
+      "Sell the details privately to the highest bidder to fund further research",
+      "Say nothing at all, since the flaw was found outside of paid engagement"
     ],
     "answer": "A",
-    "explanation": "Acting ethically and prioritizing public protection and responsible remediation aligns with core security ethics."
+    "explanation": "Coordinated disclosure balances the duty to protect the public against the harm of arming attackers before a fix exists. Immediate full disclosure, monetizing the flaw through private sale, and silence all fail the obligation to protect society and public trust."
   },
   {
     "id": 1041,
     "domain": "Security Principles",
-    "question": "What is the purpose of establishing a baseline configuration for servers and workstations?",
+    "question": "What is the primary security value of defining configuration baselines for servers and workstations?",
     "options": [
-      "To create a known, hardened, standardized starting state and detect unauthorized drift",
-      "To enable all default services and guest accounts",
-      "To bypass operating system updates",
-      "To disable system clocks"
+      "A guarantee that systems stay free of vulnerabilities after being deployed",
+      "A known secure state, deployed consistently and compared against for drift",
+      "Removal of the need for patch management on systems built to the baseline",
+      "Permission to skip hardening on any system whose role is broadly similar"
     ],
-    "answer": "A",
-    "explanation": "Baselines standardize secure configurations and make unauthorized changes easier to spot."
+    "answer": "B",
+    "explanation": "Consistency is the point: without a defined target state, systems differ unpredictably, hardening cannot be verified, and drift is invisible. Baselines are maintained over time and complement rather than replace ongoing patching and monitoring."
   },
   {
     "id": 1042,
     "domain": "Security Principles",
-    "question": "Which concept refers to ensuring that a system's security posture is maintained continuously over time rather than checked only once?",
+    "question": "An organization replaces its annual control checklist with continuous monitoring. What is the principal benefit?",
     "options": [
-      "Continuous monitoring / ongoing assessment",
-      "One-time checklist",
-      "Security obscurity",
-      "Data deletion"
+      "Periodic independent assessment of the environment becomes unnecessary",
+      "Audit findings disappear entirely because issues are corrected by machine",
+      "The overall cost of running the security programme is certain to decrease",
+      "Failures surface close to when they occur rather than up to a year later"
     ],
-    "answer": "A",
-    "explanation": "Continuous monitoring helps detect new vulnerabilities, configuration drift, and threats as environments change."
+    "answer": "D",
+    "explanation": "Point-in-time checks leave long windows during which a control can silently fail, while continuous monitoring shortens the time between failure and discovery. It complements periodic independent assessment rather than removing the need for it."
   },
   {
     "id": 1043,
     "domain": "Security Principles",
-    "question": "Why is documenting asset ownership important in an organization?",
+    "question": "Why does every information asset need a documented owner?",
     "options": [
-      "Clear ownership ensures someone is accountable for classifying the asset, reviewing access, and maintaining controls",
-      "Owners never need to know what data they manage",
-      "It eliminates the need for risk assessments",
-      "It automatically encrypts all disks"
+      "Someone must be accountable for classification, access and residual risk",
+      "Ownership determines which department's budget pays for the storage used",
+      "Ownership is needed before an asset can be issued an inventory number",
+      "Ownership transfers legal liability for any breach to the named individual"
     ],
     "answer": "A",
-    "explanation": "Asset owners hold clear accountability for managing risk and appropriate controls for their assigned assets."
+    "explanation": "Without a named owner, decisions about who may access data and how much risk is acceptable default to nobody, which is how unmanaged exposure accumulates. Ownership is an accountability construct within the organization, not a transfer of personal legal liability."
   },
   {
     "id": 1044,
     "domain": "Security Principles",
-    "question": "A company uses dual-sided badges and turnstiles at lobby entrances. Which combined control types are represented?",
+    "question": "A badge-controlled turnstile logs every entry and exit. How should this control be classified across category and function?",
     "options": [
-      "Physical and preventive (with detective logging if badge swipes are recorded)",
-      "Only administrative controls",
-      "Only cryptographic controls",
-      "Only corrective controls"
+      "Technical in category and corrective in function once an entry is recorded",
+      "Administrative in category and directive in function toward the employees",
+      "Physical in category, preventive in restricting entry, detective in logging",
+      "Physical in category and compensating in function for a missing control"
     ],
-    "answer": "A",
-    "explanation": "Turnstiles and badge readers physically prevent unauthorized entry and can log access for detection."
+    "answer": "C",
+    "explanation": "A single control often serves multiple functions: the turnstile physically restricts passage and simultaneously generates an audit trail. Recognizing both is useful when assessing coverage, since removing the logging would silently remove the detective capability."
   },
   {
     "id": 1045,
     "domain": "Security Principles",
-    "question": "Which statement best describes 'acceptable risk'?",
+    "question": "What does acceptable risk mean in practice?",
     "options": [
-      "The level of residual risk an organization is prepared to tolerate after applying controls",
-      "Any risk that costs zero money to ignore",
-      "A risk that has already caused bankruptcy",
-      "An unpatched critical server on the public internet"
+      "Any risk whose remediation exceeds a defined cost threshold",
+      "Risk that has been passed to an insurer or a service provider",
+      "Residual risk that leadership has formally agreed to tolerate",
+      "Risk that has not yet resulted in an incident of any kind"
     ],
-    "answer": "A",
-    "explanation": "Acceptable risk is the residual risk level aligned with organizational risk appetite and tolerance."
+    "answer": "C",
+    "explanation": "Acceptance is a deliberate, documented decision by an accountable owner rather than a default that occurs when nothing is done. Cost alone does not make a risk acceptable, and the absence of an incident so far is not evidence that the exposure is tolerable."
   },
   {
     "id": 1046,
     "domain": "Security Principles",
-    "question": "When leadership reviews risk assessment findings, whose sign-off is typically required to formally accept a high or notable residual risk?",
+    "question": "A risk is documented, but the register shows no owner and no review date. What is the practical consequence?",
     "options": [
-      "Appropriate management or risk owner with authority over the affected business area",
-      "An uninvolved third-party delivery driver",
-      "A guest visitor on Wi-Fi",
-      "An automated antivirus scan"
+      "Nobody is accountable, so the entry documents without reducing risk",
+      "The risk defaults automatically to the chief information security officer",
+      "The risk counts as accepted by the organization as a collective whole",
+      "The risk cannot be reported to the board until an owner is nominated"
     ],
     "answer": "A",
-    "explanation": "Risk acceptance should be formally approved by authorized leadership/management who own the business impact."
+    "explanation": "A register is an action tracker, not an archive; without an owner, a treatment decision and a date, items age quietly and are rediscovered after an incident. Assigning accountability to someone with authority over the affected area is what makes the entry meaningful."
   },
   {
     "id": 1047,
     "domain": "Security Principles",
-    "question": "What is a 'compensating control' most useful for?",
+    "question": "Which conditions should be met before a compensating control is accepted in place of a required control?",
     "options": [
-      "Mitigating risk when a primary control cannot be implemented immediately due to technical or operational constraints",
-      "Replacing all policies with guesswork",
-      "Disabling MFA for administrators",
-      "Deleting audit logs"
+      "It costs less than the required control and can be deployed much more quickly",
+      "It is approved verbally by the administrator responsible for that platform",
+      "It permanently replaces the required control once it has entered operation",
+      "It addresses the same risk at similar strength, is approved, and is reviewed"
     ],
-    "answer": "A",
-    "explanation": "Compensating controls provide alternative protection when direct implementation of a preferred control isn't feasible."
+    "answer": "D",
+    "explanation": "Compensating controls are a legitimate response to genuine constraints, but only when they provide equivalent protection, are formally authorized, and carry an expiry or review so they do not quietly become permanent exceptions. Cost and convenience alone are not justifications."
   },
   {
     "id": 1048,
     "domain": "Security Principles",
-    "question": "Which principle recommends separating high-risk operational duties so no single person can both initiate and approve a sensitive action?",
+    "question": "Separation of duties is impractical in a three-person IT team. What is the BEST alternative?",
     "options": [
-      "Separation of duties",
-      "Single point of failure",
-      "Fail-open",
-      "Data remanence"
+      "Documentation that separation is impossible, with no further action",
+      "Compensating controls such as independent review and dual approval",
+      "Identical full administrative rights for all three staff, for simplicity",
+      "Quarterly rotation of the three job titles to simulate the separation"
     ],
-    "answer": "A",
-    "explanation": "Separation of duties prevents single-person abuse or undetected error in critical workflows."
+    "answer": "B",
+    "explanation": "Small organizations cannot always split duties, so the risk is managed through detective and oversight measures that make unilateral action visible to someone outside the team. Simply recording the constraint, or widening access, leaves the exposure untreated."
   },
   {
     "id": 1049,
     "domain": "Security Principles",
-    "question": "Why should security controls be evaluated for usability as well as technical strength?",
+    "question": "Employees routinely share one account because the approved process for individual access takes three weeks. What does this indicate?",
     "options": [
-      "Overly cumbersome controls push users toward workarounds that weaken security",
-      "Usability is unrelated to human behavior",
-      "Hard-to-use systems never have bugs",
-      "Users never create workarounds"
+      "A usability failure, which must be fixed or workarounds will continue",
+      "A disciplinary problem, resolved by enforcing the existing policy harder",
+      "An acceptable informal practice, given the operational pressure involved",
+      "A technical limit of the identity platform that nobody is able to change"
     ],
     "answer": "A",
-    "explanation": "If a security process is too painful to follow, people may look for risky workarounds; balanced design improves compliance."
+    "explanation": "When a control imposes friction disproportionate to the work, people route around it and the organization ends up with worse security than a reasonable control would deliver. Treating the symptom through enforcement alone rarely succeeds while the underlying process remains unworkable."
   },
   {
     "id": 1050,
     "domain": "Security Principles",
     "question": "What is the primary purpose of a security governance framework?",
     "options": [
-      "To align security strategy, policies, roles, risk management, and compliance with organizational goals",
-      "To replace all network switches",
-      "To write application source code",
-      "To eliminate backups"
+      "To provide a technical checklist of the security products to purchase",
+      "To document the procedures the operations team carries out each day",
+      "To align strategy, roles, policy, risk and assurance with objectives",
+      "To demonstrate compliance with one particular external regulation"
     ],
-    "answer": "A",
-    "explanation": "Governance provides structure, accountability, and alignment so security supports the organization's mission and risk posture."
+    "answer": "C",
+    "explanation": "Governance establishes who decides, who is accountable, how risk decisions are made and how performance is reported, which is what turns disconnected controls into a managed programme. Technical specifics and operational procedures sit beneath that structure."
   },
   {
     "id": 1051,
     "domain": "Security Principles",
-    "question": "A company identifies a threat, estimates its likelihood and impact, and ranks it against other business risks. What activity is it performing?",
+    "question": "Which sequence correctly describes the risk management process?",
     "options": [
-      "Risk assessment",
-      "Risk acceptance",
-      "Security awareness",
-      "Configuration management"
+      "Treat risks first, then identify them, then monitor the results obtained",
+      "Identify, analyze, evaluate, treat, then monitor and review over time",
+      "Monitor controls, then identify weaknesses, then accept what remains",
+      "Evaluate controls, then buy tooling, then document the residual risk"
     ],
-    "answer": "A",
-    "explanation": "Risk assessment analyzes likelihood and impact to help prioritize treatment."
+    "answer": "B",
+    "explanation": "Risk must be identified and understood before it can be prioritized and treated, and monitoring closes the loop because conditions change. Selecting controls before analysis produces spending that is unrelated to actual exposure."
   },
   {
     "id": 1052,
     "domain": "Security Principles",
-    "question": "An organization records identified risks, their owners, ratings, treatment decisions, and review dates in one maintained record. What is this record called?",
+    "question": "What makes a risk register useful rather than merely administrative?",
     "options": [
-      "A risk register",
-      "A network topology map",
-      "A business continuity schedule",
-      "A software bill of materials"
+      "It lists every vulnerability that scanning tools have ever discovered",
+      "It is maintained by the security team without input from the business",
+      "It is published to all employees so that everyone understands the risks",
+      "It records owners, ratings, decisions and dates and informs decisions"
     ],
-    "answer": "A",
-    "explanation": "A risk register centralizes risk details, ownership, evaluation, treatment, and follow-up so risks can be tracked over time."
+    "answer": "D",
+    "explanation": "The register is the mechanism by which risks are tracked to a decision and a date, which only works if business owners engage with it and leadership reviews it. A list of technical findings without ownership or decisions is an inventory, not risk management."
   },
   {
     "id": 1053,
     "domain": "Security Principles",
-    "question": "An organization purchases cyber insurance to help cover financial losses from a qualifying breach. Which risk treatment is this?",
+    "question": "An organization buys cyber insurance covering breach response costs. Which statement is accurate?",
     "options": [
-      "Risk avoidance",
-      "Risk elimination",
-      "Risk sharing or transfer",
-      "Risk acceptance"
+      "Avoidance of the risk, since the financial exposure no longer exists",
+      "Mitigation of the risk, since the likelihood of a breach is reduced",
+      "Removal of the need to maintain an incident response capability",
+      "Transference of financial consequences; operational duty stays in house"
     ],
-    "answer": "C",
-    "explanation": "Insurance transfers or shares defined financial consequences with another party; it does not remove the underlying threat."
+    "answer": "D",
+    "explanation": "Insurance shifts defined financial losses to the insurer under policy terms, but it does not reduce the chance of an incident, restore service, repair reputation or discharge regulatory duties. Policies also commonly require demonstrated security controls as a condition of coverage."
   },
   {
     "id": 1054,
     "domain": "Security Principles",
-    "question": "A business knowingly continues a low-impact service after documenting its exposure and obtaining management approval. Which risk response is being used?",
+    "question": "What distinguishes a documented risk acceptance from simply ignoring a risk?",
     "options": [
-      "Risk avoidance",
-      "Risk transfer",
-      "Risk mitigation",
-      "Risk acceptance"
+      "Acceptance applies only to low-rated risks, while ignoring applies to any rating",
+      "Acceptance is an informed decision by an authorized owner, with a review date",
+      "Acceptance requires that no controls exist, while ignoring means controls failed",
+      "There is no practical difference between them, since the outcome is identical"
     ],
-    "answer": "D",
-    "explanation": "Acceptance is a conscious, authorized decision to retain a risk."
+    "answer": "B",
+    "explanation": "The difference is accountability and visibility: an accepted risk has been weighed by someone empowered to accept it and will be revisited, whereas an ignored risk has no owner and no trigger for reconsideration. That distinction matters significantly after an incident."
   },
   {
     "id": 1055,
     "domain": "Security Principles",
-    "question": "A security team deploys a patch to correct a known software weakness. Which risk treatment is most directly represented?",
+    "question": "A team deploys a patch, adds monitoring and restricts network access for a vulnerable service. Which treatment do these actions represent, and how should success be judged?",
     "options": [
-      "Risk mitigation",
-      "Risk acceptance",
-      "Risk transfer",
-      "Risk avoidance"
+      "Transference, judged by whether a third party has assumed the risk",
+      "Acceptance, judged by whether leadership has signed the register entry",
+      "Mitigation, judged by whether the residual risk now falls within tolerance",
+      "Avoidance, judged by whether the service has been decommissioned"
     ],
-    "answer": "A",
-    "explanation": "A patch reduces vulnerability and therefore lowers the likelihood or impact of exploitation."
+    "answer": "C",
+    "explanation": "Mitigation reduces likelihood or impact, and the measure of success is not the number of controls added but whether what remains is acceptable. Reassessment after treatment is what closes the loop and prevents control activity being mistaken for risk reduction."
   },
   {
     "id": 1056,
     "domain": "Security Principles",
-    "question": "A control is intended to stop unauthorized entry before it happens. How is it classified by function?",
+    "question": "A locked door, an encryption requirement and a pre-employment screening process share which control function?",
     "options": [
-      "Detective",
-      "Preventive",
-      "Corrective",
-      "Recovery"
+      "Preventive, since each aims to stop an unwanted event before it happens",
+      "Detective, since each produces evidence that a violation was attempted",
+      "Corrective, since each restores normal conditions following an incident",
+      "Compensating, since each substitutes for a stronger unavailable control"
     ],
-    "answer": "B",
-    "explanation": "Preventive controls are designed to stop an unwanted event before it occurs."
+    "answer": "A",
+    "explanation": "Function describes effect rather than form, so controls from physical, technical and administrative categories can all be preventive. Recognizing this separation between category and function is a frequent exam distinction."
   },
   {
     "id": 1057,
     "domain": "Security Principles",
-    "question": "A camera records activity so investigators can review who entered a restricted room. What is its primary control function?",
+    "question": "A warning sign stating that an area is monitored and entry is restricted serves which control function?",
     "options": [
-      "Preventive",
-      "Corrective",
-      "Detective",
-      "Directive"
+      "Preventive, physically blocking entry to the restricted area",
+      "Deterrent, discouraging the act without physically preventing it",
+      "Detective, recording who has entered the restricted area and when",
+      "Corrective, restoring security after an unauthorized entry occurs"
     ],
-    "answer": "C",
-    "explanation": "Recording and monitoring help identify or investigate events rather than physically preventing entry."
+    "answer": "B",
+    "explanation": "Deterrent controls influence an actor's decision by raising the perceived risk of being caught or punished. Signage, visible cameras and guard presence work on intent, which is why they are paired with controls that physically stop or detect the action."
   },
   {
     "id": 1058,
     "domain": "Security Principles",
-    "question": "After a server is compromised, administrators restore a clean image and recover trusted data. Which control function is emphasized?",
+    "question": "After a malware incident, administrators restore systems from clean images and reapply configurations. Which control function is this?",
     "options": [
-      "Deterrent",
-      "Preventive",
-      "Directive",
-      "Corrective"
+      "Preventive, since the clean image blocks any future infection",
+      "Detective, since the restoration reveals the extent of the damage",
+      "Directive, since the restoration follows a documented procedure",
+      "Corrective, since it returns the system to its intended state"
     ],
     "answer": "D",
-    "explanation": "Corrective controls restore systems to an acceptable state after an incident."
+    "explanation": "Corrective controls act after an event to limit damage and restore operations, which includes restoration, patching the exploited flaw and recovery procedures. The existence of a procedure does not make the control directive; directive controls instruct behavior in advance."
   },
   {
     "id": 1059,
     "domain": "Security Principles",
-    "question": "A written policy states that sensitive data must be encrypted. What level of governance documentation is this?",
+    "question": "Who should formally approve an organization-wide information security policy?",
     "options": [
-      "Policy",
-      "Procedure",
-      "Work instruction",
-      "Audit finding"
+      "Senior leadership or the board, since enforcement needs that authority",
+      "The security team, since it holds the relevant technical expertise",
+      "Each department head, for the sections that apply within their area",
+      "The internal audit function, since it will assess compliance later"
     ],
     "answer": "A",
-    "explanation": "A policy states management intent and high-level mandatory requirements."
+    "explanation": "Policy carries obligations across the organization, so it needs approval from a level with authority over all affected parties and control of the resources required. Security drafts and advises, audit assesses independently, and departmental sign-off alone creates inconsistent authority."
   },
   {
     "id": 1060,
     "domain": "Security Principles",
-    "question": "A standard specifies the approved encryption algorithms and minimum key lengths. What is the standard doing?",
+    "question": "A document specifies that TLS 1.2 or higher must be used with approved cipher suites on all external services. What type of document is this?",
     "options": [
-      "Offering optional suggestions",
-      "Defining mandatory, specific requirements",
-      "Describing an incident timeline",
-      "Assigning asset ownership"
+      "A guideline, suggesting a configuration that teams are free to adapt",
+      "A procedure, listing the steps needed to configure each web server",
+      "A standard, setting mandatory specifics that support a broader policy",
+      "A policy, stating the intent to protect organizational data in transit"
     ],
-    "answer": "B",
-    "explanation": "Standards translate policy into consistent, measurable requirements."
+    "answer": "C",
+    "explanation": "Standards translate policy intent into uniform, mandatory specifics such as versions, algorithms and settings, which is what makes compliance measurable. The policy would state that data in transit must be protected without naming particular protocols."
   },
   {
     "id": 1061,
     "domain": "Security Principles",
-    "question": "A guide suggests several ways employees can create stronger passphrases but allows flexibility. What type of document is it?",
+    "question": "A document offers several acceptable ways for teams to achieve secure logging, allowing them to select the approach that fits their platform. What is it?",
     "options": [
-      "Policy",
-      "Standard",
-      "Guideline",
-      "Regulation"
+      "A procedure, which documents multiple workflows",
+      "A policy, which allows discretion in implementation",
+      "A guideline, which is recommended rather than mandatory",
+      "A standard, which permits approved alternatives"
     ],
     "answer": "C",
-    "explanation": "Guidelines provide recommended practices rather than mandatory requirements."
+    "explanation": "Discretion is the signature of a guideline: it conveys good practice while leaving the choice with the implementer. Standards remove that discretion deliberately, which is what makes them auditable."
   },
   {
     "id": 1062,
     "domain": "Security Principles",
-    "question": "An employee follows a documented sequence for disabling an account after termination. What type of document most likely describes those steps?",
+    "question": "An organization needs a document that an administrator can follow exactly to disable a departing employee's access across six systems. What should be produced?",
     "options": [
-      "Policy",
-      "Risk appetite statement",
-      "Security charter",
-      "Procedure"
+      "A procedure with ordered, specific steps and verification points",
+      "A policy stating that access must be removed promptly on termination",
+      "A guideline describing good practice for offboarding",
+      "A standard specifying the maximum time allowed for revocation"
     ],
-    "answer": "D",
-    "explanation": "Procedures provide step-by-step instructions for carrying out a process."
+    "answer": "A",
+    "explanation": "Procedures exist so that a task is performed the same way regardless of who performs it, which is essential for time-sensitive, multi-system activities. The policy sets the obligation and the standard may set the deadline, but neither tells anyone what to click."
   },
   {
     "id": 1063,
     "domain": "Security Principles",
-    "question": "A company determines which information systems support its most important business services. What is this an example of?",
+    "question": "Why is asset identification considered a prerequisite for effective risk management?",
     "options": [
-      "Asset identification and inventory",
-      "Threat hunting",
-      "Penetration testing",
-      "Incident containment"
+      "Asset counts are what determine the size of the annual security budget",
+      "Asset identification satisfies the requirements of most insurance policies",
+      "Asset identification establishes the overall market value of the business",
+      "Risk cannot be assessed for assets nobody knows the organization has"
     ],
-    "answer": "A",
-    "explanation": "An inventory establishes what must be protected and supports ownership, valuation, and risk analysis."
+    "answer": "D",
+    "explanation": "Every subsequent activity, including classification, control selection, patching, monitoring and recovery, depends on knowing what exists and what it supports. Incidents frequently involve systems that were absent from the inventory and therefore from every protective process."
   },
   {
     "id": 1064,
     "domain": "Security Principles",
-    "question": "A database owner is assigned responsibility for deciding who may access the data and how it is classified. What is the main benefit?",
+    "question": "How do the roles of data owner, data custodian and data steward differ?",
     "options": [
-      "Automatic vulnerability remediation",
-      "Clear accountability for the information asset",
-      "Guaranteed data availability",
-      "Elimination of all residual risk"
+      "Owner operates the storage platform, custodian sets the classification, and steward approves access requests",
+      "Owner decides classification and access, custodian operates the controls, steward oversees quality and use",
+      "The three titles are interchangeable, describing whoever is responsible for a given set of business data",
+      "Owner is the chief information security officer, with the custodian and steward reporting into that role"
     ],
     "answer": "B",
-    "explanation": "Ownership clarifies who makes decisions and ensures that assets receive appropriate protection."
+    "explanation": "Separating accountability from execution prevents the common failure where IT makes business decisions about data it does not understand. The steward role focuses on the data's meaning, quality and appropriate use within the business context."
   },
   {
     "id": 1065,
     "domain": "Security Principles",
-    "question": "A security team defines a measurable target for the percentage of critical systems that must meet an approved secure configuration. What type of measure is this?",
+    "question": "A security team reports the percentage of critical systems meeting the approved baseline, trended quarterly. What is this, and what is its limitation?",
     "options": [
-      "A security performance metric",
-      "A risk appetite statement",
-      "A data classification label",
-      "A disaster recovery site tier"
+      "A performance metric; it shows coverage but not whether the baseline is sound",
+      "A risk appetite statement; it defines how much deviation leadership will accept",
+      "A key risk indicator; it predicts how likely a future incident has become",
+      "A control objective; it defines what the configuration baseline should achieve"
     ],
     "answer": "A",
-    "explanation": "A performance metric measures whether a control or security activity is achieving a defined objective."
+    "explanation": "Coverage metrics show how consistently a control is applied, which is valuable, but a high score against a weak baseline creates false confidence. Metrics should therefore be paired with periodic review of the standard being measured against."
   },
   {
     "id": 1066,
     "domain": "Security Principles",
-    "question": "A company requires employees to report outside employment or financial interests that could influence security decisions. What governance practice is this intended to support?",
+    "question": "An organization requires employees to declare outside business interests and relationships with suppliers. Which governance objective does this serve?",
     "options": [
-      "Conflict-of-interest disclosure",
-      "Separation of duties",
-      "Data minimization",
-      "Mandatory vacation"
+      "Enforcing separation of duties between the procurement and finance functions",
+      "Supporting data minimization by limiting the personal information collected",
+      "Managing conflicts of interest so decisions such as vendor choice stay impartial",
+      "Satisfying the background screening requirements that apply to new hires"
     ],
-    "answer": "A",
-    "explanation": "Conflict-of-interest disclosure helps identify situations in which personal interests could improperly influence professional judgment or organizational decisions."
+    "answer": "C",
+    "explanation": "Disclosure allows the organization to identify situations where personal interest could influence a decision and to recuse the individual or add oversight. It is distinct from separation of duties, which structurally divides tasks regardless of personal interest."
   },
   {
     "id": 1067,
     "domain": "Security Principles",
-    "question": "A security design assumes that every network connection could be hostile, even when it originates inside the corporate network. Which approach is this?",
+    "question": "Which statement BEST captures what adopting zero trust actually requires of an organization?",
     "options": [
-      "Zero Trust",
-      "Security through obscurity",
-      "Implicit trust",
-      "Perimeter-only security"
+      "Replacement of the current firewall with a product marketed as zero trust",
+      "Strong identity, device signals, segmentation and per-request authorization",
+      "Removal of every VPN technology from the environment in a single project",
+      "Elimination of monitoring, since each request is already verified in context"
     ],
-    "answer": "A",
-    "explanation": "Zero Trust requires explicit verification and does not grant implicit trust based only on network location."
+    "answer": "B",
+    "explanation": "Zero trust is an architectural approach built on identity, device posture, least privilege and continuous verification, and mature programmes adopt it incrementally around high-value assets. Treating it as a single purchase or a one-off migration misrepresents what the model demands."
   },
   {
     "id": 1068,
     "domain": "Security Principles",
-    "question": "A security architect documents how an attacker could misuse a new application feature before development is complete. What activity is this?",
+    "question": "During design of a new application, the team maps how an attacker might abuse each feature and ranks the resulting risks. What activity is this, and what is its main advantage?",
     "options": [
-      "Disaster recovery testing",
-      "Threat modeling",
-      "Asset disposal",
-      "Access recertification"
+      "Penetration testing; it shows which weaknesses are exploitable in practice",
+      "Vulnerability scanning; it enumerates known flaws in chosen components",
+      "Risk acceptance; it documents the weaknesses the team will not address",
+      "Threat modeling; fixing design flaws before code exists is far cheaper"
     ],
-    "answer": "B",
-    "explanation": "Threat modeling identifies potential threats and attack paths early enough to influence design decisions."
+    "answer": "D",
+    "explanation": "Threat modeling is performed on the design, so architectural flaws can be eliminated before implementation, when change is cheapest. Testing and scanning examine something that already exists and therefore cannot prevent a flawed design from being built."
   },
   {
     "id": 1069,
     "domain": "Security Principles",
-    "question": "A company requires that security controls continue to protect data even if an attacker knows the system design. Which principle supports this?",
+    "question": "Which design principle holds that a system's security should not depend on the secrecy of its design or implementation?",
     "options": [
-      "Obscurity is sufficient",
-      "Controls should be undocumented",
-      "Security should not depend on secrecy of the design",
-      "All source code must be public"
+      "Least common mechanism, with shared components minimized between users",
+      "Psychological acceptability, with controls designed to be usable in practice",
+      "Economy of mechanism, with the design kept as simple as it can usefully be",
+      "Open design, with security resting on protected keys not hidden mechanisms"
     ],
-    "answer": "C",
-    "explanation": "Sound security relies on protected secrets such as keys and credentials, not hidden architecture."
+    "answer": "D",
+    "explanation": "Open design allows scrutiny and independent validation while confining secrecy to the key material, which can be changed if exposed. The other principles are genuine design concepts addressing shared resources, usability and simplicity respectively."
   },
   {
     "id": 1070,
     "domain": "Security Principles",
-    "question": "A system records who performed an action and preserves evidence linking the action to that user. Which security property is supported?",
+    "question": "Which combination is required before an organization can hold an individual accountable for an action on a system?",
     "options": [
-      "Availability",
-      "Data minimization",
-      "Fault tolerance",
-      "Accountability"
+      "A signed acceptable use policy and a record of annual awareness training",
+      "Unique identification, reliable authentication and tamper-resistant logging",
+      "Multi-factor authentication and an encrypted connection to the system",
+      "Role-based access control and a documented approval for the access held"
     ],
-    "answer": "D",
-    "explanation": "Accountability makes actions traceable to responsible identities through reliable records."
+    "answer": "B",
+    "explanation": "Accountability depends on being able to prove who did what, which requires an identity belonging to one person, confidence that the identity was genuinely used, and records that the actor cannot alter. Strong authentication alone is insufficient if logs can be rewritten or accounts are shared."
   },
   {
     "id": 1071,
     "domain": "Security Principles",
-    "question": "A company collects only the personal information necessary to deliver a service and avoids retaining unrelated details. Which privacy principle is being applied?",
+    "question": "A registration form collects only the fields required to deliver the service and deletes them when the account closes. Which principles are being applied?",
     "options": [
-      "Data minimization",
-      "Non-repudiation",
-      "Defense in depth",
-      "Open design"
+      "Defense in depth and least privilege",
+      "Separation of duties and dual control",
+      "Data minimization and storage limitation",
+      "Non-repudiation and accountability"
     ],
-    "answer": "A",
-    "explanation": "Data minimization limits collection and retention to information that is necessary for the stated purpose, reducing privacy and security exposure."
+    "answer": "C",
+    "explanation": "Collecting less and keeping it for less time reduces both the breach impact and the compliance burden, which is why these are core privacy principles. Least privilege is the analogous concept for access rather than for data collection."
   },
   {
     "id": 1072,
     "domain": "Security Principles",
-    "question": "An organization stores a second copy of critical services in a separate geographic region. Which resilience objective is most directly supported?",
+    "question": "An organization replicates critical services to a second geographic region. Which objective does this address, and what new consideration does it introduce?",
     "options": [
-      "Increasing password entropy",
-      "Reducing exposure to a common physical event",
-      "Removing the need for backups",
-      "Preventing all insider threats"
+      "Resilience against regional events, raising residency and latency questions",
+      "Confidentiality of the replicated data, raising the encryption overhead",
+      "Integrity of the replicated data, raising additional hashing requirements",
+      "Non-repudiation of transactions, raising additional signing requirements"
     ],
-    "answer": "B",
-    "explanation": "Geographic separation can reduce the chance that one local disaster affects both primary and alternate resources."
+    "answer": "A",
+    "explanation": "Geographic separation protects availability against events that affect an entire region, but moving data across jurisdictions raises legal and regulatory questions, and distance affects replication behavior. Resilience decisions therefore involve legal and architectural trade-offs, not just technical ones."
   },
   {
     "id": 1073,
     "domain": "Security Principles",
-    "question": "A system is designed with duplicate power supplies so one can take over if the other fails. What design property is this?",
+    "question": "What distinguishes redundancy from fault tolerance?",
     "options": [
-      "Non-repudiation",
-      "Least privilege",
-      "Redundancy",
-      "Data classification"
+      "Redundancy applies only to stored data, while tolerance applies to hardware",
+      "Redundancy supplies duplicate parts; tolerance is continuing through failure",
+      "Redundancy is a detective control, while fault tolerance is a corrective one",
+      "They are identical concepts described at different layers of the technology"
     ],
-    "answer": "C",
-    "explanation": "Redundancy provides alternate components to reduce the effect of a single component failure."
+    "answer": "B",
+    "explanation": "Duplicating components is a means, while continuing to operate through a failure is the outcome, and the two are not automatically linked. Redundant components fed by a shared dependency, or requiring manual failover, deliver far less tolerance than assumed."
   },
   {
     "id": 1074,
     "domain": "Security Principles",
-    "question": "A company assigns a named data owner who approves access, while IT staff maintain the storage platform. Which responsibility belongs primarily to the data owner?",
+    "question": "A data owner is asked to approve a request for access to their data set. What should primarily drive the decision?",
     "options": [
-      "Approve classification and access requirements",
-      "Apply operating-system patches",
-      "Replace failed storage hardware",
-      "Monitor HVAC sensors"
+      "Whether the requester's manager holds sufficient seniority to ask for it",
+      "Whether the technical platform can support one additional user account",
+      "Whether other members of the same team already hold the same access",
+      "Whether the requester has a legitimate need matching the classification"
     ],
-    "answer": "A",
-    "explanation": "The data owner is accountable for the information, including its classification and access requirements; IT custodians implement and maintain the technical environment."
+    "answer": "D",
+    "explanation": "Access decisions follow need to know and the handling rules associated with the classification, not seniority, convenience or precedent. Granting access because peers already have it is exactly how entitlements spread beyond their original justification."
   },
   {
     "id": 1075,
     "domain": "Security Principles",
-    "question": "A security team tests whether a proposed control actually reduces the risk it was selected to address. What is being evaluated?",
+    "question": "What is the difference between verifying that a control exists and testing its effectiveness?",
     "options": [
-      "Control effectiveness",
-      "Asset ownership",
-      "Risk appetite",
-      "Data classification"
+      "Existence shows it is in place; effectiveness shows it works as intended",
+      "Existence is assessed by auditors; effectiveness is assessed by the owner",
+      "Existence applies to technical controls; effectiveness to administrative ones",
+      "They are equivalent, since a control that exists is by definition operating"
     ],
     "answer": "A",
-    "explanation": "Effectiveness testing determines whether a control operates as intended and achieves its objective."
+    "explanation": "Controls commonly exist on paper while being misconfigured, bypassed, or applied to only part of the estate, so assurance requires evidence of operation across the relevant scope. This distinction underpins the difference between design effectiveness and operating effectiveness in audit work."
   },
   {
     "id": 1076,
     "domain": "Security Principles",
-    "question": "A practitioner discovers exposed customer records and reports the issue through the organization’s authorized disclosure process without accessing unrelated data. What ethical behavior is demonstrated?",
+    "question": "A practitioner testing a client's system discovers unrelated customer records exposed by a different system. What is the ethical course of action?",
     "options": [
-      "Publicly exploiting the weakness",
-      "Responsible and authorized vulnerability disclosure",
-      "Copying all customer records",
-      "Ignoring the issue"
+      "Download a sample of the exposed records as proof before reporting it",
+      "Continue testing that system in order to establish the full scope involved",
+      "Stop, avoid further access, and report promptly through the agreed channel",
+      "Report the exposure publicly so that affected individuals learn of it fast"
     ],
-    "answer": "B",
-    "explanation": "Responsible disclosure limits unnecessary access and routes findings to parties able to remediate them."
+    "answer": "C",
+    "explanation": "Authorization defines what may be touched, and exceeding scope creates legal exposure for the practitioner and harm to the data subjects even when motivated by thoroughness. Documenting the minimum evidence necessary and escalating immediately satisfies both the ethical and contractual obligations."
   },
   {
     "id": 1077,
     "domain": "Security Principles",
-    "question": "A professional is asked to conceal a known security incident from affected stakeholders. What should guide the professional’s response?",
+    "question": "An employer instructs a practitioner to conceal a breach affecting customers from regulators and the public. How should the practitioner proceed?",
     "options": [
-      "Personal loyalty above all else",
-      "The desire to avoid embarrassment",
-      "Applicable law, professional ethics, and the duty to protect the public",
-      "An informal verbal request"
+      "Comply, because the duty owed to the employer as principal comes first",
+      "Comply, but keep a private note recording the objection for later use",
+      "Decline, escalate internally, and follow legal and professional obligations",
+      "Disclose every technical detail of the breach publicly and immediately"
     ],
     "answer": "C",
-    "explanation": "Security professionals should act honestly and lawfully while following appropriate reporting obligations."
+    "explanation": "The duty to protect society and public trust outranks the duty to a principal, and concealment may itself be unlawful. The professional response is refusal and escalation, not unilateral public disclosure, which can cause additional harm and is rarely the practitioner's decision to make."
   },
   {
     "id": 1078,
     "domain": "Security Principles",
-    "question": "A business defines the maximum amount of downtime it can tolerate before unacceptable harm occurs. Which measure is it defining?",
+    "question": "A business determines that a service cannot be unavailable for more than 12 hours before consequences become unacceptable. Which measure is this, and how does it relate to RTO?",
     "options": [
-      "Recovery Point Objective",
-      "Mean time between failures",
-      "Risk appetite",
-      "Maximum Tolerable Downtime (MTD)"
+      "Maximum tolerable downtime, the ceiling the RTO must fall beneath",
+      "Recovery time objective, from which the MTD is subsequently derived",
+      "Recovery point objective, which governs how much data loss is allowed",
+      "Mean time to repair, which averages historical restoration durations"
     ],
-    "answer": "D",
-    "explanation": "MTD is the outer limit of tolerable disruption for a business process."
+    "answer": "A",
+    "explanation": "MTD is a business-defined limit derived from impact analysis, and recovery targets are engineered to fit inside it with margin. Confusing the ceiling with the target is a common error that leaves no allowance for detection, decision-making and verification time."
   },
   {
     "id": 1079,
     "domain": "Security Principles",
-    "question": "An organization wants to know how much data it can afford to lose, measured in time. Which recovery measure should it define?",
+    "question": "An organization states that losing more than 30 minutes of transactions is unacceptable. Which measure is being defined, and what does it drive?",
     "options": [
-      "Recovery Point Objective (RPO)",
-      "Recovery Time Objective",
-      "Maximum Tolerable Downtime",
-      "Mean time to repair"
+      "Recovery time objective, which drives the speed of restoration",
+      "Maximum tolerable downtime, which drives the recovery strategy overall",
+      "Service level agreement, which drives contractual remedies",
+      "Recovery point objective, which drives backup or replication frequency"
     ],
-    "answer": "A",
-    "explanation": "RPO specifies the maximum tolerable data loss expressed as a time interval."
+    "answer": "D",
+    "explanation": "RPO expresses acceptable data loss as a period of time, so it determines how often recoverable copies must be produced. It is independent of how quickly the service returns, which is the RTO."
   },
   {
     "id": 1080,
     "domain": "Security Principles",
-    "question": "A business requires a critical service to be restored within two hours after disruption. Which measure expresses this target?",
+    "question": "A disaster recovery design meets the stated RTO but the business still suffers unacceptable harm during a real outage. What was MOST likely missed?",
     "options": [
-      "Recovery Point Objective",
-      "Recovery Time Objective (RTO)",
-      "Data retention period",
-      "Risk tolerance"
+      "The need to shorten the RPO to zero across all of the affected systems",
+      "Dependencies and manual impacts the recovery target never captured",
+      "The requirement to maintain a hot site in place of the current warm site",
+      "The obligation to purchase a greater amount of cyber insurance coverage"
     ],
     "answer": "B",
-    "explanation": "RTO defines the target time to restore a service after an interruption."
+    "explanation": "Meeting a target for one system does not help if upstream services, third parties, staffing or manual workarounds were never analyzed, which is exactly what the BIA is supposed to surface. Recovery planning fails most often at the dependencies between components rather than within them."
+  },
+  {
+    "id": 1081,
+    "domain": "Security Principles",
+    "question": "What is the difference between authenticity and non-repudiation?",
+    "options": [
+      "Authenticity shows genuine origin; non-repudiation defeats later denial",
+      "Authenticity applies to people, while non-repudiation applies to systems",
+      "Authenticity comes from encryption, while non-repudiation comes from hashing",
+      "They are the same property described in two different published standards"
+    ],
+    "answer": "A",
+    "explanation": "Both depend on verifiable origin, but non-repudiation adds an evidentiary quality strong enough to stand against the originator's denial, which generally requires sole control of a signing key. A shared secret can establish authenticity between two parties while giving neither proof against the other."
+  },
+  {
+    "id": 1082,
+    "domain": "Security Principles",
+    "question": "Which data set would MOST clearly qualify as personally identifiable information?",
+    "options": [
+      "An aggregate count of website visitors broken down by their country",
+      "A list of the product categories sold during the previous quarter",
+      "A record holding a full name, home address and national identifier",
+      "A server's hostname together with its installed operating system version"
+    ],
+    "answer": "C",
+    "explanation": "PII is information that identifies an individual directly or in combination with other data, and identifiers such as national ID numbers make the linkage unambiguous. Aggregated statistics and technical inventory data do not identify a person, though combinations of seemingly innocuous attributes sometimes can."
+  },
+  {
+    "id": 1083,
+    "domain": "Security Principles",
+    "question": "Why do privacy regimes treat categories such as health, biometric and religious data differently from ordinary personal data?",
+    "options": [
+      "Such data costs more to store and is therefore commercially valuable",
+      "Disclosure can cause disproportionate harm such as discrimination",
+      "Such data is always subject to a legal hold whatever the circumstances",
+      "Such data may never be processed at all once it has been collected"
+    ],
+    "answer": "B",
+    "explanation": "Special or sensitive categories carry elevated risk to the individual, so processing typically requires a stronger lawful basis, explicit consent in many cases, and additional technical and organizational safeguards. It is restricted rather than prohibited outright."
+  },
+  {
+    "id": 1084,
+    "domain": "Security Principles",
+    "question": "A retailer decides what customer data to collect and why, and engages a cloud provider to store it under the retailer's instructions. Which roles apply?",
+    "options": [
+      "The cloud provider is the controller and the retailer is the processor",
+      "Both act as joint controllers, since both of them handle the same data",
+      "Neither role applies, because the data is held by an external third party",
+      "The retailer is the controller and the cloud provider is the processor"
+    ],
+    "answer": "D",
+    "explanation": "The controller determines the purposes and means of processing and carries primary accountability, while the processor acts on the controller's documented instructions. The distinction drives contractual obligations and determines who must respond to data subject requests."
+  },
+  {
+    "id": 1085,
+    "domain": "Security Principles",
+    "question": "A customer asks an organization to provide a copy of all personal data it holds about them. What capability must exist to satisfy this?",
+    "options": [
+      "A commitment to erase the data within thirty days of any such request",
+      "Encryption of all stored personal data using customer-managed keys",
+      "A privacy policy published on the organization's public-facing website",
+      "A data inventory and a process to locate, verify and respond in time"
+    ],
+    "answer": "D",
+    "explanation": "Data subject rights such as access, correction and erasure are only operable if the organization knows where personal data lives across systems, backups and third parties. A published policy states intent, while the practical obligation requires data mapping and a defined, timely response process."
+  },
+  {
+    "id": 1086,
+    "domain": "Security Principles",
+    "question": "An organization relies on consent as its basis for processing personal data. Which characteristic is required for that consent to be valid?",
+    "options": [
+      "It may be assumed unless the individual explicitly objects in writing",
+      "It must be freely given, specific, informed and as easy to withdraw as it was to give",
+      "It must be obtained once at account creation and remains valid indefinitely",
+      "It may be bundled into the terms of service that users accept to use the product"
+    ],
+    "answer": "B",
+    "explanation": "Pre-ticked boxes, bundled acceptance and opt-out models generally fail the standard because the individual has not made a genuine, informed choice. Consent is also only one lawful basis among several, and it is often not the most appropriate one for an organization to rely on."
+  },
+  {
+    "id": 1087,
+    "domain": "Security Principles",
+    "question": "What does privacy by design require of a development project?",
+    "options": [
+      "A privacy review is carried out by legal counsel before the system goes live",
+      "Users receive detailed privacy settings they can configure after the launch",
+      "Privacy is built in from the start and the defaults are the most protective",
+      "Personal data is encrypted at rest once the system has reached production"
+    ],
+    "answer": "C",
+    "explanation": "The principle requires proactive consideration during design, with protective defaults rather than options the user must find and enable. A late-stage review or a post-launch encryption project addresses symptoms after architectural decisions have already been made."
+  },
+  {
+    "id": 1088,
+    "domain": "Security Principles",
+    "question": "When is a privacy or data protection impact assessment MOST clearly warranted?",
+    "options": [
+      "Before processing likely to create high risk, such as large-scale profiling",
+      "After a privacy incident has already occurred and has been fully contained",
+      "Annually for every single system recorded in the organization's inventory",
+      "Only at the point where a supervisory authority formally requests to see one"
+    ],
+    "answer": "A",
+    "explanation": "The assessment is a forward-looking tool that identifies and mitigates risks to individuals before processing begins, which is why high-risk activities trigger it. Performing one after an incident, or uniformly across all systems regardless of risk, misses its purpose."
+  },
+  {
+    "id": 1089,
+    "domain": "Security Principles",
+    "question": "An organization plans to move customer data to a cloud region in another country. Which consideration is MOST important from a governance perspective?",
+    "options": [
+      "Whether the destination region offers lower storage costs than the current one",
+      "Whether the transfer is lawful and what safeguards the destination requires",
+      "Whether the provider's facilities there use the same underlying hardware vendors",
+      "Whether the additional latency introduced will be noticeable to the end users"
+    ],
+    "answer": "B",
+    "explanation": "Cross-border transfer is a regulated activity in many jurisdictions, requiring an adequacy determination, contractual safeguards or other mechanisms, and some data may be subject to residency requirements. Cost and performance matter operationally but do not make an unlawful transfer acceptable."
+  },
+  {
+    "id": 1090,
+    "domain": "Security Principles",
+    "question": "A marketing team wants to keep all customer records indefinitely in case they become useful later. What is the security and privacy argument against this?",
+    "options": [
+      "Storage costs will eventually exceed the marketing department's budget",
+      "Older records are technically more difficult to encrypt than newer ones",
+      "Keeping data indefinitely prevents the organization from taking backups",
+      "Retention beyond purpose raises breach impact and regulatory exposure"
+    ],
+    "answer": "D",
+    "explanation": "Every record kept is a record that can be stolen, subpoenaed or misused, so purpose limitation and defined retention reduce risk directly. Unlike most security measures, deleting unnecessary data lowers both cost and exposure at the same time."
+  },
+  {
+    "id": 1091,
+    "domain": "Security Principles",
+    "question": "A server is valued at 200,000 and an analysis estimates that a fire would destroy 40 percent of its value. What is the single loss expectancy?",
+    "options": [
+      "80,000, calculated as asset value multiplied by exposure factor",
+      "200,000, because the full asset value is at risk in a fire",
+      "40,000, calculated as the exposure factor applied twice",
+      "It cannot be calculated without knowing the annual rate of occurrence"
+    ],
+    "answer": "A",
+    "explanation": "SLE equals asset value times exposure factor, which expresses the proportion of value lost in a single event. The annual rate of occurrence is needed only for the annualized figure, not for a single loss."
+  },
+  {
+    "id": 1092,
+    "domain": "Security Principles",
+    "question": "An incident type has a single loss expectancy of 50,000 and is expected to occur roughly once every five years. What is the annualized loss expectancy?",
+    "options": [
+      "50,000, because the single loss expectancy already reflects annual exposure",
+      "5,000, calculated as SLE divided by ten",
+      "10,000, calculated as SLE multiplied by an annual rate of occurrence of 0.2",
+      "250,000, calculated as SLE multiplied by five years"
+    ],
+    "answer": "C",
+    "explanation": "ALE equals SLE times ARO, and an event occurring once in five years has an ARO of 0.2. The annualized figure is what makes comparison against the annual cost of a safeguard meaningful."
+  },
+  {
+    "id": 1093,
+    "domain": "Security Principles",
+    "question": "What is the main advantage of qualitative risk analysis over quantitative analysis?",
+    "options": [
+      "It produces far more precise figures for use in cost-benefit comparison",
+      "It removes subjectivity from the process of assessing organizational risk",
+      "It works quickly without loss data and captures non-monetary factors",
+      "It is mandated by regulators as a replacement for quantitative methods"
+    ],
+    "answer": "C",
+    "explanation": "Qualitative methods use relative scales and expert judgment, which suits reputational, safety and strategic impacts and situations with no credible historical data. The trade-off is subjectivity and limited comparability, which is why many organizations combine both approaches."
+  },
+  {
+    "id": 1094,
+    "domain": "Security Principles",
+    "question": "What distinguishes a risk owner from a control owner?",
+    "options": [
+      "The risk owner is accountable for the outcome; the control owner runs a safeguard",
+      "The risk owner implements the controls, while the control owner accepts what remains",
+      "The two must always be the same individual in order to keep accountability clear",
+      "The risk owner comes from the security team and the control owner from the business"
+    ],
+    "answer": "A",
+    "explanation": "Separating these roles keeps business accountability for the exposure while assigning operational responsibility for each safeguard. A control owner can confirm a control works, but only the risk owner can decide whether the remaining exposure is acceptable."
+  },
+  {
+    "id": 1095,
+    "domain": "Security Principles",
+    "question": "How does a key risk indicator differ from a key performance indicator?",
+    "options": [
+      "A KRI goes to the board, while a KPI stays inside the security function",
+      "A KRI is always quantitative, while a KPI is always expressed qualitatively",
+      "They measure exactly the same thing and differ only in who receives them",
+      "A KRI signals changing exposure, while a KPI measures how work performs"
+    ],
+    "answer": "D",
+    "explanation": "KRIs are forward-looking signals such as a rising count of overdue critical patches that suggest risk is increasing, while KPIs describe operational performance such as mean time to patch. Good programmes report both, because performance can look healthy while exposure grows."
+  },
+  {
+    "id": 1096,
+    "domain": "Security Principles",
+    "question": "Which factor should determine the depth of due diligence performed on a prospective vendor?",
+    "options": [
+      "The size of the vendor's workforce and the level of its annual revenue",
+      "The sensitivity of the data and the criticality of the service provided",
+      "The length of the contract term currently being negotiated with them",
+      "Whether the vendor has previously worked with others in the same sector"
+    ],
+    "answer": "B",
+    "explanation": "Assessment effort should be proportionate to the risk the relationship introduces, so a supplier processing regulated data or supporting a critical process warrants far deeper scrutiny than a low-impact service. Company size and tenure are weak proxies for security maturity."
+  },
+  {
+    "id": 1097,
+    "domain": "Security Principles",
+    "question": "An organization discovers that three of its critical suppliers all depend on the same underlying cloud platform. What risk does this illustrate?",
+    "options": [
+      "Concentration risk, where one failure removes several supposed alternatives",
+      "Conflict of interest, because the suppliers share a commercial relationship",
+      "Separation of duties failure, because one platform performs several functions",
+      "Data residency risk, because the shared platform may operate internationally"
+    ],
+    "answer": "A",
+    "explanation": "Supplier diversity is illusory when the fourth parties beneath them converge, so an outage or compromise at a shared dependency cascades through multiple contracts at once. Managing it requires visibility into subcontractors and critical dependencies, not just the direct vendor."
+  },
+  {
+    "id": 1098,
+    "domain": "Security Principles",
+    "question": "How do due care and due diligence differ?",
+    "options": [
+      "Due care covers legal duties, while due diligence covers contractual ones",
+      "Due care happens before a decision, while due diligence happens afterwards",
+      "Due care is acting prudently; due diligence is the investigation behind it",
+      "They are interchangeable terms that are simply used in different jurisdictions"
+    ],
+    "answer": "C",
+    "explanation": "Due diligence is the homework, including assessments, reviews and monitoring, while due care is the prudent action taken as a result. Demonstrating both is what establishes that an organization behaved reasonably, which matters considerably after an incident."
+  },
+  {
+    "id": 1099,
+    "domain": "Security Principles",
+    "question": "An acceptable use policy that instructs employees not to install unapproved software is which type of control by function?",
+    "options": [
+      "Compensating, because it substitutes for application control software",
+      "Directive, because it instructs people how to behave",
+      "Preventive, because it stops installations from occurring",
+      "Detective, because violations can be identified afterwards"
+    ],
+    "answer": "B",
+    "explanation": "Directive controls tell people what is expected and establish the basis for enforcement, but they rely on compliance rather than enforcement mechanisms. Technical allowlisting would be the preventive counterpart that makes the instruction effective."
+  },
+  {
+    "id": 1100,
+    "domain": "Security Principles",
+    "question": "Which statement correctly relates control categories to control functions?",
+    "options": [
+      "Technical controls are always preventive and administrative always directive",
+      "Physical controls may only be preventive or deterrent, but never detective",
+      "Each control belongs to exactly one category and exactly one function type",
+      "Category is the nature and function the effect; any category serves many"
+    ],
+    "answer": "D",
+    "explanation": "The two dimensions are independent: an administrative background check is preventive, a technical log is detective, and a physical badge reader is both preventive and detective. Assuming a fixed mapping leads to gaps when coverage is assessed."
+  },
+  {
+    "id": 1101,
+    "domain": "Security Principles",
+    "question": "How do ISO/IEC 27001 and the NIST Cybersecurity Framework differ in purpose?",
+    "options": [
+      "ISO 27001 is a technical configuration standard and the NIST framework is law",
+      "Both are mandatory regulations that differ only by geographic jurisdiction",
+      "ISO 27001 applies only to cloud providers and the NIST framework to all others",
+      "ISO 27001 sets certifiable management requirements; the NIST framework guides"
+    ],
+    "answer": "D",
+    "explanation": "An organization can be certified against ISO/IEC 27001 because it defines auditable management system requirements, whereas the NIST framework offers functions and categories used to assess and communicate posture. Neither is a legal obligation on its own, although contracts and regulators often reference them."
+  },
+  {
+    "id": 1102,
+    "domain": "Security Principles",
+    "question": "An organization passes its compliance audit with no findings but suffers a significant breach two months later. What does this MOST likely demonstrate?",
+    "options": [
+      "The audit must have been conducted fraudulently and should be invalidated",
+      "Compliance measures conformance in a defined scope at a point in time",
+      "The compliance standard selected was intended for an entirely different sector",
+      "Breaches cannot be avoided whatever combination of controls is implemented"
+    ],
+    "answer": "B",
+    "explanation": "Audits assess defined requirements over a defined scope and period, so systems outside scope, threats the standard does not address, and changes after the assessment all remain. Compliance is a floor that supports security rather than a demonstration of it."
+  },
+  {
+    "id": 1103,
+    "domain": "Security Principles",
+    "question": "Why must an internal audit function report independently of the operations it reviews?",
+    "options": [
+      "Independent reporting lowers the overall cost of running the audit function",
+      "Regulations require that all internal audit staff be external contractors",
+      "Objectivity fails if auditors report to the managers they are assessing",
+      "Independence allows the auditors to implement the fixes they recommend"
+    ],
+    "answer": "C",
+    "explanation": "Audit provides assurance to governing bodies, which requires freedom from pressure by the areas under review, usually through a reporting line to an audit committee or board. Auditors also do not implement remediation, because doing so would mean reviewing their own work."
+  },
+  {
+    "id": 1104,
+    "domain": "Security Principles",
+    "question": "Which factor determines whether PCI DSS applies to an organization?",
+    "options": [
+      "Whether it stores, processes or transmits payment card data at all",
+      "Whether the organization is publicly listed on a recognized stock exchange",
+      "Whether its annual revenue exceeds a defined national reporting threshold",
+      "Whether it operates in a country that has written the standard into law"
+    ],
+    "answer": "A",
+    "explanation": "PCI DSS is a contractual requirement imposed through the payment brands and acquirers on any entity handling cardholder data, regardless of size or sector. Validation effort scales with transaction volume, but applicability is driven by whether the data is handled at all."
+  },
+  {
+    "id": 1105,
+    "domain": "Security Principles",
+    "question": "A software vendor processes patient records on behalf of a hospital. What is the vendor's position under health privacy requirements?",
+    "options": [
+      "It holds no obligations at all, because the hospital remains solely responsible",
+      "It holds direct obligations as a provider handling the data under agreement",
+      "It holds obligations only where it is also a healthcare provider in its own right",
+      "It holds obligations only once a breach of the records has been confirmed"
+    ],
+    "answer": "B",
+    "explanation": "Service providers that handle protected health information on behalf of a covered entity carry their own compliance duties, typically formalized through a written agreement covering safeguards, subcontractors and breach notification. Outsourcing processing does not outsource the obligations."
+  },
+  {
+    "id": 1106,
+    "domain": "Security Principles",
+    "question": "Why do financial reporting regulations create information security requirements?",
+    "options": [
+      "They require financial data to be encrypted using a set of named algorithms",
+      "They mandate that the organization maintain a security operations center",
+      "They require annual penetration testing of the in-scope financial systems",
+      "Reliable financial data depends on access and change controls over systems"
+    ],
+    "answer": "D",
+    "explanation": "If unauthorized people can alter financial systems or changes can be deployed without review, the resulting statements cannot be relied upon, which is why IT general controls fall within scope. The regulations state objectives about reliability rather than prescribing specific technologies."
+  },
+  {
+    "id": 1107,
+    "domain": "Security Principles",
+    "question": "Litigation is anticipated and counsel issues a legal hold covering a set of records. What is the immediate effect on routine deletion?",
+    "options": [
+      "Scheduled deletion must stop for the affected records until the hold lifts",
+      "Deletion continues as normal, since the retention policy was approved earlier",
+      "Every record held anywhere in the organization must be preserved indefinitely",
+      "The records must be destroyed at once to prevent their use as evidence later"
+    ],
+    "answer": "A",
+    "explanation": "A legal hold suspends destruction for the relevant data, and failing to implement it can result in serious sanctions for spoliation. The hold is scoped to what is relevant rather than organization-wide, and deliberate destruction after notice is precisely what the rule prohibits."
+  },
+  {
+    "id": 1108,
+    "domain": "Security Principles",
+    "question": "An organization's competitive advantage rests on an internal algorithm it has never published. Which intellectual property protection applies, and what is its condition?",
+    "options": [
+      "Patent, which requires that the algorithm remain entirely unpublished",
+      "Copyright, which stops competitors developing any similar logic at all",
+      "Trade secret, lasting only while reasonable steps keep it confidential",
+      "Trademark, which covers the methods used inside a commercial product"
+    ],
+    "answer": "C",
+    "explanation": "Trade secrets depend entirely on secrecy being actively maintained through access control, agreements and handling practices, and the protection evaporates once the information becomes public. Patents require disclosure in exchange for a time-limited monopoly, copyright protects expression rather than ideas, and trademarks protect brand identifiers."
+  },
+  {
+    "id": 1109,
+    "domain": "Security Principles",
+    "question": "What is the primary security purpose of a non-disclosure agreement with a contractor?",
+    "options": [
+      "It technically prevents the contractor from copying any confidential file",
+      "It transfers all liability for a breach from the organization to the contractor",
+      "It creates an enforceable obligation on use and disclosure of information",
+      "It removes the need to restrict the contractor's access to internal systems"
+    ],
+    "answer": "C",
+    "explanation": "An NDA is an administrative control that sets expectations and provides legal recourse, which deters misuse and clarifies boundaries. It cannot prevent anything technically, which is why it accompanies least privilege, monitoring and data handling controls rather than replacing them."
+  },
+  {
+    "id": 1110,
+    "domain": "Security Principles",
+    "question": "How should the depth of pre-employment screening be determined?",
+    "options": [
+      "Proportionate to the role's privilege, within employment and privacy law",
+      "Identical for every role, to ensure that all employees are treated the same",
+      "At the deepest level available, since more information always lowers risk",
+      "Decided by the hiring manager's personal judgment of each individual candidate"
+    ],
+    "answer": "A",
+    "explanation": "Screening is a preventive personnel control, and its intrusiveness must be justified by the access and trust the role carries while respecting legal constraints on what may be collected and considered. Uniform maximum screening is both disproportionate and often unlawful."
+  },
+  {
+    "id": 1111,
+    "domain": "Security Principles",
+    "question": "Why must human resources and security processes be tightly coupled?",
+    "options": [
+      "Human resources is responsible for approving every technical security control",
+      "Security staff must be present during each employee's performance review",
+      "Human resources holds the encryption keys protecting all employee records",
+      "Joiner, mover and leaver events drive access, so delays leave open accounts"
+    ],
+    "answer": "D",
+    "explanation": "The authoritative record of who works where and in what role sits with HR, so identity lifecycle automation depends on that feed being timely and accurate. Most orphaned accounts and privilege creep trace directly to a break in this coupling."
+  },
+  {
+    "id": 1112,
+    "domain": "Security Principles",
+    "question": "A business unit cannot meet a security standard for a legacy system. What should the governance process provide?",
+    "options": [
+      "Permanent removal of the legacy system from the scope of that standard",
+      "A formal exception with justification, compensating controls and an expiry",
+      "An informal agreement from the security team to overlook the known gap",
+      "Immediate decommissioning of the system whatever the impact on the business"
+    ],
+    "answer": "B",
+    "explanation": "Exceptions are legitimate when properly governed, because they make the gap visible, time-bounded and owned, which is what prevents permanent silent non-compliance. Informal tolerance leaves no record, and scope removal hides the exposure entirely."
+  },
+  {
+    "id": 1113,
+    "domain": "Security Principles",
+    "question": "What should security reporting to a board of directors emphasize?",
+    "options": [
+      "Exposure against appetite, trends, and the decisions the board must take",
+      "Detailed counts of blocked attacks and malware detections for the period",
+      "Technical descriptions of recently disclosed flaws and their severity scores",
+      "The number of alerts the security operations team handled during the month"
+    ],
+    "answer": "A",
+    "explanation": "Boards govern rather than operate, so they need to understand whether risk sits inside the appetite they set, where it is trending, and what decisions or investments are required. Raw operational volumes convey activity without informing any governance decision."
+  },
+  {
+    "id": 1114,
+    "domain": "Security Principles",
+    "question": "Executives frequently request exemptions from security controls that apply to everyone else. What is the MOST significant consequence?",
+    "options": [
+      "The security team has to maintain two separate sets of policy documentation",
+      "The scope of the next audit must be widened to cover the exempted individuals",
+      "The highest-value targets become least protected and controls look negotiable",
+      "Licensing costs rise because of the non-standard configurations that result"
+    ],
+    "answer": "C",
+    "explanation": "Senior roles have the most valuable access and are the preferred targets for whaling and fraud, so exemptions concentrate risk exactly where it is least affordable. The cultural damage compounds it, because visible exceptions undermine every other control's legitimacy."
+  },
+  {
+    "id": 1115,
+    "domain": "Security Principles",
+    "question": "Why does an organization benefit from a confidential channel for reporting security and ethical concerns?",
+    "options": [
+      "It transfers legal responsibility for the misconduct to the person reporting",
+      "People who fear blame stay silent, so a protected channel surfaces issues",
+      "It replaces the need to maintain formal incident response procedures",
+      "It helps the organization identify and discipline employees who err"
+    ],
+    "answer": "B",
+    "explanation": "Early reporting depends on people believing that raising a concern is safe, which is why non-retaliation and confidentiality matter operationally rather than just legally. Channels framed around punishment reliably produce silence and delayed discovery."
+  },
+  {
+    "id": 1116,
+    "domain": "Security Principles",
+    "question": "A certified professional shares actual exam content online to help others prepare. How should this be viewed?",
+    "options": [
+      "Acceptable behavior, because sharing knowledge advances the profession",
+      "A purely technical copyright matter that carries no ethical dimension",
+      "Acceptable behavior, provided no payment was received for the material",
+      "A breach of ethics that undermines the certification and the profession"
+    ],
+    "answer": "D",
+    "explanation": "Certification has value only if it reliably signals competence, so compromising the examination harms every holder and the employers who rely on it. This engages both the honesty canon and the duty to advance and protect the profession, independently of any commercial motive."
+  },
+  {
+    "id": 1117,
+    "domain": "Security Principles",
+    "question": "Which statement correctly distinguishes a vulnerability, a threat and an exposure?",
+    "options": [
+      "A vulnerability is the attacker, a threat is the attack, exposure is the resulting damage",
+      "A vulnerability is an unpatched host, a threat is the patch, exposure is the patch window",
+      "The three terms describe the same condition at successive stages of a security incident",
+      "A vulnerability is a weakness, a threat could exploit it, exposure is susceptibility"
+    ],
+    "answer": "D",
+    "explanation": "Precise use of these terms matters because controls address them differently: you remediate vulnerabilities, you cannot remove threats, and you reduce exposure through segmentation, access control and minimization. Risk emerges from the combination rather than from any one of them."
+  },
+  {
+    "id": 1118,
+    "domain": "Security Principles",
+    "question": "What is the difference between an attack surface and an attack vector?",
+    "options": [
+      "Surface applies to networks, whereas attack vector applies to applications",
+      "Surface is every point an attacker could touch; a vector is one path used",
+      "Surface is counted in vulnerabilities, whereas a vector is counted in exploits",
+      "They are synonyms, with surface used externally and vector used internally"
+    ],
+    "answer": "B",
+    "explanation": "Reducing the surface removes potential vectors before anyone chooses one, which is why hardening and decommissioning deliver broad benefit. Defending against individual vectors is necessary but inherently reactive, since new vectors appear continuously across the same surface."
+  },
+  {
+    "id": 1119,
+    "domain": "Security Principles",
+    "question": "Which inputs MOST improve the credibility of a likelihood estimate in a risk assessment?",
+    "options": [
+      "The preference of the system owner regarding the final published rating",
+      "The severity score that was published alongside the vulnerability itself",
+      "Historical incidents, threat intelligence and the availability of exploits",
+      "The cost of the control that would be needed to address the weakness"
+    ],
+    "answer": "C",
+    "explanation": "Likelihood is the weakest part of most assessments because it is often guessed, so grounding it in observed events, current adversary behavior and whether working exploits exist makes the result defensible. Severity describes consequence rather than probability, and control cost is irrelevant to how likely an event is."
+  },
+  {
+    "id": 1120,
+    "domain": "Security Principles",
+    "question": "What is the main limitation of presenting risks on a likelihood-and-impact heat map?",
+    "options": [
+      "Coarse categories hide real differences in exposure between risks",
+      "The format cannot represent more than five separate risks at a time",
+      "The method needs quantitative loss data that most organizations lack",
+      "The method is valid for technology risks but not for business risks"
+    ],
+    "answer": "A",
+    "explanation": "Heat maps communicate well to leadership but two risks in the same amber cell may differ by orders of magnitude in expected loss, and placement often reflects judgment rather than data. They are useful for discussion provided the underlying analysis is available behind them."
+  },
+  {
+    "id": 1121,
+    "domain": "Security Principles",
+    "question": "A business unit begins using a generative AI service to process customer correspondence without consulting security or legal. What is the PRIMARY governance concern?",
+    "options": [
+      "The service may generate responses containing grammatical inaccuracies",
+      "Confidential data may reach a third party without assessment or contract",
+      "The subscription cost was not included in the department's annual budget",
+      "Employees may grow dependent on the tool for their routine daily tasks"
+    ],
+    "answer": "B",
+    "explanation": "Adopting any service that receives organizational data raises the same questions as any other third party: what data leaves, under what terms, where it is processed, whether it trains a model, and whether the use is lawful. Emerging technology does not change the governance requirement, only the urgency of applying it."
+  },
+  {
+    "id": 1122,
+    "domain": "Security Principles",
+    "question": "A security programme adopts a cycle of planning, implementing, measuring and improving. What is the principal benefit of this structure?",
+    "options": [
+      "No security incident will occur once a full improvement cycle completes",
+      "Improvements may be deferred safely until the next scheduled annual review",
+      "Independent assessment of the security programme is no longer necessary",
+      "Controls are revisited systematically as threats and the business change"
+    ],
+    "answer": "D",
+    "explanation": "Continuous improvement treats security as an ongoing management process rather than a project with an end date, which is how programmes avoid decaying as conditions shift. It complements independent assurance rather than replacing it."
+  },
+  {
+    "id": 1123,
+    "domain": "Security Principles",
+    "question": "An organization wants to know whether its security programme is improving over time. Which approach is MOST informative?",
+    "options": [
+      "Assess process maturity against a model and track it beside outcomes",
+      "Count the number of new security tools deployed during each year",
+      "Compare the organization's security budget against the industry average",
+      "Record the number of security policies published and formally approved"
+    ],
+    "answer": "A",
+    "explanation": "Maturity assessment examines whether processes are defined, repeatable, measured and improving, which correlates far better with resilience than spending or tool counts. Pairing it with outcome measures such as detection and response times prevents maturity becoming a paperwork exercise."
+  },
+  {
+    "id": 1124,
+    "domain": "Security Principles",
+    "question": "What does it mean in practice to say that security is everyone's responsibility?",
+    "options": [
+      "Every employee shares equal accountability for any incident that occurs",
+      "The security team may delegate its own duties to other departments freely",
+      "Each role has defined obligations, with accountability still held by owners",
+      "No individual can be accountable, since the responsibility is distributed"
+    ],
+    "answer": "C",
+    "explanation": "Distributed responsibility means defined expectations for each role, from developers to executives, not diffuse blame. If responsibility is shared without named accountability for decisions and outcomes, nothing is actually owned."
+  },
+  {
+    "id": 1125,
+    "domain": "Security Principles",
+    "question": "How do least privilege and need to know relate to one another?",
+    "options": [
+      "They are identical principles given different names in different control frameworks",
+      "Least privilege governs data while need to know governs systems and applications",
+      "Least privilege limits actions, need to know limits information, and both apply",
+      "Need to know is relevant only within classified government security environments"
+    ],
+    "answer": "C",
+    "explanation": "A person can hold minimal privileges and still have access to information irrelevant to their duties, which is why both constraints are applied. Need to know originated in classified environments but applies equally to commercial sensitive data such as customer records and strategic plans."
+  },
+  {
+    "id": 1126,
+    "domain": "Security Principles",
+    "question": "An organization relies on a single vendor's product for prevention, detection and response across all endpoints. Which risk does this create?",
+    "options": [
+      "Common-mode failure, where one flaw removes several defensive layers",
+      "Conflict of interest, because one vendor benefits from several contracts",
+      "Separation of duties failure, because one product performs many functions",
+      "Data residency risk, because a single vendor processes all the telemetry"
+    ],
+    "answer": "A",
+    "explanation": "Defense in depth assumes layers fail independently, which is undermined when they share an agent, update channel or vendor. Consolidation brings genuine operational benefits, so the trade-off must be a conscious decision with compensating diversity at critical points."
+  },
+  {
+    "id": 1127,
+    "domain": "Security Principles",
+    "question": "Which contractual provision MOST supports ongoing oversight of a critical supplier's security?",
+    "options": [
+      "A clause obliging the supplier to maintain cyber insurance coverage",
+      "A statement that the supplier follows recognized industry best practice",
+      "A confidentiality clause covering all information exchanged between them",
+      "A right to audit or receive assurance reports, plus breach notification"
+    ],
+    "answer": "D",
+    "explanation": "Oversight requires visibility and defined obligations: the ability to verify, timely notification when something goes wrong, and knowledge of who else is in the chain. Insurance addresses financial recovery and vague best-practice language is unenforceable."
+  },
+  {
+    "id": 1128,
+    "domain": "Security Principles",
+    "question": "A cloud provider offers an independent assurance report describing its controls and an auditor's opinion on their operation over a period. How should a customer use it?",
+    "options": [
+      "Proof that the customer's own use of the service is fully compliant",
+      "Evidence of the provider's scope, with customer duties confirmed separately",
+      "A replacement for the customer's own risk assessment of that service",
+      "Confirmation that no security incidents occurred in the reported period"
+    ],
+    "answer": "B",
+    "explanation": "Such reports describe what the provider operates within a defined scope and period, which never includes how the customer configures, accesses or governs the service. Reading the scope, the exceptions and the complementary user entity controls is the part most often skipped."
+  },
+  {
+    "id": 1129,
+    "domain": "Security Principles",
+    "question": "A security leader must explain a technical risk to executives who will decide on funding. Which approach is MOST effective?",
+    "options": [
+      "Give business consequence, likelihood and costed options, then let them decide",
+      "Present the technical detail of the flaw so the audience grasps its complexity",
+      "Emphasize the worst possible outcome so that the funding request is approved",
+      "Request the funding without describing the alternatives that were considered"
+    ],
+    "answer": "A",
+    "explanation": "Executives decide between competing uses of limited resources, so they need consequence, likelihood and realistic options rather than technical narrative. Overstating risk to force a decision damages credibility and makes future warnings easier to discount."
+  },
+  {
+    "id": 1130,
+    "domain": "Security Principles",
+    "question": "After a serious incident, leadership asks why controls that passed last year's review failed. Which explanation is MOST commonly accurate?",
+    "options": [
+      "The original assessment was almost certainly performed in a fraudulent manner",
+      "Security controls fail at random intervals and cannot ever be relied upon",
+      "Controls drifted through change and exceptions with nothing monitoring them",
+      "The threat was wholly novel and no control could possibly have addressed it"
+    ],
+    "answer": "C",
+    "explanation": "Control effectiveness decays as systems change, staff turn over, exceptions accumulate and configurations drift, so a passing result describes one moment in time. That is the argument for continuous monitoring and for treating assurance as ongoing rather than periodic."
   }
 ]

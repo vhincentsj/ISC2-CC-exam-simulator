@@ -2,573 +2,1171 @@
   {
     "id": 5001,
     "domain": "Security Operations",
-    "question": "Which cryptographic technique transforms readable plaintext into scrambled ciphertext using a key so unauthorized readers cannot understand the content?",
+    "question": "Which statement correctly distinguishes encryption, hashing and encoding?",
     "options": [
-      "Encryption",
-      "Hashing",
-      "Compression",
-      "Defragmentation"
+      "Encryption reverses with a key, hashing is one-way, encoding needs no secret",
+      "Encryption and encoding both use keys, while hashing uses a salt in place of one",
+      "Hashing reverses with the original key, while encryption and encoding are one-way",
+      "All three provide confidentiality and differ only in the algorithms they employ"
     ],
     "answer": "A",
-    "explanation": "Encryption uses keys to conceal data confidentiality so only authorized parties with the proper key can decrypt it."
+    "explanation": "Only encryption provides confidentiality, because recovering the plaintext requires the key. Hashing produces a fixed-length digest that cannot be reversed and is used for integrity, and encoding such as Base64 is a format conversion anyone can undo, so it offers no protection at all."
   },
   {
     "id": 5002,
     "domain": "Security Operations",
-    "question": "In asymmetric (public-key) cryptography, what happens if someone encrypts a message using a recipient's public key?",
+    "question": "A sender encrypts a file using the recipient's public key. Which statement is true about the result?",
     "options": [
-      "Only the holder of the corresponding private key can decrypt it",
-      "Anyone with the public key can decrypt it",
-      "It becomes a one-way hash that cannot be decrypted",
-      "It disables TLS certificates"
+      "Anyone holding the public key can read it, as the key works both ways",
+      "The recipient learns who sent it, since only the sender holds that key",
+      "Only the private key holder can read it, so origin is not established",
+      "The file is encrypted and signed, as asymmetric operations do both"
     ],
-    "answer": "A",
-    "explanation": "In asymmetric encryption, a public key encrypts data for a specific recipient, and only that recipient's matching private key decrypts it."
+    "answer": "C",
+    "explanation": "Encrypting to a public key restricts reading to the private key holder, but since the public key is available to everyone, it says nothing about who performed the encryption. Proving origin requires the sender to sign with their own private key, which is a separate operation."
   },
   {
     "id": 5003,
     "domain": "Security Operations",
-    "question": "What is a 'digital signature' primarily used to provide?",
+    "question": "Which combination of services does a digital signature provide?",
     "options": [
-      "Authentication of origin, integrity verification, and non-repudiation",
-      "Data compression for video files",
-      "DHCP IP address leasing",
-      "Physical badge entry"
+      "Confidentiality and integrity, but not authentication of the originator",
+      "Integrity, authentication of origin and non-repudiation, but not secrecy",
+      "Confidentiality and non-repudiation, but no assurance about integrity",
+      "Availability and integrity, but no protection against later denial"
     ],
-    "answer": "A",
-    "explanation": "Signing a hash with a private key lets recipients verify who signed it and confirm the data wasn't altered, supporting non-repudiation."
+    "answer": "B",
+    "explanation": "A signature is produced over a hash using the signer's private key, so verification proves the content is unchanged and that it came from the key holder, and the signer cannot credibly deny it. The message itself remains readable unless it is separately encrypted."
   },
   {
     "id": 5004,
     "domain": "Security Operations",
-    "question": "Why is 'salting' combined with a strong password hashing algorithm when storing password verifiers?",
+    "question": "Why are unique salts used with a deliberately slow password hashing algorithm when storing password verifiers?",
     "options": [
-      "A unique random salt per user ensures identical passwords produce different hashes and resists precomputed rainbow tables",
-      "Salting decrypts forgotten passwords for users",
-      "Salting eliminates the need for strong passwords",
-      "Salting turns hashes into plaintext"
+      "Salts allow an administrator to recover a forgotten password without a reset",
+      "Salts encrypt the stored hash so it cannot be read out of the database",
+      "Salts remove the need for users to choose long or unpredictable passwords",
+      "Unique salts defeat precomputed tables; slow hashing raises guessing cost"
     ],
-    "answer": "A",
-    "explanation": "Per-user salts prevent identical passwords from sharing identical hashes and defeat precomputed lookup/rainbow tables."
+    "answer": "D",
+    "explanation": "A per-user random salt means an attacker cannot reuse work across accounts or use rainbow tables, and a purpose-built slow function such as bcrypt or Argon2 makes large-scale guessing expensive. Salts are not secret, do not encrypt anything and never make a weak password safe."
   },
   {
     "id": 5005,
     "domain": "Security Operations",
-    "question": "Which data classification level typically applies to information whose unauthorized disclosure could cause severe harm, legal violations, or major financial/reputational damage?",
+    "question": "An organization uses the tiers Public, Internal, Confidential and Restricted. Which criterion should determine the tier for a given data set?",
     "options": [
-      "Restricted or Confidential (highest sensitivity internal/regulated tier)",
-      "Public",
-      "Unclassified marketing brochure",
-      "Publicly posted press release"
+      "The volume of the data and the cost of the storage needed to retain it",
+      "The department that produced the data and the system it currently sits on",
+      "The technical controls that the hosting platform already makes available",
+      "The harm that disclosure, alteration or loss would cause to stakeholders"
     ],
-    "answer": "A",
-    "explanation": "High-sensitivity data (such as Restricted/Confidential) requires stricter access, encryption, handling, and retention controls than public data."
+    "answer": "D",
+    "explanation": "Classification is driven by impact, which is what lets controls be applied proportionately across every copy of the data. Ownership, location, size and available tooling describe where data sits rather than how sensitive it is, and letting existing controls dictate classification reverses the logic."
   },
   {
     "id": 5006,
     "domain": "Security Operations",
-    "question": "What is 'data sanitization' (such as cryptographic erasure, overwriting, or physical destruction)?",
+    "question": "A hospital is retiring self-encrypting drives containing patient records. Which sanitization method is MOST appropriate when the drives will be reused internally?",
     "options": [
-      "Removing or destroying data on storage media so it cannot be feasibly recovered when no longer needed or at end of life",
-      "Compressing files into a ZIP archive",
-      "Copying files to a shared USB drive",
-      "Renaming a folder"
+      "A single overwrite pass with zeros across the full logical address space",
+      "Cryptographic erasure by destroying the keys, verified against procedure",
+      "Degaussing each drive using a certified magnetic field generator unit",
+      "Deletion of the partitions followed by a quick format of each device"
     ],
-    "answer": "A",
-    "explanation": "Proper sanitization prevents data remanence and unauthorized recovery when retiring media or disposing of data."
+    "answer": "B",
+    "explanation": "Destroying the key renders all ciphertext on a self-encrypting drive unrecoverable in seconds and leaves the media usable. Overwriting is unreliable on solid state media because of wear leveling and over-provisioned cells, degaussing does not affect flash memory and destroys magnetic drives outright, and formatting removes only pointers."
   },
   {
     "id": 5007,
     "domain": "Security Operations",
-    "question": "What is 'data remanence'?",
+    "question": "What is data remanence, and why does it matter during asset disposal?",
     "options": [
-      "Residual data remaining on storage media after standard deletion, formatting, or erasure attempts",
-      "A type of firewall rule",
-      "A cloud billing tier",
-      "An antivirus signature"
+      "Data duplicated into backup systems, so retention schedules must align",
+      "Data held past its policy period, so legal hold obligations may apply",
+      "Recoverable data left after deletion, so media must be properly sanitized",
+      "Data corrupted during transfer, so integrity checks must be performed"
     ],
-    "answer": "A",
-    "explanation": "Data remanence is leftover data that may still be recoverable if media isn't properly sanitized or destroyed."
+    "answer": "C",
+    "explanation": "Deleting a file or formatting a volume typically removes references while the underlying blocks remain readable with ordinary tools, so disposal requires overwriting, cryptographic erasure or physical destruction appropriate to the media type and data classification."
   },
   {
     "id": 5008,
     "domain": "Security Operations",
-    "question": "Why is 'change management' essential in security operations?",
+    "question": "An outage is traced to an undocumented firewall rule change made directly in production. Which change management element would MOST likely have prevented it?",
     "options": [
-      "It ensures changes are assessed for security and availability impact, tested, approved, and reversible if problems arise",
-      "It lets anyone modify production configs without records",
-      "It replaces backups and monitoring",
-      "It stops all software updates permanently"
+      "A request, impact assessment and approval, with a documented rollback",
+      "A longer retention period for the backups of firewall configurations",
+      "A requirement that only senior engineers may make production changes",
+      "An annual review of the entire firewall rule base by the audit team"
     ],
     "answer": "A",
-    "explanation": "Change management reduces unauthorized or risky modifications and supports rollback and accountability."
+    "explanation": "Change management works by forcing the impact of a change to be assessed and authorized before it is applied, and by ensuring there is a tested way back. Seniority does not prevent unreviewed changes, longer backup retention helps recovery after the fact, and an annual review finds problems far too late."
   },
   {
     "id": 5009,
     "domain": "Security Operations",
-    "question": "What is a 'false positive' in security monitoring or alerting?",
+    "question": "A detection rule fires repeatedly on a backup agent's legitimate scheduled activity. What is the MOST appropriate response?",
     "options": [
-      "An alert or detection triggered by benign/normal activity that looks suspicious",
-      "A real attack that generated zero alerts",
-      "A successful patch deployment",
-      "A valid login by an authorized user"
+      "Disable the rule completely so analysts can concentrate on other alerts",
+      "Tune the rule with a narrow, documented exclusion and review it later",
+      "Leave the rule untouched, since any change risks creating a blind spot",
+      "Delete the matching alerts each morning as part of queue housekeeping"
     ],
-    "answer": "A",
-    "explanation": "A false positive is a benign event flagged as an alert; too many false positives cause alert fatigue."
+    "answer": "B",
+    "explanation": "Unmanaged false positives cause alert fatigue, which is how real detections get missed, so tuning is necessary; but exclusions must be narrow and documented or they become blind spots. Disabling the rule or silently deleting alerts removes detection coverage entirely."
   },
   {
     "id": 5010,
     "domain": "Security Operations",
-    "question": "What is a 'false negative' in security monitoring or vulnerability scanning?",
+    "question": "Why is a false negative generally more dangerous than a false positive?",
     "options": [
-      "A real threat, malicious event, or vulnerability that goes undetected by the control or tool",
-      "A harmless browser cache clear",
-      "A blocked spam email",
-      "A successful MFA prompt"
+      "A false negative consumes more analyst time to investigate and dismiss",
+      "A false negative always indicates that the detection tool has failed completely",
+      "A false negative automatically disables the control that produced it",
+      "A false negative means a real threat went undetected and no one is aware of the gap"
     ],
-    "answer": "A",
-    "explanation": "A false negative means a real issue or attack slipped past detection without raising an alert."
+    "answer": "D",
+    "explanation": "False positives are visible and costly in effort, but false negatives are silent: the organization believes it is covered while the activity proceeds. This is why detection coverage is validated through testing rather than inferred from the absence of alerts."
   },
   {
     "id": 5011,
     "domain": "Security Operations",
-    "question": "What is 'social engineering'? (Ops #11)",
+    "question": "Which factor makes social engineering effective even against technically sophisticated organizations?",
     "options": [
-      "Manipulating people psychologically or through deception into bypassing security procedures or revealing sensitive information",
-      "Scanning open TCP ports with a tool",
-      "Encrypting a database table",
-      "Replacing a faulty power supply"
+      "It targets human judgment under pressure and bypasses technical controls",
+      "It exploits unpatched vulnerabilities that scanning tools fail to detect",
+      "It requires physical access to the facility before the attack can succeed",
+      "It depends on weaknesses in the encryption algorithms used for email"
     ],
     "answer": "A",
-    "explanation": "Social engineering exploits human trust, urgency, authority, or curiosity rather than technical software bugs alone."
+    "explanation": "Pretexts exploit authority, urgency, fear, helpfulness and trust, so a perfectly patched environment is still vulnerable when a person is persuaded to act. This is why awareness training, verification procedures and process controls sit alongside technical defenses."
   },
   {
     "id": 5012,
     "domain": "Security Operations",
-    "question": "How does 'spear phishing' differ from broad, untargeted phishing? (Ops #12)",
+    "question": "A finance director receives a convincing message referencing a real acquisition, apparently from the CEO, requesting an urgent wire transfer. How is this attack BEST categorized?",
     "options": [
-      "Spear phishing tailors lures to a specific person, role, or organization using researched context",
-      "Spear phishing only happens over physical phone lines",
-      "Spear phishing never uses links or attachments",
-      "Spear phishing is a hardware firewall"
+      "Bulk phishing, because electronic mail remains the delivery mechanism",
+      "Vishing, because the message manufactures urgency about a payment",
+      "Whaling, a targeted approach to a senior figure using researched detail",
+      "Pharming, because the recipient is steered toward the attacker's goal"
     ],
-    "answer": "A",
-    "explanation": "Spear phishing customizes messages to increase credibility for a specific target or group."
+    "answer": "C",
+    "explanation": "Whaling is spear phishing aimed at executives or others with financial authority, and its effectiveness comes from accurate, specific context. Vishing is voice-based, pharming redirects name resolution to malicious sites, and bulk phishing is untargeted by definition."
   },
   {
     "id": 5013,
     "domain": "Security Operations",
-    "question": "Why should organizations keep software and operating systems patched in a timely manner? (Ops #13)",
+    "question": "A critical patch cannot be deployed immediately because the vendor application is not yet certified against it. What is the BEST interim approach?",
     "options": [
-      "Patching closes known vulnerabilities that attackers actively scan for and exploit",
-      "Patches make passwords unnecessary",
-      "Patches disable all network ports",
-      "Patches eliminate backups"
+      "Deploy the patch to production anyway and roll it back if anything fails",
+      "Record the delay as an accepted risk and revisit it at the annual review",
+      "Apply segmentation, virtual patching and monitoring, with a fixed date",
+      "Remove the system from the vulnerability scan scope until it is certified"
     ],
-    "answer": "A",
-    "explanation": "Applying security patches promptly closes known weaknesses before they are exploited."
+    "answer": "C",
+    "explanation": "When the primary control is unavailable, risk is reduced with alternatives that limit exploitability and raise the chance of detecting attempts, while the real fix stays on a schedule with an owner. Untested production deployment risks an outage, indefinite acceptance ignores the exposure, and removing the system from scanning simply hides it."
   },
   {
     "id": 5014,
     "domain": "Security Operations",
-    "question": "What is the purpose of 'log retention' and centralized logging? (Ops #14)",
+    "question": "What is the primary security benefit of forwarding logs to a central platform rather than retaining them only on the originating hosts?",
     "options": [
-      "Preserving event history to investigate incidents, spot patterns, and meet audit or compliance requirements",
-      "Deleting logs every five minutes",
-      "Slowing down servers intentionally",
-      "Replacing access controls"
+      "Evidence survives compromise of the source host and can be correlated across systems",
+      "Storage costs are lower because duplicate entries are removed automatically",
+      "Local disks on servers can be configured with shorter retention to improve performance",
+      "The central platform prevents attackers from generating misleading log entries"
     ],
     "answer": "A",
-    "explanation": "Centralized, retained logs help teams trace what happened during an incident and satisfy audit needs."
+    "explanation": "An attacker with administrative rights can clear or alter local logs, so shipping events off the host in near real time preserves them and enables cross-system correlation. Centralization does not prevent fabricated entries at the source, and the benefit is evidentiary rather than cost-driven."
   },
   {
     "id": 5015,
     "domain": "Security Operations",
-    "question": "A security analyst receives an alert that a workstation executed an unknown program. Which initial action best supports investigation?",
+    "question": "An alert reports that an unrecognized executable ran on a finance workstation. What should the analyst do FIRST?",
     "options": [
-      "Validate the alert and collect relevant endpoint and log evidence",
-      "Immediately delete all endpoint logs",
-      "Ignore the alert if the user is senior",
-      "Disable every network switch"
+      "Reimage the workstation at once to remove any potential threat present",
+      "Block the file hash across the whole estate and then close the alert",
+      "Notify executive leadership that a confirmed compromise has occurred",
+      "Validate the alert and gather context on the process and its origin"
     ],
-    "answer": "A",
-    "explanation": "Initial triage establishes whether the event is malicious and preserves useful evidence."
+    "answer": "D",
+    "explanation": "Triage establishes whether this is malicious and how far it has spread, which determines proportionate action and preserves evidence. Reimaging destroys the evidence needed to scope the incident, blocking a hash without understanding the activity leaves the root cause unaddressed, and escalating an unconfirmed event erodes credibility."
   },
   {
     "id": 5016,
     "domain": "Security Operations",
-    "question": "An organization stores privileged credentials in a centralized vault and releases them only to approved administrators under controlled workflows. What type of solution is this?",
+    "question": "An organization stores administrative credentials in a vault that releases them only through an approved workflow and rotates them after each use. Which capability is this?",
     "options": [
+      "Mobile device management",
       "Privileged access management",
       "Data loss prevention",
-      "Network intrusion detection",
-      "File integrity monitoring"
+      "Security information and event management"
     ],
-    "answer": "A",
-    "explanation": "Privileged access management secures, controls, and audits the use of high-impact accounts and credentials."
+    "answer": "B",
+    "explanation": "Credential vaulting, brokered access, approval workflow, session monitoring and automatic rotation are the defining functions of a PAM platform. DLP inspects data movement, SIEM aggregates and correlates events, and MDM manages endpoint configuration and policy."
   },
   {
     "id": 5017,
     "domain": "Security Operations",
-    "question": "A cryptographic hash is calculated for a downloaded file and compared with a trusted published value. What is being checked?",
+    "question": "An administrator compares the SHA-256 hash of a downloaded installer against the value published on the vendor's site. What does a match demonstrate, and what does it not?",
     "options": [
-      "Confidentiality",
-      "Availability",
-      "File integrity",
-      "Authorization"
+      "The file matches the published value, but the site may not be authentic",
+      "The file contains no malware, because vendors scan everything they publish",
+      "The file was encrypted while in transit and so could not have been read",
+      "The file was digitally signed by the vendor using its own private key"
     ],
-    "answer": "C",
-    "explanation": "Matching hashes provide evidence that the file has not changed, assuming the reference hash is trusted."
+    "answer": "A",
+    "explanation": "Hash comparison verifies integrity against a reference value, so its assurance is only as good as the trustworthiness of that reference; if the site is compromised, both file and hash can be replaced. A digital signature verified against a trusted certificate chain provides the stronger guarantee of authenticity."
   },
   {
     "id": 5018,
     "domain": "Security Operations",
-    "question": "What is the primary role of a certificate authority (CA) in a public key infrastructure?",
+    "question": "What is the primary role of a certificate authority in a public key infrastructure?",
     "options": [
-      "Issue and digitally sign certificates that bind identities to public keys",
-      "Generate every user’s private key and retain it for decryption",
-      "Encrypt all network traffic between two endpoints",
-      "Replace the need for certificate validation"
+      "To generate and retain a copy of every subscriber's private key for recovery",
+      "To encrypt the traffic exchanged between endpoints on behalf of holders",
+      "To verify an identity and sign a certificate binding it to a public key",
+      "To distribute symmetric session keys to any parties needing to communicate"
     ],
-    "answer": "A",
-    "explanation": "A certificate authority validates certificate requests according to its policy and signs certificates that associate an identity with a public key."
+    "answer": "C",
+    "explanation": "The CA is the trusted third party that performs identity vetting and vouches for the binding by signing the certificate, and it also publishes revocation information. Private keys should be generated and held by the subscriber, and the CA takes no part in the encryption of ordinary traffic."
   },
   {
     "id": 5019,
     "domain": "Security Operations",
-    "question": "A sender hashes a document and signs the hash with their private key. What can the recipient verify with the sender’s public key?",
+    "question": "A recipient verifies a signed contract using the sender's public key and the signature validates. What has been proven?",
     "options": [
-      "The signature and integrity of the signed content",
-      "That the document is confidential to everyone",
-      "That the sender’s computer is malware-free",
-      "That the recipient has administrator rights"
+      "The content is confidential and could not have been read in transit",
+      "The content is unchanged and the matching private key produced it",
+      "The sender's computer was free of malware at the moment of signing",
+      "The contract is legally enforceable in every relevant jurisdiction"
     ],
-    "answer": "A",
-    "explanation": "A valid signature links the signer’s key to the signed digest and detects changes to the content."
+    "answer": "B",
+    "explanation": "Signature verification establishes integrity and origin, which supports non-repudiation when the key's binding to the signer is trustworthy. It says nothing about confidentiality, the security of the signing endpoint, or legal effect, which depends on applicable law."
   },
   {
     "id": 5020,
     "domain": "Security Operations",
-    "question": "A company needs to protect stored laptop data if a device is lost. Which control is most directly useful?",
+    "question": "A sales laptop with full disk encryption is stolen while powered on and unlocked in a hotel lobby. What protection does the encryption actually provide?",
     "options": [
-      "TLS for web traffic",
-      "Full-disk encryption",
-      "Network segmentation",
-      "Email filtering"
+      "Complete protection, since the disk stays encrypted until it is shut down",
+      "Complete protection, provided the screen lock engages after the timeout",
+      "Protection of user files but not of the operating system partition itself",
+      "Little or none, since the volume is already decrypted for the session"
     ],
-    "answer": "B",
-    "explanation": "Full-disk encryption protects data at rest from offline access when the device is lost or stolen."
+    "answer": "D",
+    "explanation": "Full disk encryption protects data at rest, meaning when the device is powered off and the key is not in memory. A running, unlocked machine has the key loaded and the volume mounted, which is why policies pair encryption with short lock timeouts, hibernate instead of sleep, and remote wipe."
   },
   {
     "id": 5021,
     "domain": "Security Operations",
-    "question": "A team wants to ensure that sensitive data is not sent to unauthorized external destinations. Which security technology is designed for this?",
+    "question": "A DLP solution is configured to inspect outbound email and web uploads. Which limitation should the organization plan around?",
     "options": [
-      "Network time protocol",
-      "Load balancing",
-      "Data Loss Prevention (DLP)",
-      "Disk defragmentation"
+      "Structured data such as account numbers cannot be identified by the tooling",
+      "The product must run in blocking mode, so monitoring-only is not possible",
+      "Every file must be classified by hand before any policy can take effect",
+      "Encrypted or personal channels escape inspection unless separately managed"
     ],
-    "answer": "C",
-    "explanation": "DLP monitors and can restrict sensitive data movement based on policy."
+    "answer": "D",
+    "explanation": "Content inspection fails where traffic cannot be inspected, such as personal cloud accounts, unmanaged devices, messaging apps and photographs of screens, so DLP is one layer among several. Modern tools match patterns and fingerprints without manual labeling and are usually deployed in monitoring mode first."
   },
   {
     "id": 5022,
     "domain": "Security Operations",
-    "question": "A business labels records as Public, Internal, Confidential, and Restricted. What process is this?",
+    "question": "What is the relationship between data classification and data labeling?",
     "options": [
-      "Data deduplication",
-      "Threat hunting",
-      "Change approval",
-      "Data classification"
+      "Labeling sets the sensitivity; classification is the marking put on media",
+      "Classification sets the sensitivity; labeling marks it so rules can apply",
+      "The two terms are interchangeable in nearly all security frameworks",
+      "Classification covers electronic data and labeling covers printed records"
     ],
-    "answer": "D",
-    "explanation": "Classification assigns sensitivity levels so handling and protection requirements can be applied consistently."
+    "answer": "B",
+    "explanation": "Classification is the decision about sensitivity, and labeling is how that decision travels with the data so people and systems know which handling, storage, transmission and destruction requirements apply. Both apply to electronic and physical records."
   },
   {
     "id": 5023,
     "domain": "Security Operations",
-    "question": "A company must transport retired storage media containing sensitive information to an approved destruction facility. What should it maintain during transport?",
+    "question": "Retired drives containing confidential data must be transported to a destruction facility. Which combination provides the strongest assurance?",
     "options": [
-      "Documented custody and secure handling records",
-      "A public inventory posted on the company website",
-      "A copy of the data on an unencrypted USB drive",
-      "A shared administrator password"
+      "A courier contract containing a confidentiality clause and a tracking number",
+      "A dated list of the drives emailed to the vendor ahead of the collection",
+      "Serialized inventory, sealed containers, custody records and a certificate",
+      "A commitment that destruction occurs within 30 days of the drives leaving"
     ],
-    "answer": "A",
-    "explanation": "Documented custody and secure handling records help prevent loss or tampering and establish accountability until the media is destroyed."
+    "answer": "C",
+    "explanation": "Accountability for the data continues until destruction is evidenced, so each item must be tracked, sealed, handed over with signatures and confirmed destroyed. Contracts and tracking numbers establish liability and logistics but do not prove that specific media were destroyed."
   },
   {
     "id": 5024,
     "domain": "Security Operations",
-    "question": "A security operations team wants to identify vulnerabilities in its systems before attackers exploit them. What activity should it perform regularly?",
+    "question": "A vulnerability scan returns 4,000 findings. What is the MOST effective way to prioritize remediation?",
     "options": [
-      "Only review employee attendance",
-      "Vulnerability scanning and risk-based remediation",
-      "Disable all system logging",
-      "Replace incident response plans"
+      "Rank by exploitability and exposure alongside the asset's criticality",
+      "Remediate strictly in descending order of the published severity score",
+      "Address the systems carrying the largest total number of findings first",
+      "Patch the oldest findings first, as they have been exposed the longest"
     ],
-    "answer": "B",
-    "explanation": "Scanning identifies known weaknesses; findings should be validated, prioritized, and remediated."
+    "answer": "A",
+    "explanation": "A high base score on an isolated internal system can matter less than a moderate flaw with a public exploit on an internet-facing crown-jewel application, so risk-based prioritization combines technical severity with context. Counting findings or sorting by age ignores business impact entirely."
   },
   {
     "id": 5025,
     "domain": "Security Operations",
-    "question": "A penetration tester attempts to exploit weaknesses under an approved scope and rules of engagement. What distinguishes this from unauthorized hacking?",
+    "question": "What primarily distinguishes an authorized penetration test from a criminal intrusion using identical techniques?",
     "options": [
-      "The tester uses only free tools",
-      "The target is publicly accessible",
-      "It is formally authorized and bounded by an agreed scope",
-      "No findings are documented"
+      "The tester's use of commercial tooling rather than publicly available tools",
+      "Written authorization defining scope, timing, techniques and contacts",
+      "The fact that the tester reports findings instead of exploiting them further",
+      "The absence of any disruption to production systems while testing occurs"
     ],
-    "answer": "C",
-    "explanation": "Authorization, scope, timing, and rules of engagement establish legitimate testing boundaries."
+    "answer": "B",
+    "explanation": "Authorization is the legal distinction, which is why a signed agreement, defined scope and a point of contact exist before testing begins. Tooling, intent and impact may differ in practice, but without authorization the same activity is unlawful regardless of motive."
   },
   {
     "id": 5026,
     "domain": "Security Operations",
-    "question": "Before deploying a security-sensitive configuration change, an administrator records the current settings so they can be restored if the change fails. What is this preparation called?",
+    "question": "Before applying a significant configuration change, an engineer captures the existing settings and documents the steps to restore them. What has been prepared?",
     "options": [
-      "Creating a rollback plan or recovery point",
-      "Performing data classification",
-      "Conducting a penetration test",
-      "Establishing a hot site"
+      "A disaster recovery plan covering the system the change is applied to",
+      "A configuration baseline covering the whole of the affected environment",
+      "A business impact analysis covering the change that has been proposed",
+      "A rollback plan, which change management normally requires beforehand"
     ],
-    "answer": "A",
-    "explanation": "A rollback plan defines how to return to a known-good state if a change causes unexpected problems, reducing operational risk."
+    "answer": "D",
+    "explanation": "A back-out plan defines how to return to the previous known-good state if the change fails or causes unexpected impact, and change approval normally depends on having one. Baselines, DR plans and BIAs are broader artifacts with different purposes."
   },
   {
     "id": 5027,
     "domain": "Security Operations",
-    "question": "A security operations center receives an alert rated critical by a detection rule. What should the analyst do before deciding on containment?",
+    "question": "A detection rule labeled critical fires on a domain controller. Which action should precede containment?",
     "options": [
-      "Validate the alert and assess its context and potential impact",
-      "Assume the alert is harmless because it is automated",
-      "Delete the alert to reduce the queue",
-      "Immediately shut down every system in the organization"
+      "Confirm the activity is genuinely malicious and establish its real scope",
+      "Shut down the domain controller to prevent further unauthorized activity",
+      "Notify every employee that a critical security incident is now under way",
+      "Reset every administrative password across the environment immediately"
     ],
     "answer": "A",
-    "explanation": "Alert triage validates the signal, gathers context, and assesses severity and scope so response actions are proportionate."
+    "explanation": "Containment on critical infrastructure can itself cause an outage, so the severity label is a prompt for urgency rather than a substitute for verification. Broad credential resets and company-wide notifications are sometimes necessary but should follow an assessment of what is actually happening."
   },
   {
     "id": 5028,
     "domain": "Security Operations",
-    "question": "A security team uses synchronized timestamps across servers, firewalls, and endpoint systems. Why is accurate time synchronization important?",
+    "question": "Why is accurate, synchronized time across servers, firewalls and endpoints essential to security operations?",
     "options": [
-      "It allows events from different systems to be correlated reliably",
-      "It prevents all malware from executing",
-      "It replaces the need for log retention",
-      "It guarantees that user accounts cannot be compromised"
+      "Certificates are prevented from expiring unexpectedly during operations",
+      "Log entries become impossible for an attacker to modify after the fact",
+      "Events from different sources can be sequenced, which analysis requires",
+      "The storage needed for aggregated log data is substantially reduced"
     ],
-    "answer": "A",
-    "explanation": "Consistent timestamps make it possible to reconstruct event sequences and correlate logs across multiple systems during investigations."
+    "answer": "C",
+    "explanation": "Without a common time base it is impossible to establish what happened before what, which undermines investigation and the evidentiary value of logs. Clock skew can cause authentication and certificate validation failures as a side effect, but the operational reason is reliable sequencing."
   },
   {
     "id": 5029,
     "domain": "Security Operations",
-    "question": "An analyst correlates authentication logs, endpoint alerts, and firewall events to identify a coordinated attack. What type of platform commonly supports this?",
+    "question": "An analyst links a VPN logon, a privilege escalation on a server and a large outbound transfer into a single storyline. Which capability makes this practical at scale?",
     "options": [
-      "DHCP server",
-      "Password manager",
-      "Security Information and Event Management (SIEM)",
-      "File compression utility"
+      "Endpoint antivirus, running scheduled signature scans across the estate",
+      "A load balancer, distributing inbound traffic evenly across the servers",
+      "A SIEM, aggregating and correlating events from many sources by rule",
+      "A configuration database, tracking the ownership of each managed asset"
     ],
     "answer": "C",
-    "explanation": "A SIEM centralizes and correlates log and event data to support detection and investigation."
+    "explanation": "Correlation across heterogeneous sources is the defining function of a SIEM, which normalizes events and applies rules or analytics to surface patterns no single tool sees. Antivirus observes one endpoint, load balancers manage traffic, and a CMDB provides context rather than detection."
   },
   {
     "id": 5030,
     "domain": "Security Operations",
-    "question": "An organization uses a trusted time source to synchronize security devices and servers. Which protocol is commonly used for this purpose?",
+    "question": "An organization synchronizes all systems to internal time servers that are themselves synchronized to trusted external sources. Which protocol is used, and what should be secured?",
     "options": [
-      "Network Time Protocol (NTP)",
-      "Simple Mail Transfer Protocol (SMTP)",
-      "File Transfer Protocol (FTP)",
-      "Dynamic Host Configuration Protocol (DHCP)"
+      "NTP, with authenticated or restricted sources so time is not manipulated",
+      "SNMP, with version 3 authentication protecting the time data in transit",
+      "DHCP, with the time server option secured against rogue servers on the LAN",
+      "FTP, with transport encryption protecting the integrity of the time files"
     ],
     "answer": "A",
-    "explanation": "NTP synchronizes system clocks so logs and security events can be ordered and correlated accurately."
+    "explanation": "NTP distributes time, and because shifting a system's clock can expire or prematurely validate certificates, break authentication and confuse log sequencing, the hierarchy should use trusted, authenticated or filtered sources. DHCP can convey a time server address but does not provide synchronization itself."
   },
   {
     "id": 5031,
     "domain": "Security Operations",
-    "question": "A user reports an email asking them to urgently open an attachment and enter credentials on a linked site. What attack technique is most likely?",
+    "question": "Which metric BEST indicates that a phishing awareness program is improving organizational resilience?",
     "options": [
-      "Phishing",
-      "Tailgating",
-      "Shoulder surfing",
-      "Watering-hole attack"
+      "A falling number of simulated phishing campaigns run during each year",
+      "A reduction in the volume of messages quarantined by the mail gateway",
+      "An increase in the number of employees completing training on schedule",
+      "A rising rate of employees reporting suspicious mail, with clicks falling"
     ],
-    "answer": "A",
-    "explanation": "Phishing uses deceptive messages to trick recipients into disclosing information or taking unsafe actions."
+    "answer": "D",
+    "explanation": "Reporting is the behavior that gives the security team early warning, so a program that only reduces clicks without building reporting leaves real attacks undetected. Completion rates measure attendance, and gateway quarantine volume reflects attacker activity rather than employee behavior."
   },
   {
     "id": 5032,
     "domain": "Security Operations",
-    "question": "An unauthorized person follows an employee through a secure doorway without presenting their own badge. What physical social-engineering technique is this?",
+    "question": "An employee receives a text message claiming to be from the bank's fraud team, with a link to confirm a transaction. What is this technique called?",
     "options": [
-      "Tailgating",
-      "Pretexting",
-      "Baiting",
-      "Quid pro quo"
+      "Typosquatting, registration of misspelled domain names",
+      "Smishing, phishing conducted over SMS or messaging apps",
+      "Vishing, phishing conducted over a voice call",
+      "Pharming, redirection of name resolution to a malicious site"
     ],
-    "answer": "A",
-    "explanation": "Tailgating occurs when an unauthorized person gains entry by following an authorized person through a controlled access point."
+    "answer": "B",
+    "explanation": "The delivery channel defines the variant: SMS is smishing, voice is vishing, and email is standard phishing. Pharming and typosquatting manipulate how a victim reaches a site rather than how the lure is delivered, although they are frequently combined with these techniques."
   },
   {
     "id": 5033,
     "domain": "Security Operations",
-    "question": "A caller pretends to be the IT help desk and pressures an employee to reveal a one-time code. What type of attack is this?",
+    "question": "A caller claiming to be from a hardware vendor asks a server administrator to confirm firmware versions and the name of the monitoring tool in use. What is occurring?",
     "options": [
-      "Packet sniffing",
-      "Cryptographic collision",
-      "Social engineering",
-      "Port mirroring"
+      "Pretexting, gathering detail that will make a later approach credible",
+      "A vulnerability assessment conducted under the maintenance agreement",
+      "A denial-of-service attempt aimed at the administrator's time and focus",
+      "A tailgating attempt that is being conducted over the telephone instead"
     ],
-    "answer": "C",
-    "explanation": "The attacker manipulates a person into disclosing information or performing an unsafe action."
+    "answer": "A",
+    "explanation": "Social engineering often begins with harmless-seeming information gathering that makes the subsequent approach credible, which is why seemingly innocuous technical details are treated as sensitive. Legitimate vendor activity is verifiable through an established contact and a known case reference."
   },
   {
     "id": 5034,
     "domain": "Security Operations",
-    "question": "An employee receives a request to bypass normal payment approval because a senior executive says it is urgent. What is the safest response?",
+    "question": "An accounts payable clerk receives an email from a known supplier requesting that future payments go to a new bank account. What is the correct response?",
     "options": [
-      "Comply because the request sounds urgent",
-      "Use a personal email reply",
-      "Share the payment credentials",
-      "Verify the request through an independent trusted channel and follow approval procedures"
+      "Reply to the message asking for confirmation on company letterhead",
+      "Process the change and watch the first payment closely for problems",
+      "Call the supplier on the number already held, not one from the message",
+      "Send the request to a manager and act once approval has been given"
     ],
-    "answer": "D",
-    "explanation": "Independent verification counters impersonation and urgency-based manipulation."
+    "answer": "C",
+    "explanation": "Business email compromise relies on the victim verifying through a channel the attacker controls, so verification must use independently held contact details. Replying to the same thread, accepting a document attachment, or obtaining an internal approval based on the same false information all leave the fraud intact."
   },
   {
     "id": 5035,
     "domain": "Security Operations",
-    "question": "A system administrator compares a server against an approved secure build and identifies an unexpected configuration change. What should the team investigate?",
+    "question": "An automated check finds a production server differs from its approved hardened build. What is the appropriate interpretation?",
     "options": [
-      "Configuration drift",
-      "Data remanence",
-      "A false positive in email filtering",
-      "A business impact analysis"
+      "A false positive, since production always diverges from baselines in time",
+      "Configuration drift, either an unauthorized or an undocumented change",
+      "A vulnerability, which belongs on the scanner's permanent exception list",
+      "A performance problem, which should be passed to the capacity team"
     ],
-    "answer": "A",
-    "explanation": "Configuration drift is an unintended deviation from an approved baseline and may introduce weaknesses or violate policy."
+    "answer": "B",
+    "explanation": "Drift is the gap between intended and actual configuration, and the security question is whether it resulted from an approved change that was never documented or from something else, including an intrusion. Normalizing drift as expected removes the value of having a baseline at all."
   },
   {
     "id": 5036,
     "domain": "Security Operations",
-    "question": "A security team notices a workstation communicating with a known command-and-control domain. What should it consult to help identify related malicious activity?",
+    "question": "A workstation is observed contacting a domain listed in a threat intelligence feed as command and control infrastructure. How should the indicator be used?",
     "options": [
-      "Office seating chart",
-      "Threat intelligence and indicators of compromise",
-      "Data retention schedule only",
-      "Asset depreciation report"
+      "Conclusive proof of compromise that justifies immediate reimaging",
+      "Background information to be reviewed in the next quarterly report",
+      "Grounds for blocking the domain and treating the matter as resolved",
+      "A lead for investigating the host and hunting the indicator elsewhere"
     ],
-    "answer": "B",
-    "explanation": "Threat intelligence can provide contextual indicators such as malicious domains, IPs, and file hashes."
+    "answer": "D",
+    "explanation": "Indicators vary in quality and age, and a match may be stale, shared infrastructure or a false association, so it drives investigation rather than a verdict. Blocking alone does not address an already-compromised host, and reimaging before scoping destroys evidence and may miss other affected systems."
   },
   {
     "id": 5037,
     "domain": "Security Operations",
-    "question": "A workstation is suspected of malware infection. The team isolates it from the network but leaves it powered on for volatile evidence collection. What is the rationale?",
+    "question": "How does endpoint detection and response differ fundamentally from traditional signature-based antivirus?",
     "options": [
-      "Ensure the malware continues spreading",
-      "Erase all evidence immediately",
-      "Contain spread while preserving potentially useful volatile evidence",
-      "Allow unrestricted network access"
+      "It scans files on a schedule, whereas antivirus inspects memory continuously",
+      "It operates at the network perimeter, whereas antivirus runs on the endpoint",
+      "It removes the need for endpoint patching and configuration hardening work",
+      "It records behavior and supports response, rather than matching known files"
     ],
-    "answer": "C",
-    "explanation": "Isolation limits communication while keeping memory and live system state available for collection when appropriate."
+    "answer": "D",
+    "explanation": "EDR continuously collects process, file, registry and network telemetry so analysts can detect behavioral patterns, investigate what happened and isolate hosts, which is what signature matching alone cannot do against novel or fileless attacks. It complements rather than replaces hardening and patching."
   },
   {
     "id": 5038,
     "domain": "Security Operations",
-    "question": "A company uses endpoint detection and response software to identify suspicious process behavior and isolate hosts. What is its main role?",
+    "question": "A security team wants the ability to isolate a compromised endpoint from the network while retaining its own investigative access. Which capability provides this?",
     "options": [
-      "Replace all network firewalls",
-      "Provide physical building access",
-      "Manage payroll authorization",
-      "Monitor endpoint activity and support detection and response"
+      "A perimeter firewall rule that blocks the host's address at the edge",
+      "EDR host containment, which blocks traffic but keeps the management path",
+      "Disabling the user's directory account and expiring their active sessions",
+      "Powering the workstation off remotely through the management console"
     ],
-    "answer": "D",
-    "explanation": "EDR collects endpoint telemetry and provides capabilities to investigate and respond to threats."
+    "answer": "B",
+    "explanation": "EDR isolation stops lateral movement and attacker communication while allowing responders to continue collecting evidence remotely. Perimeter rules miss internal traffic, disabling the account does not stop malware already executing, and powering off destroys volatile evidence."
   },
   {
     "id": 5039,
     "domain": "Security Operations",
-    "question": "An employee plugs an unknown USB drive found in a parking lot into a corporate workstation. What is the main concern?",
+    "question": "An employee finds a branded USB drive in the car park and plugs it into their workstation. Which control set MOST directly addresses this risk?",
     "options": [
-      "The device may introduce malware or execute malicious actions",
-      "The drive automatically improves encryption",
-      "The USB increases network bandwidth",
-      "The device validates software licenses"
+      "A stronger password policy applied to all corporate workstation accounts",
+      "Encryption of all data held at rest on corporate workstation devices",
+      "Technical restriction of removable media plus awareness about baiting",
+      "More frequent vulnerability scanning of the endpoint device population"
     ],
-    "answer": "A",
-    "explanation": "Unknown removable media can contain malicious files or emulate input devices to compromise systems."
+    "answer": "C",
+    "explanation": "Baiting relies on curiosity, so the effective response pairs a technical block on unapproved removable devices with education about why such drives are planted. Passwords, encryption and scanning address different risks and would not stop the device from executing when attached."
   },
   {
     "id": 5040,
     "domain": "Security Operations",
-    "question": "A company wants to reduce risk from employees installing unauthorized applications. Which control is most appropriate?",
+    "question": "What distinguishes application allowlisting from blocklisting, and what is the main operational cost of allowlisting?",
     "options": [
-      "Disable all backups",
-      "Application allowlisting",
-      "Use shared administrator accounts",
-      "Permit all unsigned software"
+      "Allowlisting permits only approved software; maintenance is the cost",
+      "Allowlisting blocks known-bad software; signature updates are the cost",
+      "Allowlisting covers scripts and blocklisting covers executable programs",
+      "Allowlisting runs on the firewall and blocklisting runs on the endpoint"
     ],
-    "answer": "B",
-    "explanation": "Allowlisting restricts execution to approved applications, reducing unauthorized software execution."
+    "answer": "A",
+    "explanation": "Default-deny execution is far stronger because unknown and novel malware is blocked without prior knowledge, but every legitimate update, installer and line-of-business tool must be accounted for. Blocklisting is easier to run but can only stop what is already known to be bad."
   },
   {
     "id": 5041,
     "domain": "Security Operations",
-    "question": "A security analyst finds that a critical server is running an unsupported operating system. What is the best long-term action?",
+    "question": "A critical server runs an operating system that is past end of support. Which approach BEST manages the risk in the meantime?",
     "options": [
-      "Ignore the issue if the server is internal",
-      "Disable all audit logging",
-      "Plan migration to a supported platform and apply compensating controls during transition",
-      "Expose the server directly to the internet"
+      "Leave it behind the perimeter firewall, since the system is internal only",
+      "Isolate it, monitor closely, and fund a migration with a target date",
+      "Buy additional endpoint protection and treat the risk as fully mitigated",
+      "Remove it from the asset inventory so it no longer appears in reporting"
     ],
-    "answer": "C",
-    "explanation": "Unsupported systems no longer receive normal security fixes and require risk-managed replacement."
+    "answer": "B",
+    "explanation": "Unsupported software will keep accumulating unpatchable vulnerabilities, so the only real fix is replacement, with containment and monitoring reducing exposure until then. Perimeter reliance ignores internal threats, extra tooling does not patch the underlying flaws, and removing it from the inventory hides the risk rather than treating it."
   },
   {
     "id": 5042,
     "domain": "Security Operations",
-    "question": "A team performs a review after a security incident to identify root causes and improvements. What should the review emphasize?",
+    "question": "A post-incident review concludes that an analyst failed to escalate an alert. Which finding would be MORE useful to the organization?",
     "options": [
-      "Deleting incident evidence",
-      "Avoiding documentation",
-      "Punishing the first person who reported it",
-      "Systemic causes, control gaps, and actionable corrective measures"
+      "The analyst needs disciplinary action followed by additional retraining",
+      "The alert volume should fall by disabling the rule that produced it",
+      "The incident should be downgraded to reflect its fairly limited impact",
+      "The escalation criteria were ambiguous and the alert lacked context"
     ],
     "answer": "D",
-    "explanation": "A constructive review improves processes and controls rather than focusing solely on blame."
+    "explanation": "Reviews improve outcomes when they identify the systemic conditions that made the error likely, because the next analyst will face the same conditions. Blame discourages reporting, disabling rules removes detection, and reclassifying the incident changes the record rather than the risk."
   },
   {
     "id": 5043,
     "domain": "Security Operations",
-    "question": "A security operations center receives more alerts than analysts can investigate. What is a useful way to improve handling?",
+    "question": "A SOC receives far more alerts than it can investigate. Which combination addresses the problem most sustainably?",
     "options": [
-      "Prioritize alerts by severity, asset criticality, and confidence",
-      "Treat every alert as equally urgent",
-      "Disable all alerting",
-      "Investigate only alerts from executives"
+      "Tune noisy rules, enrich alerts with context, and triage by actual risk",
+      "Recruit additional analysts until the alert queue is cleared every day",
+      "Investigate only the alerts rated critical and close the rest unreviewed",
+      "Reduce the number of connected log sources so fewer alerts are produced"
     ],
     "answer": "A",
-    "explanation": "Risk-based triage directs limited resources toward events with the greatest potential impact."
+    "explanation": "Alert fatigue is a signal quality problem, so the durable fix improves precision and context so the queue reflects actual risk. Hiring alone scales cost without improving signal, auto-closing whole severity bands guarantees missed detections, and removing log sources creates blind spots."
   },
   {
     "id": 5044,
     "domain": "Security Operations",
-    "question": "An organization wants to confirm that a security control continues to operate effectively after deployment. What should it establish?",
+    "question": "A control was validated as effective when deployed two years ago. What is required for continued assurance?",
     "options": [
-      "One-time installation with no review",
-      "Ongoing monitoring and periodic control assessment",
-      "Remove system logs",
-      "Assume vendor defaults remain secure forever"
+      "A copy of the original deployment approval retained in the change record",
+      "Written confirmation from the vendor that the product is still supported",
+      "Continuous monitoring and periodic reassessment as the environment changes",
+      "An annual statement from the control owner that nothing has since changed"
+    ],
+    "answer": "C",
+    "explanation": "Controls degrade silently through configuration drift, exemptions, integration changes and evolving attacker techniques, so effectiveness is a continuing property that must be re-evidenced. Historical approvals, vendor support status and self-attestation do not demonstrate that the control still works today."
+  },
+  {
+    "id": 5045,
+    "domain": "Security Operations",
+    "question": "Why do protocols such as TLS combine asymmetric and symmetric cryptography rather than using one of them alone?",
+    "options": [
+      "Symmetric cryptography provides authentication, while asymmetric cryptography provides confidentiality",
+      "Using two algorithm families doubles the effective key length of the session",
+      "Asymmetric cryptography solves key distribution, while symmetric cryptography provides the speed needed for bulk data",
+      "Asymmetric cryptography is stronger, so it protects the key while symmetric cryptography provides backwards compatibility"
+    ],
+    "answer": "C",
+    "explanation": "Public key operations let two parties establish a shared secret without a prior relationship, but they are computationally expensive; symmetric ciphers then encrypt the actual traffic efficiently. The hybrid approach takes the distribution advantage of one and the performance of the other."
+  },
+  {
+    "id": 5046,
+    "domain": "Security Operations",
+    "question": "Ten people need to communicate securely in pairs. How does the key management burden compare between symmetric and asymmetric cryptography?",
+    "options": [
+      "Asymmetric solves key distribution; symmetric provides bulk speed",
+      "Asymmetric is stronger, so symmetric only provides compatibility",
+      "Symmetric provides authentication; asymmetric provides confidentiality",
+      "Combining two families effectively doubles the session's key length"
+    ],
+    "answer": "A",
+    "explanation": "Symmetric schemes need a distinct key for every pair, so the count scales roughly with the square of the group size and distribution becomes the hard problem. Asymmetric cryptography needs only one key pair per participant, with public keys freely publishable, which is why it underpins key exchange."
+  },
+  {
+    "id": 5047,
+    "domain": "Security Operations",
+    "question": "Which property of a cryptographic hash function makes it suitable for verifying integrity?",
+    "options": [
+      "Both approaches need exactly one key per participant, so the burden is identical",
+      "Symmetric needs one key per person, while asymmetric needs one key per pair",
+      "Asymmetric requires a shared secret distributed to every participant in advance",
+      "Symmetric needs a key per pair, which grows fast; asymmetric needs one pair each"
+    ],
+    "answer": "D",
+    "explanation": "Integrity verification depends on determinism, the avalanche effect and collision resistance: the same input always yields the same fixed-length digest, small changes alter it drastically, and an attacker cannot craft a different file with a matching value. Hashes are one-way and have no key to reverse them."
+  },
+  {
+    "id": 5048,
+    "domain": "Security Operations",
+    "question": "A vendor still distributes file checksums using MD5. Why is this a concern?",
+    "options": [
+      "The digest grows with the input size, which makes tampering easy to spot",
+      "Any input change alters the digest, and collisions are infeasible to find",
+      "The digest can be reversed using the original key to recover the input",
+      "Identical inputs produce a different digest each time the function runs"
     ],
     "answer": "B",
-    "explanation": "Continuous monitoring and periodic testing reveal drift, failures, and changing risk."
+    "explanation": "MD5 and SHA-1 are broken for collision resistance, which undermines exactly the integrity assurance a checksum is meant to provide, so SHA-256 or stronger should be used. Digest size and file size limits are not the issue, and plain hashes use no key."
+  },
+  {
+    "id": 5049,
+    "domain": "Security Operations",
+    "question": "Two systems need to confirm that messages between them were not altered and genuinely came from the other party, using a pre-shared secret. Which mechanism fits?",
+    "options": [
+      "An HMAC, which combines a hash function with a shared secret key",
+      "A plain SHA-256 hash appended to each message",
+      "Base64 encoding of the message before transmission",
+      "A symmetric cipher in a mode that provides confidentiality only"
+    ],
+    "answer": "A",
+    "explanation": "A bare hash can be recomputed by anyone who modifies the message, so it proves nothing about origin; adding a secret key through HMAC means only holders of the key can produce a valid value. Encoding provides no protection, and confidentiality-only encryption does not guarantee integrity."
+  },
+  {
+    "id": 5050,
+    "domain": "Security Operations",
+    "question": "An organization encrypts data at rest and in transit. Which exposure remains, and what addresses it?",
+    "options": [
+      "Data in transit stays exposed at each hop, needing a second layer of tunnel",
+      "Data at rest stays exposed in backups, needing much shorter retention periods",
+      "Data in use sits decrypted in memory, needing access control and hardening",
+      "No meaningful exposure remains once both of those states have been encrypted"
+    ],
+    "answer": "C",
+    "explanation": "The three data states are at rest, in transit and in use, and the third is where plaintext necessarily exists for processing, which is why memory scraping and privileged access are such effective attack paths. Backups are covered by at-rest encryption when configured, and layered VPNs do not address the gap."
+  },
+  {
+    "id": 5051,
+    "domain": "Security Operations",
+    "question": "Which practice is MOST important in managing the lifecycle of cryptographic keys?",
+    "options": [
+      "Select the longest key length the platform will support for every use case",
+      "Restrict key access and define rotation, expiry, archival and destruction",
+      "Store the keys alongside the data they protect so recovery is always possible",
+      "Change the encryption algorithm in use each time the keys are rotated"
+    ],
+    "answer": "B",
+    "explanation": "Key management covers generation, distribution, storage, use, rotation, archival and destruction, and failures there defeat otherwise sound cryptography. Excessive key length adds cost without proportionate benefit, co-locating keys with ciphertext nullifies the control, and changing algorithms routinely adds risk rather than reducing it."
+  },
+  {
+    "id": 5052,
+    "domain": "Security Operations",
+    "question": "A public-facing service becomes unreachable because its TLS certificate expired overnight. Which control prevents a recurrence?",
+    "options": [
+      "A longer validity period requested from the certificate authority",
+      "Switching the service to a self-signed certificate that does not expire",
+      "Disabling certificate validation on the clients that connect to the service",
+      "An inventory of certificates with automated expiry monitoring and renewal"
+    ],
+    "answer": "D",
+    "explanation": "Expiry outages are an inventory and process failure, so the fix is knowing what exists and renewing before the deadline, increasingly through automation. Validity periods are capped and shrinking industry-wide, self-signed certificates break trust for external clients, and disabling validation removes the protection entirely."
+  },
+  {
+    "id": 5053,
+    "domain": "Security Operations",
+    "question": "A certificate is compromised before its expiry date. How do relying parties learn that it should no longer be trusted?",
+    "options": [
+      "By the certificate automatically deleting itself from the subscriber's key store",
+      "By the certificate authority reissuing the same serial number to a new owner",
+      "By the expiry date being retroactively shortened in the issued certificate",
+      "Through revocation information published by the CA, such as a CRL or an OCSP response"
+    ],
+    "answer": "D",
+    "explanation": "Revocation is the mechanism for invalidating a certificate before its natural expiry, published either as a list or queried per certificate through OCSP. The issued certificate itself is a signed, immutable object that cannot be altered after issuance, which is why revocation checking matters."
+  },
+  {
+    "id": 5054,
+    "domain": "Security Operations",
+    "question": "An internal application presents a self-signed certificate and users are told to click through the browser warning. What is the main security consequence?",
+    "options": [
+      "The connection carries no encryption, so all of the traffic travels in cleartext",
+      "Users learn to dismiss warnings, so a substituted certificate looks the same",
+      "The application cannot negotiate modern cipher suites with such a certificate",
+      "The certificate cannot be revoked, so it stays valid for an unlimited period"
+    ],
+    "answer": "B",
+    "explanation": "Self-signed certificates still encrypt, but they provide no verified binding between the name and the server, and habituating users to dismiss warnings destroys the one signal that would reveal an interception attempt. The correct approach is an internal CA whose root is distributed to managed devices."
+  },
+  {
+    "id": 5055,
+    "domain": "Security Operations",
+    "question": "A payment application replaces stored card numbers with randomly generated values that map back to the originals only inside a separate secured service. Which technique is this?",
+    "options": [
+      "Encryption, which transforms the value with a key held by the application",
+      "Masking, which conceals part of the value while displaying the remainder",
+      "Tokenization, which removes the sensitive value from the environment",
+      "Hashing, which produces an irreversible digest of the original number"
+    ],
+    "answer": "C",
+    "explanation": "Tokens are surrogate values with no mathematical relationship to the original, so a breach of the application yields nothing useful and the sensitive data sits in a smaller, tightly controlled vault. Encryption keeps the recoverable value in place with its key, masking only limits display, and hashing is unsuitable where the original must be retrievable."
+  },
+  {
+    "id": 5056,
+    "domain": "Security Operations",
+    "question": "A research team replaces patient names with codes but retains a separate key allowing re-identification. How should the data be described?",
+    "options": [
+      "Pseudonymized, so it remains personal data under privacy requirements",
+      "Anonymized, so privacy regulation no longer applies to the data set",
+      "Encrypted, so the data is protected against unauthorized disclosure",
+      "Aggregated, so individual records can no longer be distinguished"
+    ],
+    "answer": "A",
+    "explanation": "If re-identification remains possible through a key or combination of attributes, the data is pseudonymized and privacy obligations continue to apply. True anonymization is irreversible, which usually requires aggregation or data loss that limits analytical value."
+  },
+  {
+    "id": 5057,
+    "domain": "Security Operations",
+    "question": "During which stage of the data lifecycle should classification ideally be determined?",
+    "options": [
+      "At archival, once the long-term value of the information has become clear",
+      "At creation, so handling rules apply through every later lifecycle stage",
+      "At destruction, in order to choose an appropriate sanitization method",
+      "At sharing, which is the point where data first leaves the organization"
+    ],
+    "answer": "B",
+    "explanation": "Classification set at the start travels with the data and governs every later decision, whereas classifying later leaves periods where the data was handled without the controls it needed. Destruction method and sharing restrictions are consequences of the classification rather than the point of deciding it."
+  },
+  {
+    "id": 5058,
+    "domain": "Security Operations",
+    "question": "What primarily drives how long an organization must retain a given category of records?",
+    "options": [
+      "The capacity of the storage platform and the cost per terabyte of data",
+      "The stated preference of the business unit that produced the records",
+      "The default retention setting configured within the backup software",
+      "Legal, regulatory and contractual obligations, balanced against exposure"
+    ],
+    "answer": "D",
+    "explanation": "Retention schedules are built from external obligations and business need, and holding data beyond that window increases breach exposure and discovery cost without benefit. Storage capacity, defaults and informal preferences are not defensible bases for a retention decision."
+  },
+  {
+    "id": 5059,
+    "domain": "Security Operations",
+    "question": "An organization must destroy magnetic tapes containing classified records so that no recovery is possible. Which method is appropriate?",
+    "options": [
+      "Degaussing followed by physical destruction, with documented verification",
+      "Overwriting the tapes three times with random data and returning them to the library",
+      "Cryptographic erasure by discarding the key used to encrypt the tapes",
+      "Removing the tape labels and placing them in general waste"
+    ],
+    "answer": "A",
+    "explanation": "For the highest sensitivity, purge and destroy methods are combined and evidenced, and degaussing works on magnetic media specifically. Overwriting leaves reusable media that may retain data in damaged areas, cryptographic erasure depends entirely on the encryption having been correctly applied throughout, and discarding intact media is not destruction at all."
+  },
+  {
+    "id": 5060,
+    "domain": "Security Operations",
+    "question": "Which pairing correctly separates the data owner's responsibilities from the data custodian's?",
+    "options": [
+      "The owner runs the backups and encryption; the custodian decides on access",
+      "The two roles carry identical duties and differ only in their job titles",
+      "The owner classifies and approves access; the custodian runs the controls",
+      "The owner manages the storage platform; the custodian audits the decisions"
+    ],
+    "answer": "C",
+    "explanation": "Accountability for the data, including classification and access decisions, rests with the business owner, while IT acts as custodian executing those decisions through technical controls. Conflating the two is how data ends up with no one answerable for who should see it."
+  },
+  {
+    "id": 5061,
+    "domain": "Security Operations",
+    "question": "What is the primary function of an acceptable use policy?",
+    "options": [
+      "To specify the technical configuration baseline for corporate workstations",
+      "To document the steps the help desk follows when provisioning accounts",
+      "To define permitted and prohibited use and support enforcement action",
+      "To list the regulations with which the organization must demonstrate compliance"
+    ],
+    "answer": "C",
+    "explanation": "An AUP sets expectations for user behavior, including personal use, prohibited activities, monitoring consent and consequences, which is what makes disciplinary action and monitoring defensible. Technical baselines, operational procedures and regulatory registers are separate documents serving different purposes."
+  },
+  {
+    "id": 5062,
+    "domain": "Security Operations",
+    "question": "A company allows personal phones to access corporate email. Which approach BEST balances data protection with employee privacy?",
+    "options": [
+      "Containerization that separates corporate data and allows selective wipe",
+      "Full device management with the right to erase the entire phone at any time",
+      "A signed undertaking that employees will not store company data on the device",
+      "A block preventing personal applications from running while on the network"
+    ],
+    "answer": "A",
+    "explanation": "BYOD creates a conflict between controlling company data and the employee's ownership of the device, which containerization resolves by scoping encryption, policy and wipe to corporate data only. Full-device wipe rights create legal and relations problems, unenforced agreements change nothing, and controlling personal apps exceeds what the organization can reasonably require."
+  },
+  {
+    "id": 5063,
+    "domain": "Security Operations",
+    "question": "What distinguishes a privacy policy from a security policy?",
+    "options": [
+      "Privacy applies to employee records while security applies to customer records",
+      "Privacy is a binding legal contract while security is an internal guideline",
+      "Privacy addresses encryption requirements while security addresses retention",
+      "Privacy governs handling of personal data; security protects all information"
+    ],
+    "answer": "D",
+    "explanation": "Privacy concerns the appropriate handling of personal data, including lawful basis, purpose limitation, minimization and individual rights, while security concerns protection of confidentiality, integrity and availability. The two overlap because security controls implement privacy commitments, but one cannot substitute for the other."
+  },
+  {
+    "id": 5064,
+    "domain": "Security Operations",
+    "question": "Which password policy BEST reflects current guidance?",
+    "options": [
+      "Require frequent rotation, mixed character classes and long history lists",
+      "Require length, screen breached passwords, change only on compromise",
+      "Require memorable hints to be stored so that users can self-recover access",
+      "Require short maximum lengths so credentials fit legacy system field sizes"
+    ],
+    "answer": "B",
+    "explanation": "Length and blocklist screening resist guessing far more effectively than composition rules, which push users toward predictable substitutions, and scheduled rotation encourages incremental variations. Hints weaken recovery, and short maximum lengths prevent passphrases and often indicate unsafe storage practices."
+  },
+  {
+    "id": 5065,
+    "domain": "Security Operations",
+    "question": "A severe outage requires an immediate configuration change outside the normal approval cycle. How should change management handle it?",
+    "options": [
+      "Use the emergency change path, then document and review it afterwards",
+      "Apply the change without any record, since emergencies are exempt",
+      "Wait for the next scheduled change advisory board before proceeding",
+      "Let the engineer approve their own change because of the urgency"
+    ],
+    "answer": "A",
+    "explanation": "Mature processes anticipate emergencies with a faster approval route and mandatory post-implementation review, so speed is possible without losing the record or the oversight. Undocumented changes create drift and complicate future troubleshooting, delay causes real harm, and self-approval removes the control entirely."
+  },
+  {
+    "id": 5066,
+    "domain": "Security Operations",
+    "question": "What is the relationship between configuration management and a secure baseline?",
+    "options": [
+      "Configuration management defines the baseline, which then enforces itself",
+      "The two are alternative terms for the same operational security activity",
+      "The baseline defines the approved state; configuration management holds it",
+      "The baseline covers new systems while configuration management covers old ones"
+    ],
+    "answer": "C",
+    "explanation": "A baseline is the documented target configuration, and configuration management is the discipline of building to it, detecting drift, and handling approved exceptions. Both apply throughout a system's life, not only at build time."
+  },
+  {
+    "id": 5067,
+    "domain": "Security Operations",
+    "question": "Which patch deployment approach BEST balances risk of exploitation against risk of outage?",
+    "options": [
+      "Deploy every patch across all systems as soon as the vendor releases it",
+      "Deploy in rings from test to pilot, with timeframes set by severity",
+      "Deploy patches quarterly in one window to keep disruption to a minimum",
+      "Deploy only the patches a scanner has confirmed on each individual host"
+    ],
+    "answer": "B",
+    "explanation": "Phased deployment catches breaking changes on a small population while still meeting remediation deadlines driven by severity and exposure. Immediate fleet-wide deployment risks mass outages, quarterly cycles leave critical flaws exposed for months, and scanner confirmation delays patching and misses what the scanner cannot see."
+  },
+  {
+    "id": 5068,
+    "domain": "Security Operations",
+    "question": "A newly built server runs a web server, file sharing and a database although it only needs to host one application. Which hardening principle applies?",
+    "options": [
+      "Least privilege: reduce the rights held by the accounts running the services",
+      "Defense in depth: place a host firewall in front of the running services",
+      "Separation of duties: assign each service to a different administrator",
+      "Least functionality: remove services and ports the system does not need"
+    ],
+    "answer": "D",
+    "explanation": "Every unnecessary service expands the attack surface and must be patched and monitored, so hardening begins by removing what is not needed. Reducing account rights and adding a firewall are valuable complementary measures, but they manage exposure that should not exist in the first place."
+  },
+  {
+    "id": 5069,
+    "domain": "Security Operations",
+    "question": "A network appliance is installed with its factory administrator credentials still in place. Why is this especially dangerous?",
+    "options": [
+      "Defaults stop the device from writing its audit logs in the correct format",
+      "Defaults cannot be changed once the device has been placed into production",
+      "Defaults disable the device's ability to accept future firmware updates",
+      "Defaults are publicly documented and automated attacks try them first"
+    ],
+    "answer": "D",
+    "explanation": "Vendor defaults appear in manuals and in the wordlists used by scanning botnets, so an exposed device is often compromised within minutes. Changing them is a basic, mandatory step in every hardening baseline and is unrelated to logging or update capability."
+  },
+  {
+    "id": 5070,
+    "domain": "Security Operations",
+    "question": "Why is a complete hardware and software inventory considered foundational to security operations?",
+    "options": [
+      "Inventories replace the need for vulnerability scanning on managed systems",
+      "Assets that are unknown cannot be patched, monitored, hardened or recovered",
+      "Inventories are required before any security policy can be formally approved",
+      "Inventories determine the encryption algorithms the organization may use"
+    ],
+    "answer": "B",
+    "explanation": "Every other control depends on knowing what exists: coverage gaps in patching, logging, backup and scanning almost always trace back to assets no one recorded. Discovery tooling and reconciliation exist precisely because unmanaged systems are where incidents begin."
+  },
+  {
+    "id": 5071,
+    "domain": "Security Operations",
+    "question": "How do security awareness, training and education differ?",
+    "options": [
+      "Awareness targets executives, training targets technical staff, education new hires",
+      "Awareness happens annually, training quarterly, and education every month",
+      "Awareness shapes recognition, training builds skills, education builds depth",
+      "Awareness is mandatory, while both training and education remain optional"
+    ],
+    "answer": "C",
+    "explanation": "The three differ in depth and purpose rather than audience or frequency: awareness keeps security visible and recognizable to everyone, training teaches people to perform defined tasks correctly, and education builds the underlying understanding behind the practices."
+  },
+  {
+    "id": 5072,
+    "domain": "Security Operations",
+    "question": "An employee under notice begins downloading large volumes of customer records outside business hours. What is the MOST appropriate immediate action?",
+    "options": [
+      "Follow the insider process, preserve evidence, and involve HR and legal",
+      "Disable the account at once and tell the employee's team of the suspicion",
+      "Keep watching silently for several more weeks to gather further evidence",
+      "Ask the line manager to have an informal word about the unusual activity"
+    ],
+    "answer": "A",
+    "explanation": "Insider cases carry employment law, privacy and evidentiary implications, so the response is coordinated rather than purely technical, and evidence must be preserved before any action tips off the individual. Acting alone, broadcasting suspicion, or letting exfiltration continue indefinitely all create additional risk."
+  },
+  {
+    "id": 5073,
+    "domain": "Security Operations",
+    "question": "Attackers compromise an industry association's website because they know employees of a target company visit it regularly. What is this technique?",
+    "options": [
+      "A pharming attack, redirecting DNS queries to an attacker-controlled host",
+      "A watering hole attack, compromising a site the intended victims already trust",
+      "A supply chain attack, inserting malicious code into a software update",
+      "A drive-by download, exploiting a browser through an advertisement network"
+    ],
+    "answer": "B",
+    "explanation": "A watering hole targets victims indirectly by poisoning a legitimate resource they habitually visit, which bypasses suspicion of unsolicited contact. Supply chain attacks target the software distribution path, and pharming manipulates name resolution rather than compromising a trusted site."
+  },
+  {
+    "id": 5074,
+    "domain": "Security Operations",
+    "question": "A caller offers free technical support to anyone who lets them remotely connect and fix a slow computer. Which social engineering technique is this?",
+    "options": [
+      "Baiting, leaving infected media where a victim will find it",
+      "Tailgating, following an authorized person through a controlled door",
+      "Whaling, targeting a senior executive with a tailored approach",
+      "Quid pro quo, offering a benefit in exchange for access or information"
+    ],
+    "answer": "D",
+    "explanation": "Quid pro quo trades something of apparent value for cooperation, whereas baiting relies on the victim's curiosity about an abandoned item. Tailgating is a physical entry technique and whaling describes the target's seniority rather than the inducement used."
+  },
+  {
+    "id": 5075,
+    "domain": "Security Operations",
+    "question": "Which measures BEST protect the integrity of audit logs against an attacker with administrative access to a host?",
+    "options": [
+      "Forward events off the host in real time to append-only, separate storage",
+      "Encrypt the local log files and tighten the file system permissions on them",
+      "Increase local retention so that older entries remain available to compare",
+      "Compress and archive the logs nightly into a folder on the same server"
+    ],
+    "answer": "A",
+    "explanation": "An administrator on the host can alter or delete anything stored there, regardless of permissions or encryption, so integrity depends on getting the records somewhere they cannot reach and preventing modification once written. Local retention and archives on the same machine remain within the attacker's control."
+  },
+  {
+    "id": 5076,
+    "domain": "Security Operations",
+    "question": "How does a SOAR platform extend what a SIEM provides?",
+    "options": [
+      "It retains log data for considerably longer periods than a SIEM can hold",
+      "It replaces the SIEM's correlation rules with signature-based detection",
+      "It orchestrates and automates response across tools, extending the SIEM",
+      "It performs vulnerability scanning so that detections can be validated"
+    ],
+    "answer": "C",
+    "explanation": "SOAR adds playbook-driven automation, case management and integration so that routine enrichment and containment steps happen consistently and quickly. It depends on detection sources such as the SIEM rather than replacing them, and it is not a scanning or storage product."
+  },
+  {
+    "id": 5077,
+    "domain": "Security Operations",
+    "question": "A security review discovers that several teams have signed up for unapproved cloud services and are storing company data in them. What is the MOST effective response?",
+    "options": [
+      "Block every cloud service at the firewall until teams submit formal requests",
+      "Discipline the teams involved in order to deter any further adoption",
+      "Discover and assess the services, provide an approved alternative, monitor",
+      "Accept the services as they stand, as the teams now depend upon them"
+    ],
+    "answer": "C",
+    "explanation": "Shadow IT normally signals an unmet business need, so blocking alone drives the activity further underground, while ignoring it leaves data outside governance. The sustainable approach combines visibility, a usable approved option, and controls on what remains unsanctioned."
+  },
+  {
+    "id": 5078,
+    "domain": "Security Operations",
+    "question": "A development team wants realistic data for testing. What is the BEST practice?",
+    "options": [
+      "Use masked, tokenized or synthetic data so production records stay out",
+      "Copy the production database into test, as test systems are internal only",
+      "Copy production data but apply a shorter retention period in that environment",
+      "Copy production data and limit access to developers who sign an agreement"
+    ],
+    "answer": "A",
+    "explanation": "Non-production environments typically have weaker controls, broader access and less monitoring, so production personal data there multiplies breach exposure and privacy obligations. Masking and synthetic generation preserve realistic structure without the sensitive values."
+  },
+  {
+    "id": 5079,
+    "domain": "Security Operations",
+    "question": "An organization will only execute software whose digital signature chains to a trusted publisher. What does this primarily establish?",
+    "options": [
+      "The code is free of vulnerabilities and contains no malicious functionality",
+      "The code has been reviewed and formally approved by the security team",
+      "The code will execute only on devices that the organization itself owns",
+      "The code came from the named publisher and has not been altered since"
+    ],
+    "answer": "D",
+    "explanation": "Code signing provides authenticity and integrity, which stops tampered or substituted binaries, but a trusted publisher can still ship flawed or, if compromised, malicious code. It is therefore one layer alongside allowlisting, vulnerability management and behavioral detection."
+  },
+  {
+    "id": 5080,
+    "domain": "Security Operations",
+    "question": "After a widely reported compromise of a software vendor's update mechanism, what should the organization prioritize?",
+    "options": [
+      "Remove all third-party software and build internal replacements instead",
+      "Find where the components are deployed, verify integrity, and monitor",
+      "Pause patching activity until the vendor publishes a full incident report",
+      "Switch to a different vendor without first assessing the installed base"
+    ],
+    "answer": "B",
+    "explanation": "Supply chain response begins with knowing your exposure, which requires an accurate software inventory and ideally a bill of materials, followed by integrity verification and targeted monitoring. Halting all patching increases risk from unrelated vulnerabilities, and switching vendors blindly does not address installed instances."
+  },
+  {
+    "id": 5081,
+    "domain": "Security Operations",
+    "question": "A cloud storage bucket holding customer documents is found to be publicly readable. Which control would MOST reliably prevent recurrence?",
+    "options": [
+      "Automated configuration monitoring that detects and corrects exposure",
+      "A documented procedure telling engineers to check permissions on release",
+      "A manual review of storage permissions each quarter by the cloud team",
+      "Encryption of the stored objects using keys managed by the provider"
+    ],
+    "answer": "A",
+    "explanation": "Misconfiguration is continuous and fast-moving, so detection must be automated and ideally preventive through policy guardrails. Procedures and periodic review depend on human consistency, and provider-managed encryption at rest does not stop an authorized public read request from returning decrypted content."
+  },
+  {
+    "id": 5082,
+    "domain": "Security Operations",
+    "question": "An API key is found committed in a source code repository. What is the correct response?",
+    "options": [
+      "Delete the file in the newest commit and treat the matter as resolved",
+      "Make the repository private so that the key is no longer publicly visible",
+      "Revoke and rotate the key, purge the history, and move it to a vault",
+      "Add the file to the ignore list so that it is not committed again later"
+    ],
+    "answer": "C",
+    "explanation": "Once a secret reaches a repository it must be treated as compromised, because history, forks, clones and caches persist beyond the current commit. Rotation is therefore the first step, followed by history removal and a durable fix that keeps secrets out of code entirely."
+  },
+  {
+    "id": 5083,
+    "domain": "Security Operations",
+    "question": "Which pair of metrics BEST indicates whether a detection and response capability is improving?",
+    "options": [
+      "The number of alerts generated and the number of log sources connected",
+      "Mean time to detect and mean time to respond, trended across incidents",
+      "The number of security tools deployed and the proportion of budget spent",
+      "The number of staff holding certifications and the training hours delivered"
+    ],
+    "answer": "B",
+    "explanation": "Detection and response speed directly determine how much damage an intrusion causes, which is why those are the outcome measures. Alert volume, tool counts, spending and training hours are activity or input measures that can rise without the organization becoming any faster at stopping attacks."
+  },
+  {
+    "id": 5084,
+    "domain": "Security Operations",
+    "question": "Under the shared responsibility model, who is responsible for patching the guest operating system of a virtual machine running in an IaaS environment?",
+    "options": [
+      "The provider, as the provider owns and operates the underlying hardware",
+      "Neither party, as instances are rebuilt automatically from current images",
+      "The provider for security fixes and the customer for feature updates",
+      "The customer, as the provider's duty ends at the hypervisor and hardware"
+    ],
+    "answer": "D",
+    "explanation": "In IaaS the customer manages everything from the operating system upward, including patching, configuration, access and data. The division shifts with the model: in PaaS the provider maintains the platform, and in SaaS the customer retains responsibility mainly for data, identities and configuration."
+  },
+  {
+    "id": 5085,
+    "domain": "Security Operations",
+    "question": "A managed phone containing corporate email is reported stolen. Which combination of pre-existing controls limits the impact MOST effectively?",
+    "options": [
+      "An asset tag carrying return instructions and a recorded serial number",
+      "A policy requiring employees to report any loss within twenty-four hours",
+      "An insurance policy covering the replacement cost of the mobile device",
+      "Encryption and lock enforcement, with remote wipe and token revocation"
+    ],
+    "answer": "D",
+    "explanation": "Encryption plus a lock protects data before anyone notices the loss, and remote wipe with session and token revocation closes the window afterwards. Tags, reporting deadlines and insurance address recovery and cost rather than the confidentiality of the data on the device."
+  },
+  {
+    "id": 5086,
+    "domain": "Security Operations",
+    "question": "A developer can write code, approve the merge, and deploy directly to production. Which control should be introduced?",
+    "options": [
+      "A requirement that the developer document each deployment afterwards",
+      "Separation of duties requiring independent review before deployment",
+      "Increased logging of every deployment made into the production estate",
+      "Mandatory security training for all members of the development team"
+    ],
+    "answer": "B",
+    "explanation": "A single person controlling the entire path from code to production can introduce unauthorized changes with no independent check, whether through error, pressure or malice. Logging and documentation are detective measures that record what already happened, and training does not remove the structural weakness."
+  },
+  {
+    "id": 5087,
+    "domain": "Security Operations",
+    "question": "Who should review the audit logs of privileged administrator activity?",
+    "options": [
+      "The administrators themselves, since they best understand the context",
+      "The service desk, since it already triages all operational ticket queues",
+      "An independent function that is not part of the team being reviewed",
+      "Nobody routinely, provided the logs are retained for later investigation"
+    ],
+    "answer": "C",
+    "explanation": "Independence is the point of the control: people reviewing their own activity cannot provide assurance against misuse. Administrators may support the review by explaining actions, but the accountability for examining it must sit elsewhere, and unreviewed logs provide no detection at all."
+  },
+  {
+    "id": 5088,
+    "domain": "Security Operations",
+    "question": "What is the primary operational value of maintaining incident response playbooks for common scenarios?",
+    "options": [
+      "Responders act consistently and quickly without improvising basic steps",
+      "Every incident is guaranteed to be resolved within the agreed service level",
+      "Responders no longer need to exercise any judgment during a live incident",
+      "Audit requirements are satisfied whether or not the documents are used"
+    ],
+    "answer": "A",
+    "explanation": "Playbooks encode decisions made calmly in advance so that triage, evidence collection, containment and notification happen reliably when attention is scarce. They set the floor rather than removing judgment, and an unused document provides no operational benefit however complete it looks."
+  },
+  {
+    "id": 5089,
+    "domain": "Security Operations",
+    "question": "What advantage does an authenticated (credentialed) vulnerability scan have over an unauthenticated one?",
+    "options": [
+      "It generates less network traffic because fewer probes need to be sent",
+      "It reads installed versions and settings directly, cutting false results",
+      "It can be run without approval because it never touches exposed services",
+      "It removes the need for a configuration baseline review on those systems"
+    ],
+    "answer": "B",
+    "explanation": "Logging in lets the scanner read actual package versions and settings instead of inferring them from banners, which greatly improves accuracy and coverage of local issues. Unauthenticated scans remain useful because they show what an outsider can see, so the two views are complementary."
+  },
+  {
+    "id": 5090,
+    "domain": "Security Operations",
+    "question": "Which statement correctly distinguishes a vulnerability assessment, a penetration test and an audit?",
+    "options": [
+      "Assessment exploits weaknesses, a test lists them, and an audit remediates them",
+      "All three are technical exercises differing only in their tooling and scope",
+      "An audit comes first, then a penetration test, and an assessment confirms fixes",
+      "Assessment finds weaknesses, a test proves impact, an audit checks conformance"
+    ],
+    "answer": "D",
+    "explanation": "The three answer different questions: what weaknesses exist, what an attacker could actually achieve, and whether the organization meets its stated or required controls. Audits may be performed by internal or external parties and are evidence-based rather than exploitation-based."
   }
 ]

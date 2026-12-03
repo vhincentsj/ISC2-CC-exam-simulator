@@ -2,573 +2,1431 @@
   {
     "id": 3001,
     "domain": "Access Controls Concepts",
-    "question": "Which access control model uses security labels (such as Confidential, Secret, Top Secret) and clearance levels enforced centrally by the system rather than individual file owners?",
+    "question": "A defense contractor's document system assigns every file a classification label and every user a clearance. The system, not the person who created the file, decides whether a read request succeeds. Which model is in use?",
     "options": [
       "Mandatory Access Control (MAC)",
       "Discretionary Access Control (DAC)",
       "Role-Based Access Control (RBAC)",
-      "Anonymous Access"
+      "Attribute-Based Access Control (ABAC)"
     ],
     "answer": "A",
-    "explanation": "MAC centrally enforces access based on classification labels and clearances, preventing file owners from arbitrarily changing access rules."
+    "explanation": "MAC enforces access centrally by comparing a subject's clearance to an object's label, and owners cannot override it. DAC leaves the decision to the owner, RBAC groups rights by job function, and ABAC evaluates arbitrary attributes through policy rules rather than a fixed classification lattice."
   },
   {
     "id": 3002,
     "domain": "Access Controls Concepts",
-    "question": "Which access control model lets a file or resource owner decide who can read, write, or share their own resources?",
+    "question": "On a departmental file server, whoever creates a folder can grant or revoke colleagues' access to it personally, with no approval workflow. Which model does this describe?",
     "options": [
-      "Discretionary Access Control (DAC)",
+      "Role-Based Access Control (RBAC)",
       "Mandatory Access Control (MAC)",
-      "Rule-Based Access Control",
-      "Zero Trust"
+      "Discretionary Access Control (DAC)",
+      "Rule-Based Access Control"
     ],
-    "answer": "A",
-    "explanation": "DAC gives resource owners discretion over access permissions for the objects they own."
+    "answer": "C",
+    "explanation": "DAC places the access decision with the data owner, which is flexible but prone to inconsistency and privilege sprawl. Rule-based control applies administrator-defined rules uniformly to all subjects, RBAC ties rights to job functions, and MAC removes owner discretion entirely."
   },
   {
     "id": 3003,
     "domain": "Access Controls Concepts",
-    "question": "Which access control model groups permissions by job function or role so users receive access based on their assigned role?",
+    "question": "An insurer wants to cut provisioning errors by attaching permissions to named job functions such as Claims Adjuster, then assigning staff to those functions. Which model BEST fits?",
     "options": [
-      "Role-Based Access Control (RBAC)",
       "Mandatory Access Control (MAC)",
-      "One-Time Password Access",
-      "Physical Keycard Only"
+      "Role-Based Access Control (RBAC)",
+      "Attribute-Based Access Control (ABAC)",
+      "Discretionary Access Control (DAC)"
     ],
-    "answer": "A",
-    "explanation": "RBAC ties permissions to roles (such as 'Billing Specialist' or ' Auditor'), simplifying provisioning and access reviews."
+    "answer": "B",
+    "explanation": "RBAC standardizes entitlements per job function, which makes provisioning repeatable and access reviews meaningful. ABAC could express the same outcome but evaluates attributes per request and is more complex to operate, DAC would leave each owner deciding separately, and MAC depends on classification labels the insurer has not defined."
   },
   {
     "id": 3004,
     "domain": "Access Controls Concepts",
-    "question": "Which access control model makes access decisions dynamically using multiple attributes such as user identity, department, device posture, location, and time?",
+    "question": "A policy engine permits access to a contract repository only when the requester is in Legal, is on a managed device, and is connecting during business hours from an approved country. Which model is this?",
     "options": [
-      "Attribute-Based Access Control (ABAC)",
-      "Static Password Only",
-      "Unauthenticated Guest",
-      "Manual Paper Log"
+      "Role-Based Access Control (RBAC)",
+      "Rule-Based Access Control",
+      "Mandatory Access Control (MAC)",
+      "Attribute-Based Access Control (ABAC)"
     ],
-    "answer": "A",
-    "explanation": "ABAC evaluates attributes across users, resources, and environment context to enforce fine-grained policies."
+    "answer": "D",
+    "explanation": "ABAC evaluates subject, resource and environmental attributes together at request time, which is what allows device state, time and location to influence the decision. RBAC alone can express the department but not the contextual conditions, rule-based control applies static rules without per-request context, and MAC relies on labels and clearances."
   },
   {
     "id": 3005,
     "domain": "Access Controls Concepts",
-    "question": "In identity and access management, what is the difference between 'authentication' and 'authorization'?",
+    "question": "A user signs in to a payroll portal successfully with a password and a push approval, then receives access denied when opening a colleague's salary record. Which statement is accurate?",
     "options": [
-      "Authentication verifies who you are; authorization determines what you are allowed to access or do",
-      "Authentication grants permissions; authorization types a password",
-      "They mean the exact same thing",
-      "Authorization only applies to physical locks"
+      "Authentication failed, so authorization was never evaluated",
+      "Identification succeeded but authentication failed at the second factor",
+      "Accounting blocked the request because the action was being logged",
+      "Authentication succeeded and authorization denied the specific action"
     ],
-    "answer": "A",
-    "explanation": "Authentication proves identity; authorization checks whether that authenticated identity has permission for a requested action or resource."
+    "answer": "D",
+    "explanation": "Proving identity and being permitted to perform an action are separate steps. The sign-in proves who the user is; the denial is an authorization decision about that specific resource. Accounting records activity and never blocks it."
   },
   {
     "id": 3006,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Single Sign-On (SSO)' primarily designed to provide?",
+    "question": "A company deploys single sign-on across 40 SaaS applications. Which statement BEST describes the security trade-off?",
     "options": [
-      "A single authentication session across multiple connected applications, reducing password fatigue and login prompts",
-      "A single shared password for all employees",
-      "Disabling multi-factor authentication everywhere",
-      "Storing plaintext passwords in email"
+      "It limits any compromised session to the single application being used",
+      "It reduces password reuse and fatigue, but concentrates risk in one identity",
+      "It removes the need for MFA, since users prove identity only once",
+      "It eliminates credential theft, because passwords are no longer transmitted"
     ],
-    "answer": "A",
-    "explanation": "SSO lets users authenticate once to access multiple authorized apps seamlessly, helping reduce weak password reuse and friction."
+    "answer": "B",
+    "explanation": "SSO improves user experience and reduces weak, reused passwords, but a stolen SSO credential or session token can unlock everything federated behind it. That concentration is precisely why strong, phishing-resistant MFA and session controls matter more under SSO, not less."
   },
   {
     "id": 3007,
     "domain": "Access Controls Concepts",
-    "question": "Why is phishing-resistant multi-factor authentication (such as FIDO2 / WebAuthn passkeys or hardware security keys) stronger than SMS one-time codes?",
+    "question": "An attacker runs a reverse-proxy phishing site that relays the victim's password and one-time code to the real service in real time. Which authentication method would MOST likely have defeated this?",
     "options": [
-      "Phishing-resistant MFA binds authentication to the legitimate origin/domain and resists interception or social engineering prompts",
-      "SMS codes are encrypted with quantum keys",
-      "Phishing-resistant MFA has no expiration",
-      "SMS codes never get delayed"
+      "A time-based code, because it is generated offline on the user's device",
+      "An SMS code, because it expires within a short window after being sent",
+      "FIDO2/WebAuthn, because the response is bound to the legitimate origin",
+      "Push approval, because the user must consciously accept each prompt"
     ],
-    "answer": "A",
-    "explanation": "Origin-bound cryptographic authenticators resist credential phishing and relay attacks better than SMS codes."
+    "answer": "C",
+    "explanation": "Adversary-in-the-middle phishing defeats any shared secret the user can be tricked into relaying, including TOTP, SMS and push. FIDO2 signs a challenge tied to the legitimate origin and the key never leaves the authenticator, so a proxy on a look-alike domain cannot obtain a usable response."
   },
   {
     "id": 3008,
     "domain": "Access Controls Concepts",
-    "question": "What is 'privilege creep' and how do periodic access reviews help address it?",
+    "question": "An auditor finds that long-tenured staff still hold permissions from three previous roles. Which combination addresses the underlying problem?",
     "options": [
-      "Accumulation of leftover permissions over time as roles change; periodic reviews remove unnecessary access",
-      "A type of network firewall",
-      "A method for compressing log files",
-      "A hardware cooling fan"
+      "Access recertification plus removal of prior rights at role change",
+      "Stronger password complexity and shorter expiry on those accounts",
+      "Single sign-on, so the accumulated rights sit behind one credential",
+      "Shorter session timeouts on the applications holding sensitive data"
     ],
     "answer": "A",
-    "explanation": "When users switch roles or projects, old permissions can linger; regular access reviews catch and revoke unneeded privileges."
+    "explanation": "This is privilege creep, caused by a mover process that adds entitlements without removing old ones. The fix is removing prior access at transfer and verifying residual access through regular attestation. Password and session settings do not touch what the account is authorized to do, and SSO changes authentication rather than entitlements."
   },
   {
     "id": 3009,
     "domain": "Access Controls Concepts",
-    "question": "What is an 'orphan account'?",
+    "question": "A review finds an enabled account that authenticates nightly, but its named owner left the company 14 months ago. What is the MOST accurate characterization?",
     "options": [
-      "An active user or service account whose owner has left the organization or no longer has a valid business sponsor",
-      "A newly created administrator account",
-      "A read-only guest session",
-      "An encrypted backup archive"
+      "A dormant account: the main consequence is unnecessary licensing cost",
+      "An orphaned account: no accountable owner, so its activity is unverifiable",
+      "A shared account: the main consequence is loss of individual attribution",
+      "A service account: correctly repurposed, since it clearly drives automation"
     ],
-    "answer": "A",
-    "explanation": "Orphaned accounts lack active ownership or oversight and pose a serious unauthorized access risk if left enabled."
+    "answer": "B",
+    "explanation": "An account whose owner or business sponsor no longer exists is orphaned, and the nightly activity makes it more dangerous rather than less because nobody can say whether it is legitimate automation or an attacker. The correct handling is to identify a sponsor and convert it to a managed service account, or disable it after impact analysis."
   },
   {
     "id": 3010,
     "domain": "Access Controls Concepts",
-    "question": "Why should administrative and privileged accounts be kept separate from standard day-to-day user accounts?",
+    "question": "Why does a hardening standard require administrators to hold a separate privileged account rather than elevating their everyday account?",
     "options": [
-      "So routine browsing or email activity runs with lower privilege, reducing risk if a standard session is compromised",
-      "To let users browse the web as root all day",
-      "To avoid logging admin actions",
-      "To share one admin login across everyone"
+      "It prevents malware from executing on the administrator's workstation",
+      "It removes the need to log privileged activity as a separate stream",
+      "It guarantees that administrators cannot misuse their elevated rights",
+      "It limits what is exposed when the everyday session is compromised"
     ],
-    "answer": "A",
-    "explanation": "Separating standard and privileged accounts limits exposure during everyday tasks like web browsing or reading email."
+    "answer": "D",
+    "explanation": "Browsing and email are the most common compromise paths, so keeping those activities in a low-privilege context means a successful lure yields a standard user token instead of domain rights. It does not stop malware from running, and it increases rather than removes the need for privileged activity logging."
   },
   {
     "id": 3011,
     "domain": "Access Controls Concepts",
-    "question": "What is 'Just-in-Time (JIT)' or time-bound privileged access? (Case #11)",
+    "question": "A privileged access platform grants an engineer administrator rights for 60 minutes against an approved change ticket, then removes them automatically. Which concept does this implement MOST directly?",
     "options": [
-      "Granting elevated privileges only when needed and for a limited duration rather than standing permanent admin access",
-      "Giving permanent root access to every employee",
-      "Never revoking temporary contractor accounts",
-      "Disabling MFA during admin tasks"
+      "Just-in-time access, which eliminates standing privilege",
+      "Separation of duties between the requester and the approver",
+      "Defense in depth across administrative tiers",
+      "Non-repudiation of the administrator's actions"
     ],
     "answer": "A",
-    "explanation": "Time-bound / JIT elevation reduces standing privilege so compromised credentials don't carry permanent admin rights."
+    "explanation": "Time-bound elevation tied to an approved need is just-in-time access, and its value is that the privileged entitlement does not exist for an attacker to steal outside the window. Separation of duties concerns who approves, defense in depth concerns layering, and non-repudiation comes from logging and attribution."
   },
   {
     "id": 3012,
     "domain": "Access Controls Concepts",
-    "question": "Why is 'accounting' important alongside identification, authentication, and authorization? (Case #12)",
+    "question": "Four administrators share one privileged credential, so log entries cannot be tied to a person. Which change MOST directly restores accountability?",
     "options": [
-      "It records who did what and when, supporting auditing, accountability, and incident investigation",
-      "It replaces passwords with usernames",
-      "It encrypts wireless signals",
-      "It schedules backups"
+      "Rotate the shared password automatically after every use",
+      "Increase log retention so historical activity is available longer",
+      "Issue individually named privileged accounts and log each session",
+      "Require multi-factor authentication on the shared credential"
     ],
-    "answer": "A",
-    "explanation": "Accounting creates an audit trail of actions taken after access is granted."
+    "answer": "C",
+    "explanation": "Accountability requires that each action map to one identifiable human, which a shared credential cannot provide no matter how strongly it is protected. MFA and rotation improve the security of the shared secret, and longer retention preserves records that still cannot name the actor."
   },
   {
     "id": 3013,
     "domain": "Access Controls Concepts",
-    "question": "What is a 'service account' and why does it require careful management? (Case #13)",
+    "question": "Which practice BEST reduces the risk posed by an application service account?",
     "options": [
-      "A non-human account used by an application or service; over-privileged or hardcoded service credentials can be abused if exposed",
-      "A personal email account for interns",
-      "A temporary visitor Wi-Fi pass",
-      "A printed badge"
+      "Enable interactive logon so administrators can troubleshoot as the account",
+      "Document its password in the runbook so the on-call team can retrieve it",
+      "Scope its permissions to the task and rotate its secret from a managed vault",
+      "Grant it administrative rights so scheduled jobs never fail unexpectedly"
     ],
-    "answer": "A",
-    "explanation": "Service accounts run automated workloads and must follow least privilege, secret protection, and rotation practices."
+    "answer": "C",
+    "explanation": "Non-human accounts are attractive because their credentials are often static, broadly privileged and embedded in scripts, so the controls that matter are least privilege, vaulted and rotated secrets, and blocking interactive use. Broad rights, interactive logon and runbook-documented passwords each make the account more useful to an attacker."
   },
   {
     "id": 3014,
     "domain": "Access Controls Concepts",
-    "question": "What does 'separation of duties' prevent in sensitive financial or IT workflows? (Case #14)",
+    "question": "A finance clerk can both create a new vendor record and approve payments to it. Which principle addresses this weakness?",
     "options": [
-      "One individual from controlling both initiation and approval of a critical action without independent oversight",
-      "Two people from working on the same project",
-      "Using strong passwords",
-      "Reviewing audit logs"
+      "Separation of duties, so one person cannot complete a fraud alone",
+      "Least privilege, so the clerk cannot view unrelated vendor records",
+      "Dual control, so two people must be present to perform the action",
+      "Job rotation, so the discrepancy surfaces when staff change roles"
     ],
     "answer": "A",
-    "explanation": "Separating initiation from approval reduces fraud and accidental error risk."
+    "explanation": "Splitting initiation from approval means fraud requires collusion, which is the defining purpose of separation of duties. Least privilege limits scope but would not by itself stop someone who legitimately needs both functions, dual control applies to a single simultaneous action, and job rotation is a detective measure that finds problems after the fact."
   },
   {
     "id": 3015,
     "domain": "Access Controls Concepts",
-    "question": "A new employee joins the finance department. Which process should ensure the employee receives only the access needed for the assigned job?",
+    "question": "A new analyst joins the finance team. Which provisioning approach BEST applies least privilege at scale?",
     "options": [
-      "Role-based access provisioning",
-      "Open registration",
-      "Shared administrator access",
-      "Unrestricted inheritance"
+      "Copy the permissions of an existing analyst on the team",
+      "Grant department-wide access and remove what proves unnecessary",
+      "Issue temporary administrative rights for the first 30 days",
+      "Assign the entitlements defined for the analyst role"
     ],
-    "answer": "A",
-    "explanation": "Role-based provisioning assigns permissions through an approved job role rather than ad hoc individual grants."
+    "answer": "D",
+    "explanation": "Role-based provisioning gives a defined, reviewable baseline. Cloning an existing user is the most common real-world shortcut and it silently propagates that person's accumulated privilege creep. Provisioning broadly and pruning later, or starting with administrative rights, both violate least privilege from day one."
   },
   {
     "id": 3016,
     "domain": "Access Controls Concepts",
-    "question": "An employee changes departments and no longer needs access to payroll records. What should happen?",
+    "question": "An employee transfers from payroll to procurement. What should the mover process do with the payroll entitlements?",
     "options": [
-      "Keep all prior permissions",
-      "Revoke the no-longer-required permissions",
-      "Create a shared account",
-      "Disable audit logging"
+      "Disable the account entirely and create a new one for procurement",
+      "Remove them as part of the transfer, leaving only procurement access",
+      "Retain them for 90 days in case the employee is asked to assist",
+      "Convert them to read-only so the employee can verify past work"
     ],
     "answer": "B",
-    "explanation": "Access should be updated promptly when job responsibilities change to prevent privilege creep."
+    "explanation": "Entitlements follow the current job, and a transfer is the natural point to remove what is no longer needed; retaining them, even read-only, is what produces privilege creep and undermines separation of duties between functions. Creating an entirely new account is unnecessary and breaks historical attribution."
   },
   {
     "id": 3017,
     "domain": "Access Controls Concepts",
-    "question": "A user proves identity with a password and a fingerprint. What makes this multi-factor authentication?",
+    "question": "Which pair of credentials constitutes genuine multi-factor authentication?",
     "options": [
-      "Two passwords are used",
-      "The password is entered twice",
-      "The factors come from different authentication categories",
-      "Two usernames are used"
+      "A password and a one-time code from a hardware token",
+      "A password and the answer to a security question",
+      "A fingerprint and a facial scan on the same enrolled device",
+      "A username and a passphrase of at least 16 characters"
     ],
-    "answer": "C",
-    "explanation": "A password is something the user knows and a fingerprint is something the user is."
+    "answer": "A",
+    "explanation": "Multi-factor means combining distinct categories: something you know, something you have, something you are. A password with a security question is two knowledge factors, a fingerprint with a face scan is two inherence factors, and a username is identification rather than a factor at all."
   },
   {
     "id": 3018,
     "domain": "Access Controls Concepts",
-    "question": "A web application requires a fresh authentication challenge when a user attempts a high-risk transaction from an unfamiliar device. What approach is this?",
+    "question": "A banking app requires an additional biometric check only when a transfer exceeds a threshold or originates from an unrecognized device. What is this called?",
     "options": [
-      "Step-up authentication",
-      "Password synchronization",
-      "Account provisioning",
-      "Directory replication"
+      "Continuous authentication, assessed throughout the session",
+      "Mutual authentication, with both parties verifying each other",
+      "Step-up authentication, triggered by transaction risk signals",
+      "Federated authentication, delegated to an external provider"
     ],
-    "answer": "A",
-    "explanation": "Step-up authentication requests additional proof when the risk or sensitivity of an action warrants stronger assurance."
+    "answer": "C",
+    "explanation": "Step-up authentication demands stronger proof only when risk signals warrant it, balancing friction against assurance. Continuous authentication re-evaluates identity throughout a session using behavioral signals, mutual authentication means both parties verify each other, and federation delegates authentication to another identity provider."
   },
   {
     "id": 3019,
     "domain": "Access Controls Concepts",
-    "question": "A user leaves a workstation unlocked in a shared office. Which control most directly reduces the chance that another person can use the active session?",
+    "question": "Clinicians repeatedly leave shared workstations unattended between patients. Which control MOST directly limits misuse of the live session?",
     "options": [
-      "Automatic session locking after inactivity",
-      "Longer password history",
-      "Single sign-on",
-      "A larger password character set"
+      "Account lockout after five consecutive failed logons",
+      "An inactivity timeout that locks the screen automatically",
+      "A shorter password expiration interval for clinical accounts",
+      "Single sign-on across the clinical applications"
     ],
-    "answer": "A",
-    "explanation": "Automatic session locking protects an authenticated session when the legitimate user is absent; reauthentication is required to resume access."
+    "answer": "B",
+    "explanation": "The exposure is an already-authenticated session, so the control must end that session's usability without user action. Password lifetime and lockout thresholds address credential guessing, and SSO actually widens what an unattended session reaches."
   },
   {
     "id": 3020,
     "domain": "Access Controls Concepts",
-    "question": "An employee leaves the company. Which identity lifecycle action should occur promptly?",
+    "question": "An employee is terminated at 4 p.m. after a dispute. Which action is MOST important immediately?",
     "options": [
-      "Retain accounts indefinitely",
-      "Disable the employee’s accounts and revoke active sessions and credentials",
-      "Transfer the password to a colleague",
-      "Convert the account to a shared account"
+      "Change the account password and leave it enabled for the manager's use",
+      "Archive the mailbox contents before making any change to the account",
+      "Remove all group memberships but keep the account enabled for audit",
+      "Disable the accounts and revoke sessions, tokens, VPN and badge access"
     ],
-    "answer": "B",
-    "explanation": "Prompt deprovisioning prevents former employees from retaining access."
+    "answer": "D",
+    "explanation": "Disabling an account does not necessarily end an already-issued session or OAuth token, and physical access often survives logical offboarding, so revocation must cover all of them. Leaving an enabled account under someone else's control destroys attribution, and archiving can proceed after access is cut."
   },
   {
     "id": 3021,
     "domain": "Access Controls Concepts",
-    "question": "A device certificate is used to establish the identity of a managed laptop before it connects to a corporate service. What is being authenticated?",
+    "question": "A laptop presents a certificate issued by the corporate CA before an 802.1X-protected network admits it. What is being authenticated?",
     "options": [
-      "A machine identity",
-      "A human user’s knowledge factor",
-      "A resource owner’s discretionary permission",
-      "A user’s job role"
+      "The user's knowledge factor",
+      "The user's assigned role",
+      "The network's identity to the laptop",
+      "The device (machine) identity"
     ],
-    "answer": "A",
-    "explanation": "A device certificate can authenticate a machine or device identity, allowing services to distinguish managed endpoints from unknown devices."
+    "answer": "D",
+    "explanation": "A device certificate asserts that the endpoint itself is a known, enrolled asset, which is independent of whoever later logs in. Role is an authorization attribute, and the network proving its own identity to the client would be the server-side half of mutual authentication."
   },
   {
     "id": 3022,
     "domain": "Access Controls Concepts",
-    "question": "A service account has interactive login enabled even though it only needs to run a scheduled task. What is the best response?",
+    "question": "A backup service account is a member of the domain administrators group and is used by three scheduled tasks. Which remediation reduces risk MOST without breaking the backups?",
     "options": [
-      "Share its password with operators",
-      "Grant domain administrator rights",
-      "Exclude it from monitoring",
-      "Disable interactive login and restrict the account to its required function"
+      "Keep the group membership in place but enforce a 90-day password rotation",
+      "Remove it from the administrators group and grant only the backup rights needed",
+      "Keep the group membership in place but require MFA at interactive logon",
+      "Delete the account and run the scheduled tasks under a personal admin login"
     ],
-    "answer": "D",
-    "explanation": "Limiting interactive use reduces opportunities for misuse and lateral movement."
+    "answer": "B",
+    "explanation": "The problem is excessive standing privilege, so the fix is scoping rights to the actual function. Rotation and interactive MFA leave full domain rights available to anything that steals the credential or abuses the running task, and moving automation onto a human's account destroys accountability and breaks when that person leaves."
   },
   {
     "id": 3023,
     "domain": "Access Controls Concepts",
-    "question": "A privileged access management system detects an administrator attempting to run an unapproved command on a production server. What should the system do?",
+    "question": "A privileged access gateway detects an administrator issuing a command outside the approved change window. Which response is consistent with policy enforcement?",
     "options": [
-      "Block or restrict the command according to the approved policy",
-      "Automatically grant broader privileges",
-      "Disable all audit logging",
-      "Convert the account to a guest account"
+      "Allow the command to run and raise a low-priority ticket for later review",
+      "Terminate the administrator's account and revoke all of their access",
+      "Block or require further approval for the command, and record the session",
+      "Elevate the session so that the command completes without any errors"
     ],
-    "answer": "A",
-    "explanation": "Privileged access controls should enforce approved command and session policies, preventing unauthorized administrative actions."
+    "answer": "C",
+    "explanation": "A policy enforcement point exists to stop unapproved actions at the moment they are attempted while preserving evidence. Logging it for later review defeats the purpose of inline enforcement, disabling the account is a disproportionate response to a possible mistake, and elevating the session inverts the control."
   },
   {
     "id": 3024,
     "domain": "Access Controls Concepts",
-    "question": "A manager reviews a list of each team member’s current permissions and confirms whether they remain necessary. What is this process?",
+    "question": "Each quarter, managers review their team's entitlements and formally attest to whether each remains necessary. What is this process called?",
     "options": [
-      "Authentication",
-      "Access recertification",
-      "Federation",
-      "Password synchronization"
+      "Access recertification, in which managers attest to each entitlement",
+      "Role mining, in which existing entitlements are analyzed for patterns",
+      "Identity proofing, in which a person's identity is verified at onboarding",
+      "Escalation testing, in which privilege paths are probed by assessors"
     ],
-    "answer": "B",
-    "explanation": "Periodic recertification validates that permissions remain appropriate for current duties."
+    "answer": "A",
+    "explanation": "Recertification is the periodic review in which an accountable manager or data owner confirms or revokes existing access. Role mining analyzes current entitlements to discover candidate roles, identity proofing verifies who a person is before credentials are issued, and escalation testing is a technical assessment activity."
   },
   {
     "id": 3025,
     "domain": "Access Controls Concepts",
-    "question": "An organization wants employees to use their corporate identity to access a trusted partner application. What capability supports this?",
+    "question": "Employees must sign in to a partner's SaaS application with their corporate identity, and the partner must never hold their passwords. Which capability supports this?",
     "options": [
-      "Local account cloning",
-      "Port forwarding",
-      "Identity federation",
-      "File compression"
+      "A shared service account dedicated to the partner application",
+      "Identity federation with a trusted identity provider",
+      "Password synchronization to the partner's user store",
+      "Directory replication to the partner's domain controllers"
     ],
-    "answer": "C",
-    "explanation": "Federation establishes trust between identity providers and service providers for cross-organization access."
+    "answer": "B",
+    "explanation": "Federation establishes a trust relationship in which the home identity provider authenticates the user and sends a signed assertion, so credentials never reach the partner. Synchronizing passwords or replicating the directory copies sensitive identity data outside the organization, and a shared account removes individual accountability."
   },
   {
     "id": 3026,
     "domain": "Access Controls Concepts",
-    "question": "A website redirects a user to an identity provider and receives a signed assertion about the authentication event. Which standard commonly supports this browser-based SSO pattern?",
+    "question": "A browser is redirected to the corporate identity provider and returns to a web application carrying a signed XML assertion describing the authentication event. Which standard is in use?",
     "options": [
-      "SNMP",
-      "FTP",
-      "ARP",
-      "SAML"
+      "OAuth 2.0",
+      "RADIUS",
+      "Kerberos",
+      "SAML 2.0"
     ],
     "answer": "D",
-    "explanation": "SAML exchanges authentication and authorization-related assertions between identity and service providers."
+    "explanation": "SAML is the XML-based standard for browser-driven federated single sign-on between an identity provider and a service provider. OAuth 2.0 issues tokens for delegated authorization rather than XML assertions, RADIUS centralizes network AAA, and Kerberos uses tickets from a KDC inside a realm rather than browser redirects."
   },
   {
     "id": 3027,
     "domain": "Access Controls Concepts",
-    "question": "A mobile application uses short-lived tokens to access an API after the user authenticates. Which protocol framework is commonly used for delegated authorization?",
+    "question": "A mobile app must call an API on the user's behalf without ever handling the user's password. Which framework provides this?",
     "options": [
-      "OAuth 2.0",
-      "SMTP",
-      "NTP",
-      "ICMP"
+      "OAuth 2.0, which issues scoped tokens for delegated authorization",
+      "SAML 2.0, which issues signed assertions for browser single sign-on",
+      "LDAP, which binds the application to the directory as the user",
+      "RADIUS, which relays the user's credentials to a central server"
     ],
     "answer": "A",
-    "explanation": "OAuth 2.0 enables delegated authorization using access tokens."
+    "explanation": "OAuth 2.0 was designed so a third-party client receives a limited-scope, time-bound token instead of the resource owner's credentials. An LDAP bind and RADIUS both involve passing the actual credential, and SAML addresses browser-based sign-on rather than API authorization for mobile clients."
   },
   {
     "id": 3028,
     "domain": "Access Controls Concepts",
-    "question": "An application needs to verify a user’s identity and obtain standardized identity claims. Which layer is commonly built on OAuth 2.0 for this purpose?",
+    "question": "An application already uses OAuth 2.0 for API authorization but now needs to verify who the user is and receive standard identity claims such as name and email. Which addition provides this?",
     "options": [
-      "IPsec",
-      "OpenID Connect (OIDC)",
-      "Kerberos delegation",
-      "RADIUS accounting"
+      "Kerberos constrained delegation",
+      "RADIUS accounting records",
+      "OpenID Connect, an identity layer built on OAuth 2.0",
+      "SCIM, a standard for provisioning user accounts"
     ],
-    "answer": "B",
-    "explanation": "OIDC adds an identity layer and ID tokens on top of OAuth 2.0."
+    "answer": "C",
+    "explanation": "OAuth 2.0 answers what a client may do, not who the user is; OIDC adds an ID token containing verified identity claims. SCIM automates account provisioning between systems, Kerberos delegation lets a service act for a user inside a realm, and RADIUS accounting records session usage."
   },
   {
     "id": 3029,
     "domain": "Access Controls Concepts",
-    "question": "A user enters a password into a fake login page controlled by an attacker. Which control most directly reduces the risk of credential theft through this method?",
+    "question": "Logs show a few common passwords being tried against thousands of different accounts. Which control MOST directly addresses this technique?",
     "options": [
-      "Longer account usernames",
-      "Password hints",
-      "Phishing-resistant authentication such as FIDO2/WebAuthn",
-      "More frequent password expiration alone"
+      "Account lockout triggered after three failed attempts on each account",
+      "Reducing the password expiration period from 90 days to 30 days",
+      "Blocking known-breached and common passwords, combined with MFA",
+      "Enforcing a password history of the 24 most recently used values"
     ],
     "answer": "C",
-    "explanation": "Origin-bound public-key authentication is resistant to credential replay on lookalike sites."
+    "explanation": "This is password spraying, which is designed to stay below per-account lockout thresholds by spreading few attempts across many accounts, so lockout is a weak defense and can even be weaponized for denial of service. Preventing weak and breached passwords removes the guessable targets, and MFA stops a correct guess from being sufficient."
   },
   {
     "id": 3030,
     "domain": "Access Controls Concepts",
-    "question": "An administrator needs to access a production server. Which control best limits the risk of direct exposure of administrative interfaces?",
+    "question": "A database administration console is currently reachable from any internal workstation. Which change BEST limits exposure?",
     "options": [
-      "Expose remote administration to the internet",
-      "Use a shared root password",
-      "Allow access from any device",
-      "Require access through a monitored privileged access management gateway"
+      "Require administration through a monitored bastion host with MFA",
+      "Restrict console access to the administrators' own corporate laptops",
+      "Move the console to a non-standard port known only to the DBA team",
+      "Require a much longer password on the database administrator account"
     ],
-    "answer": "D",
-    "explanation": "A controlled gateway centralizes authentication, authorization, session monitoring, and access policy."
+    "answer": "A",
+    "explanation": "Funneling administration through a hardened, monitored choke point reduces the attack surface to one controlled path and produces an audit trail. Changing the port is obscurity, a longer password does not restrict who can reach the interface, and general-purpose laptops are exactly the endpoints most likely to be compromised by email or web activity."
   },
   {
     "id": 3031,
     "domain": "Access Controls Concepts",
-    "question": "A user’s access is automatically removed when a temporary project assignment ends. Which identity lifecycle process is being performed?",
+    "question": "Contractor accounts are frequently left active after engagements end. Which change MOST improves offboarding reliability?",
     "options": [
-      "Deprovisioning or access revocation",
-      "Federation",
-      "Authentication",
-      "Credential enrollment"
+      "Ask contractors to notify the service desk on their final working day",
+      "Run a manual review of all active contractor accounts every quarter",
+      "Apply a shorter password expiration policy to contractor accounts",
+      "Provision from an authoritative source requiring an end date per contract"
     ],
-    "answer": "A",
-    "explanation": "Deprovisioning removes access when it is no longer required, reducing the risk of stale or excessive permissions."
+    "answer": "D",
+    "explanation": "Automatic expiry tied to an authoritative record removes dependence on anyone remembering, which is the actual failure mode. Self-reporting relies on a departing person, quarterly review leaves long exposure windows, and password expiry does not disable access at all."
   },
   {
     "id": 3032,
     "domain": "Access Controls Concepts",
-    "question": "A user is allowed to view a document but not change it. Which permission is being granted?",
+    "question": "A user can open and print a report but cannot change it or alter who else may view it. Which rights does the user hold?",
     "options": [
-      "Full control",
-      "Read-only access",
-      "Ownership transfer",
-      "Administrative delegation"
+      "Ownership, with write inherited from the parent folder",
+      "Read and execute, without write or permission-change rights",
+      "Modify, excluding delete and take-ownership",
+      "Full control, limited by a deny entry on delete"
     ],
     "answer": "B",
-    "explanation": "Read-only permissions allow viewing while withholding modification rights."
+    "explanation": "The ability to change permissions is a distinct right usually bundled with full control or ownership, and its absence is what prevents the user from re-sharing the file. Modify and full control both include write access, which the scenario rules out."
   },
   {
     "id": 3033,
     "domain": "Access Controls Concepts",
-    "question": "A user is granted read-only access to a shared project folder but cannot create, modify, or delete files. Which permission is being limited?",
+    "question": "A user belongs to one group granted Read on a share and another group carrying an explicit Deny on the same share. How do most systems resolve this, and why?",
     "options": [
-      "Write access",
-      "Authentication",
-      "Identification",
-      "Session establishment"
+      "Access is denied, because an explicit deny takes precedence over an allow",
+      "Access is granted, because the most permissive matching entry wins",
+      "Access is denied only if the deny entry was created more recently",
+      "Access is granted but flagged to an administrator as a policy conflict"
     ],
     "answer": "A",
-    "explanation": "Read-only access allows viewing while withholding write permissions that would permit changes to the files."
+    "explanation": "Explicit deny normally overrides allow so that a prohibition cannot be defeated by adding the user to another group, and anything not explicitly permitted falls under implicit deny. Timestamps and permissiveness do not drive the evaluation, and systems do not silently grant conflicted access."
   },
   {
     "id": 3034,
     "domain": "Access Controls Concepts",
-    "question": "An application grants a user access only after a supervisor approves a specific request, and the approval is recorded for audit. Which control is being emphasized?",
+    "question": "Access to a regulated data set requires approval by the data owner, and the approval record is retained for audit. What does the data owner's approval represent?",
     "options": [
-      "Formal access authorization",
-      "Single sign-on",
-      "Password synchronization",
-      "Account federation"
+      "Accounting for the requester's subsequent activity",
+      "Delegation of custodianship to the requester",
+      "Authorization granted by the accountable asset owner",
+      "Authentication of the requester's claimed identity"
     ],
-    "answer": "A",
-    "explanation": "Formal authorization ensures access is approved by an accountable party before it is granted and leaves an auditable record."
+    "answer": "C",
+    "explanation": "Deciding who may access an asset is an authorization decision, and accountability for it rests with the data owner rather than with IT, which acts as custodian. Authentication is identity verification at sign-in and accounting is the later record of what was done."
   },
   {
     "id": 3035,
     "domain": "Access Controls Concepts",
-    "question": "A help-desk technician may reset user passwords but cannot approve their own privileged access request. Which control is demonstrated?",
+    "question": "A help-desk technician can reset passwords but cannot approve their own request for privileged access. Which principle is being enforced by that restriction?",
     "options": [
-      "An approval workflow with independent authorization",
-      "Single sign-on",
-      "Password aging",
-      "Federated identity"
+      "Mandatory vacation for help-desk personnel",
+      "Separation of duties between requester and approver",
+      "Least privilege applied to the password reset function",
+      "Dual control over the privileged access tool"
     ],
-    "answer": "A",
-    "explanation": "Independent approval prevents a requester from authorizing their own elevated access and creates accountability for privileged access decisions."
+    "answer": "B",
+    "explanation": "Preventing one person from both requesting and approving their own elevation splits a sensitive workflow across two parties, which is separation of duties. Least privilege describes the scope of rights held rather than who approves them, and dual control requires two people to act together on a single operation."
   },
   {
     "id": 3036,
     "domain": "Access Controls Concepts",
-    "question": "An organization maintains an emergency administrator account for use only when normal identity services are unavailable. Which safeguard is most important?",
+    "question": "Which set of safeguards is MOST appropriate for a break-glass administrator account?",
     "options": [
-      "Restrict, monitor, and periodically test its emergency use",
-      "Share its password with all employees",
-      "Exclude its activity from audit logs",
-      "Use it for routine daily administration"
+      "Shared with the on-call team so it is always available in an outage",
+      "Used for routine weekly tasks so staff stay familiar with the process",
+      "Excluded from logging so that attackers cannot see when it is used",
+      "Sealed in a vault, alerted in real time on use, and rotated afterwards"
     ],
-    "answer": "A",
-    "explanation": "Emergency or break-glass accounts should be tightly controlled, monitored, securely stored, and periodically tested while remaining unused for routine work."
+    "answer": "D",
+    "explanation": "Emergency accounts must work when normal identity services fail, so they bypass usual controls; the compensating measures are strict custody, immediate detection of use, rotation afterwards, and periodic tested validation. Routine use normalizes the account, broad sharing destroys custody, and excluding it from logging removes the only detection available."
   },
   {
     "id": 3037,
     "domain": "Access Controls Concepts",
-    "question": "A user repeatedly fails login attempts and the account is temporarily locked. What is the primary security purpose?",
+    "question": "What is the primary purpose of an account lockout threshold, and what is its main drawback?",
     "options": [
-      "Encrypt stored files",
-      "Provide non-repudiation",
-      "Slow or prevent password-guessing attempts",
-      "Improve network throughput"
+      "It prevents offline cracking of stolen hashes, but requires a password manager",
+      "It encrypts stored credentials, but increases authentication latency",
+      "It provides non-repudiation of failed logons, but fills the audit log",
+      "It slows online password guessing, but can be abused to lock out legitimate users"
     ],
-    "answer": "C",
-    "explanation": "Rate limiting or lockout can make repeated guessing more difficult, though it must be balanced against denial-of-service risks."
+    "answer": "D",
+    "explanation": "Lockout only affects attempts made through the live authentication service, so it does nothing about an attacker cracking a stolen hash database offline, and a deliberate attacker can trigger lockouts as a denial-of-service. Modern guidance favors throttling, breached-password blocking and MFA over aggressive lockout thresholds."
   },
   {
     "id": 3038,
     "domain": "Access Controls Concepts",
-    "question": "A system checks whether a user is permitted to open a particular payroll record after the user has successfully signed in. Which AAA function is occurring?",
+    "question": "Which sequence correctly orders the AAA steps when a user opens a payroll record?",
     "options": [
-      "Authorization",
-      "Identification",
-      "Authentication",
-      "Accounting"
+      "Authorization, then authentication, then identification, then accounting",
+      "Identification, then authentication, then authorization, then accounting",
+      "Authentication, then identification, then accounting, then authorization",
+      "Identification, then authorization, then authentication, then accounting"
     ],
-    "answer": "A",
-    "explanation": "Authorization determines what an authenticated identity is allowed to access or do."
+    "answer": "B",
+    "explanation": "The user first claims an identity, then proves it, then the system decides whether that proven identity may perform the requested action, and the activity is recorded for accountability. Authorization cannot precede authentication because there is no verified subject to evaluate."
   },
   {
     "id": 3039,
     "domain": "Access Controls Concepts",
-    "question": "A user enters a username to claim an identity before proving it with a password. What is the username step called?",
+    "question": "Before issuing credentials to a newly hired remote employee, the company verifies a government-issued ID during a live video session. What is this step?",
     "options": [
-      "Identification",
-      "Authorization",
-      "Accounting",
-      "Federation"
+      "Authorization of the employee's role entitlements",
+      "Federation with an external identity provider",
+      "Identity proofing during enrollment",
+      "Authentication of the first logon attempt"
     ],
-    "answer": "A",
-    "explanation": "Identification is the assertion of an identity; authentication verifies the claim."
+    "answer": "C",
+    "explanation": "Identity proofing establishes that a real, verified person is behind an identity before any credential is bound to it, which determines how much the later authentication is actually worth. Authentication, authorization and federation all operate after an identity exists."
   },
   {
     "id": 3040,
     "domain": "Access Controls Concepts",
-    "question": "A security team finds an active session belonging to an account that has just been disabled. What should it do?",
+    "question": "An account was disabled an hour ago, yet monitoring shows it still reaching a cloud application. What is the MOST likely explanation?",
     "options": [
-      "Wait for the session to expire next month",
-      "Revoke the session or associated tokens",
-      "Rename the account",
-      "Remove the audit trail"
+      "A previously issued access or refresh token remains valid and was not revoked",
+      "The disable action does not apply until the user's password is also changed",
+      "Directory replication automatically re-enabled the account",
+      "The monitoring platform is replaying cached events from before the change"
     ],
-    "answer": "B",
-    "explanation": "Disabling an account should be accompanied by terminating existing sessions and credentials where supported."
+    "answer": "A",
+    "explanation": "Federated and OAuth-based applications accept bearer tokens until they expire or are explicitly revoked, so disabling the directory account stops new sign-ins without ending existing sessions. Complete offboarding therefore includes token and session revocation at the identity provider and the application."
   },
   {
     "id": 3041,
     "domain": "Access Controls Concepts",
-    "question": "An organization allows contractors to access a portal only from managed devices that meet security requirements. Which type of condition is being evaluated?",
+    "question": "Contractors may reach a portal only from devices with disk encryption enabled and current endpoint protection. Which attribute class is being evaluated?",
     "options": [
-      "Data classification only",
-      "User job title only",
-      "Device posture",
-      "File ownership"
+      "Resource sensitivity, meaning the classification of the data requested",
+      "Device posture, meaning the security health of the connecting endpoint",
+      "Role entitlement, meaning the rights attached to the contractor's job",
+      "Network location, meaning the place the session originates from"
     ],
-    "answer": "C",
-    "explanation": "Device posture can include patch level, encryption, endpoint protection, and management status."
+    "answer": "B",
+    "explanation": "Encryption status and endpoint protection are properties of the device's security state, which zero trust architectures evaluate alongside user identity on every request. Resource classification, role and location are separate attribute classes that may also feed the same policy decision."
   },
   {
     "id": 3042,
     "domain": "Access Controls Concepts",
-    "question": "A system grants a user temporary access to a sensitive file for a defined project and automatically removes it afterward. What control is this?",
+    "question": "An organization wants a metric that reflects real progress in reducing privileged access risk. Which measure is MOST meaningful?",
     "options": [
-      "Permanent privilege assignment",
-      "Anonymous access",
-      "Password escrow",
-      "Time-bound access"
+      "The number of password resets completed each month",
+      "The average length of administrator passwords",
+      "The percentage of privileged users enrolled in single sign-on",
+      "The number of identities holding standing privileged access"
     ],
     "answer": "D",
-    "explanation": "Time-bound permissions expire automatically, reducing lingering access."
+    "explanation": "Standing privilege is the attack surface: any permanently elevated identity can be stolen at any time, so shrinking that population is the outcome that matters. Reset volume measures help-desk workload, password length is a weak proxy, and SSO enrollment describes authentication convenience rather than privilege exposure."
   },
   {
     "id": 3043,
     "domain": "Access Controls Concepts",
-    "question": "An employee shares their password with a teammate to avoid delays. What is the key security problem?",
+    "question": "Two nurses share one clinical application login to save time. Beyond the policy violation, what is the MOST significant consequence?",
     "options": [
-      "Actions can no longer be reliably attributed to the individual user",
-      "Passwords become encrypted",
-      "Authorization becomes role-based",
-      "Availability automatically improves"
+      "Record access can no longer be attributed to an individual",
+      "The password becomes substantially easier to brute-force",
+      "The application can no longer enforce its authorization rules",
+      "Session timeouts no longer apply to the shared account"
     ],
     "answer": "A",
-    "explanation": "Shared credentials undermine accountability and make it difficult to determine who performed an action."
+    "explanation": "Attribution underpins accountability, audit and regulatory obligations around patient record access, and a shared credential destroys it permanently. The password's strength, the authorization model and session handling are unchanged by how many people know the credential."
   },
   {
     "id": 3044,
     "domain": "Access Controls Concepts",
-    "question": "A privileged access system records administrator keystrokes and commands during a sensitive session. What is the primary benefit?",
+    "question": "A privileged access solution records the keystrokes and screen content of administrative sessions. What is the primary value, and what must also be managed?",
     "options": [
-      "Automatic data classification",
-      "Privileged session accountability and investigation",
-      "Elimination of all insider risk",
-      "Replacement of access approval"
+      "Prevention of all insider misuse; the recordings need no special handling",
+      "Replacement of change approval; the recordings become the approval record",
+      "Attributable evidence of admin activity; the recordings hold sensitive data",
+      "Automatic data classification; the recordings should be open to auditors"
+    ],
+    "answer": "C",
+    "explanation": "Session recording supports investigation and deters misuse, but the recordings can capture credentials, personal data and system internals, so they need access control, retention limits and integrity protection of their own. Recording detects and deters rather than prevents, and it does not substitute for change management."
+  },
+  {
+    "id": 3045,
+    "domain": "Access Controls Concepts",
+    "question": "In a Kerberos environment, what does a client obtain from the Key Distribution Center before it can request access to a specific service?",
+    "options": [
+      "A session cookie, which each service validates against the directory",
+      "A signed SAML assertion naming the service the client wishes to reach",
+      "A ticket-granting ticket, exchanged later for individual service tickets",
+      "The service's private key, used to encrypt the subsequent request"
+    ],
+    "answer": "C",
+    "explanation": "Kerberos authenticates the user once to the KDC, which issues a TGT; the client presents that TGT to obtain individual service tickets without resending the password. Private keys are never distributed, SAML assertions belong to web federation, and cookies are an application-layer session mechanism."
+  },
+  {
+    "id": 3046,
+    "domain": "Access Controls Concepts",
+    "question": "An administrator describes LDAP as the company's authentication protocol. What is the more accurate statement?",
+    "options": [
+      "A directory access protocol; authentication happens through a bind operation",
+      "An encryption protocol; it protects directory credentials in transit by default",
+      "A federation protocol; it issues assertions to external service providers",
+      "An authorization protocol; it evaluates policy before access is granted"
+    ],
+    "answer": "A",
+    "explanation": "LDAP defines how clients query and modify a directory of users, groups and attributes; the bind operation can verify a credential, but the protocol itself is not an authentication framework and is unencrypted unless wrapped in TLS. Federation and policy evaluation are handled by other standards."
+  },
+  {
+    "id": 3047,
+    "domain": "Access Controls Concepts",
+    "question": "Which statement correctly contrasts RADIUS and TACACS+ for device administration?",
+    "options": [
+      "RADIUS separates the AAA functions; TACACS+ combines them in one step",
+      "Both encrypt the full payload, but only RADIUS authorizes per command",
+      "Both are limited to wireless access and cannot manage network devices",
+      "TACACS+ separates the AAA functions and encrypts the whole payload"
+    ],
+    "answer": "D",
+    "explanation": "TACACS+ was designed for administrative access, which is why it can authorize individual commands and protects the whole packet. RADIUS is widely used for network access such as 802.1X and VPN, couples authentication with authorization, and protects only the password field."
+  },
+  {
+    "id": 3048,
+    "domain": "Access Controls Concepts",
+    "question": "A company replaces 90-day password rotation with longer passphrases, screening against breached password lists, and MFA. Which rationale BEST supports the change?",
+    "options": [
+      "Passphrases are mathematically impossible to crack regardless of their content",
+      "Forced rotation breeds predictable patterns; length and screening resist guessing",
+      "Breach screening makes multi-factor authentication unnecessary for most users",
+      "Rotation benefits only service accounts and never applies to human users"
     ],
     "answer": "B",
-    "explanation": "Session recording provides an audit trail of high-risk administrative activity."
+    "explanation": "Current guidance is that frequent mandatory changes push users toward incremental, predictable variations, so rotation is better triggered by evidence of compromise. Length and blocklists raise the cost of guessing, but no password is uncrackable and MFA remains essential because credentials still leak."
+  },
+  {
+    "id": 3049,
+    "domain": "Access Controls Concepts",
+    "question": "Which description correctly distinguishes credential stuffing from brute forcing?",
+    "options": [
+      "Stuffing replays real pairs leaked elsewhere; brute force tries many guesses",
+      "Stuffing tries many passwords on one account; brute force tries one on many",
+      "Stuffing attacks stolen hashes offline; brute force attacks live login pages",
+      "Stuffing applies only to API keys, while brute force applies to passwords"
+    ],
+    "answer": "A",
+    "explanation": "Stuffing exploits password reuse by replaying real combinations harvested elsewhere, which is why it succeeds at low attempt rates and is countered by MFA and breached-credential screening. Brute force relies on volume of guesses, and trying one common password across many accounts is specifically password spraying."
+  },
+  {
+    "id": 3050,
+    "domain": "Access Controls Concepts",
+    "question": "A biometric system is tuned to reduce its false acceptance rate for a high-security vault door. What is the expected consequence?",
+    "options": [
+      "Enrollment time decreases because fewer samples are required",
+      "The system becomes immune to presentation attacks such as spoofed fingerprints",
+      "The false rejection rate rises, so more authorized users are turned away",
+      "The crossover error rate falls, improving both error types at once"
+    ],
+    "answer": "C",
+    "explanation": "Tightening the matching threshold trades convenience for security: fewer impostors are accepted and more legitimate users are rejected. The crossover error rate is a fixed characteristic used to compare systems, not something tuning improves, and liveness detection is a separate capability."
+  },
+  {
+    "id": 3051,
+    "domain": "Access Controls Concepts",
+    "question": "A system accepts a user's identity based on the pattern and rhythm of their typing. Which authentication factor category is this?",
+    "options": [
+      "Somewhere you are, because it depends on the workstation",
+      "Something you do, a behavioral characteristic",
+      "Something you are, a physiological characteristic",
+      "Something you have, because it depends on the keyboard"
+    ],
+    "answer": "B",
+    "explanation": "Keystroke dynamics, gait and signature pressure are behavioral traits, often grouped as something you do, as opposed to physiological traits such as fingerprints and iris patterns. Location is a separate contextual factor and the keyboard is not a possessed authenticator."
+  },
+  {
+    "id": 3052,
+    "domain": "Access Controls Concepts",
+    "question": "A bank still uses security questions such as mother's maiden name for account recovery. What is the central weakness?",
+    "options": [
+      "The answers are stored in plaintext by every implementation of the mechanism",
+      "The mechanism counts as a possession factor and therefore cannot be combined with a password",
+      "The answers expire too quickly, forcing users to re-enroll frequently",
+      "The answers are often discoverable or guessable and cannot be changed once exposed"
+    ],
+    "answer": "D",
+    "explanation": "Knowledge-based answers are drawn from facts that appear in public records and social media, and unlike a password a person cannot change their mother's maiden name after a leak. Storage practices vary and the mechanism is a knowledge factor, which is why pairing it with a password adds little assurance."
+  },
+  {
+    "id": 3053,
+    "domain": "Access Controls Concepts",
+    "question": "An employee holds the clearance required for a classified project but is denied access to one of its compartments. Which principle explains the denial?",
+    "options": [
+      "Least privilege, limiting how long any granted access may be retained",
+      "Separation of duties, preventing one person holding conflicting roles",
+      "Defense in depth, requiring several approvals for sensitive material",
+      "Need to know, limiting access to the information the duties require"
+    ],
+    "answer": "D",
+    "explanation": "In label-based systems clearance establishes the maximum sensitivity a subject may reach, but access additionally requires a legitimate job-related need for that particular information. Least privilege is the broader principle of minimum necessary rights, and the other options address workflow design and layering."
+  },
+  {
+    "id": 3054,
+    "domain": "Access Controls Concepts",
+    "question": "A firewall rule base ends with a rule denying anything not previously matched. Which access control concept does this reflect?",
+    "options": [
+      "Least privilege, which limits each rule to a single destination port",
+      "Implicit deny, where anything not explicitly permitted is refused",
+      "Fail-open, where the device passes traffic when rules are exhausted",
+      "Discretionary control, where owners decide what is allowed"
+    ],
+    "answer": "B",
+    "explanation": "Default-deny means the absence of an allow decision is itself a decision to refuse, which bounds risk when rules are incomplete. Fail-open is the opposite behavior, usually chosen only for safety reasons, and ownership and rule granularity are different concerns."
+  },
+  {
+    "id": 3055,
+    "domain": "Access Controls Concepts",
+    "question": "A manufacturing system permits operator logins only between 06:00 and 18:00 on weekdays, regardless of who the operator is. Which model does this restriction illustrate?",
+    "options": [
+      "Discretionary access control, based on the resource owner's preference",
+      "Mandatory access control, based on labels and clearances",
+      "Rule-based access control, applying a uniform condition to all subjects",
+      "Role-based access control, deriving rights from job function"
+    ],
+    "answer": "C",
+    "explanation": "Rule-based control applies administrator-defined conditions such as time, source address or protocol identically to everyone, independent of individual identity or role. RBAC varies by job function, DAC varies by owner decision, and MAC depends on classification."
+  },
+  {
+    "id": 3056,
+    "domain": "Access Controls Concepts",
+    "question": "Which statement BEST captures the core assumption of a zero trust architecture?",
+    "options": [
+      "No trust comes from network location; every request is verified in context",
+      "Internal traffic is trusted once a user has passed the perimeter firewall",
+      "Trust is established once at login and lasts for the whole user session",
+      "Trust follows device ownership, so corporate-imaged laptops are trusted"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust replaces the idea of a trusted interior with per-request verification of identity, device state and context, and assumes breach rather than assuming the internal network is clean. Location, one-time login and corporate ownership are all signals that may feed the decision, but none of them establishes standing trust."
+  },
+  {
+    "id": 3057,
+    "domain": "Access Controls Concepts",
+    "question": "An organization issues administrators dedicated hardened workstations that cannot browse the internet or read email, used only for managing servers. What is the primary benefit?",
+    "options": [
+      "Privileged sessions no longer need to be logged or recorded",
+      "Administrative credentials are never exposed on a device used for high-risk activities",
+      "Administrators no longer require multi-factor authentication for privileged tasks",
+      "Server patching can be deferred because management traffic is isolated"
+    ],
+    "answer": "B",
+    "explanation": "A privileged access workstation removes the overlap between where credentials are used and where phishing, malicious documents and drive-by downloads occur, which is how most privilege theft begins. It complements rather than replaces MFA, logging and patching."
+  },
+  {
+    "id": 3058,
+    "domain": "Access Controls Concepts",
+    "question": "Access reviews are difficult because permissions are assigned directly to individual accounts rather than through groups or roles. What is the MOST significant consequence?",
+    "options": [
+      "Authentication slows down because each permission is evaluated separately",
+      "Multi-factor authentication cannot apply to directly assigned permissions",
+      "Audit logs cannot record which permission was used for a given action",
+      "Entitlements cannot be reviewed or revoked consistently, so access drifts"
+    ],
+    "answer": "D",
+    "explanation": "Direct assignment scatters entitlements across thousands of objects, so no one can state what a role should have or revoke it reliably when someone moves or leaves. Authentication speed, MFA and logging are not affected by how the grant was modeled."
+  },
+  {
+    "id": 3059,
+    "domain": "Access Controls Concepts",
+    "question": "A company grants visitor accounts to auditors for a two-week engagement. Which control is MOST important for these accounts?",
+    "options": [
+      "An automatic expiry date set at creation, with access scoped to the engagement",
+      "Membership in the standard employee group so the auditors can work efficiently",
+      "A shared account so the audit team can collaborate on the same evidence",
+      "An exemption from MFA to avoid issuing tokens for a short engagement"
+    ],
+    "answer": "A",
+    "explanation": "Temporary access should expire by default so nothing depends on someone remembering to remove it, and its scope should match the engagement. Standard employee entitlements exceed what auditors need, shared accounts destroy attribution, and exempting external parties from MFA weakens the highest-risk access path."
+  },
+  {
+    "id": 3060,
+    "domain": "Access Controls Concepts",
+    "question": "Identity provisioning is driven automatically from records in the HR system. What is the primary security advantage?",
+    "options": [
+      "Users no longer need to authenticate while their HR record stays current",
+      "Access reviews become unnecessary once entitlements are created by rule",
+      "Joiner, mover and leaver changes follow an authoritative source of record",
+      "Privileged accounts are automatically excluded from future audit scope"
+    ],
+    "answer": "C",
+    "explanation": "Tying the identity lifecycle to an authoritative source means departures and transfers propagate without manual tickets, which is the main cause of orphaned accounts and privilege creep. Automation does not remove the need for authentication or for periodic recertification, and it certainly does not exempt privileged accounts from review."
+  },
+  {
+    "id": 3061,
+    "domain": "Access Controls Concepts",
+    "question": "A system stores, for each object, the list of subjects permitted to act on it and what each may do. What is this structure called?",
+    "options": [
+      "A security label, assigned by classification",
+      "A role definition, organized by job function",
+      "An access control list, organized by object",
+      "A capability table, organized by subject"
+    ],
+    "answer": "C",
+    "explanation": "An ACL answers who may touch this object, while a capability table answers what this subject may touch, and both are views of the same conceptual access control matrix. Labels drive mandatory models and roles group entitlements by function."
+  },
+  {
+    "id": 3062,
+    "domain": "Access Controls Concepts",
+    "question": "A customer changes the account number in a web request and views another customer's invoice. What type of attack is this?",
+    "options": [
+      "Horizontal privilege escalation, reaching a peer's data at the same level",
+      "Vertical privilege escalation, obtaining the rights of a higher-level role",
+      "Credential stuffing, replaying credentials leaked from an unrelated breach",
+      "Session fixation, forcing the victim to use an attacker-chosen session ID"
+    ],
+    "answer": "A",
+    "explanation": "Reaching another user's data at the same privilege level is horizontal escalation, usually caused by missing per-object authorization checks. Vertical escalation would mean obtaining administrative capability, and the other options describe credential and session attacks rather than broken authorization."
+  },
+  {
+    "id": 3063,
+    "domain": "Access Controls Concepts",
+    "question": "An attacker steals a valid session cookie from a user's browser and reuses it to access the application without a password. Which control MOST directly limits this?",
+    "options": [
+      "A longer minimum password length enforced for all application user accounts",
+      "Account lockout applied after repeated failed authentication attempts",
+      "A warning banner displayed to every user before each successful login",
+      "Short-lived bound tokens, secure cookie flags and step-up re-authentication"
+    ],
+    "answer": "D",
+    "explanation": "Once a session token is stolen the password is irrelevant, so defenses target the token itself: HttpOnly and Secure flags, short lifetimes, binding to device or TLS context, and demanding fresh authentication for high-risk operations. Password and lockout policies only affect credential guessing."
+  },
+  {
+    "id": 3064,
+    "domain": "Access Controls Concepts",
+    "question": "What is the difference between an idle session timeout and an absolute session timeout?",
+    "options": [
+      "Idle applies to privileged users, while absolute applies to standard users",
+      "Idle ends a session after inactivity; absolute ends it after a fixed time",
+      "Idle locks the workstation screen, while absolute disables the account",
+      "Idle is enforced by the browser, while absolute is enforced by the firewall"
+    ],
+    "answer": "B",
+    "explanation": "Both limit exposure of an authenticated session, but an absolute lifetime caps how long a stolen token remains useful even if an attacker keeps it active. Neither disables the account, and both are enforced by the application or identity provider rather than by network devices."
+  },
+  {
+    "id": 3065,
+    "domain": "Access Controls Concepts",
+    "question": "A bank requires employees in sensitive roles to take a consecutive two-week absence each year, during which someone else performs their duties. What is the primary security purpose?",
+    "options": [
+      "Concealed irregularities surface while someone else performs the work",
+      "The organization satisfies employment rules on minimum rest periods",
+      "The absent employee's access can be revoked without disrupting work",
+      "Cross-training lowers the cost of recruiting replacement staff later"
+    ],
+    "answer": "A",
+    "explanation": "Mandatory vacation is a detective control: ongoing fraud usually requires continuous maintenance by the perpetrator, so an enforced absence with a substitute tends to expose it. Cross-training and compliance with labor rules are useful side effects rather than the control objective."
+  },
+  {
+    "id": 3066,
+    "domain": "Access Controls Concepts",
+    "question": "A cryptographic key ceremony requires two custodians, each holding half of the activation material, to be present for the key to be used. Which controls are illustrated?",
+    "options": [
+      "Separation of duties combined with job rotation",
+      "Defense in depth combined with fail-secure design",
+      "Split knowledge combined with dual control",
+      "Least privilege combined with need to know"
+    ],
+    "answer": "C",
+    "explanation": "Split knowledge means no single person possesses the complete secret, and dual control means the action cannot be performed by one person acting alone. Separation of duties divides different steps of a process between people, which is related but not the same as splitting one secret."
+  },
+  {
+    "id": 3067,
+    "domain": "Access Controls Concepts",
+    "question": "A regional IT team needs to reset passwords for users in its own location only. What is the BEST way to grant this?",
+    "options": [
+      "Add the regional team to the global help-desk administrators group",
+      "Delegate the reset permission, scoped to that location's directory branch",
+      "Give the regional team the domain administrator credential for emergencies",
+      "Require the regional team to request every reset from a central team"
+    ],
+    "answer": "B",
+    "explanation": "Delegated administration grants a narrow right over a bounded set of objects, satisfying least privilege while keeping the team effective. Global groups and shared administrative credentials grant far more than required, and routing every reset through email creates friction without a security benefit."
+  },
+  {
+    "id": 3068,
+    "domain": "Access Controls Concepts",
+    "question": "An agency issues smart cards that must be inserted and unlocked with a PIN before the certificate on the card can be used. Which factors are being combined?",
+    "options": [
+      "Something you are and something you have",
+      "Something you know and somewhere you are",
+      "Two independent possession factors",
+      "Something you have and something you know"
+    ],
+    "answer": "D",
+    "explanation": "The card is a possession factor containing a private key that never leaves it, and the PIN is a knowledge factor that unlocks the card's use. Because the PIN is validated by the card rather than transmitted, this combination also resists credential replay."
+  },
+  {
+    "id": 3069,
+    "domain": "Access Controls Concepts",
+    "question": "What distinguishes federation from single sign-on within one organization?",
+    "options": [
+      "Federation covers only cloud apps, while SSO covers only on-premises apps",
+      "Federation needs passwords synchronized between the organizations involved",
+      "Federation removes the need for an identity provider, while SSO requires one",
+      "Federation spans separate trust domains; SSO shares a session within one"
+    ],
+    "answer": "D",
+    "explanation": "The defining feature of federation is a trust relationship between organizations or security domains, so a user authenticated at home is accepted elsewhere without the relying party holding credentials. SSO is about session reuse and is often implemented using the same protocols, and neither requires password synchronization."
+  },
+  {
+    "id": 3070,
+    "domain": "Access Controls Concepts",
+    "question": "A public login page is receiving automated login attempts from thousands of addresses. Which response balances security against availability for legitimate users?",
+    "options": [
+      "Locking every account after three failures until an administrator intervenes",
+      "Progressive rate limiting with risk-based challenges rather than lockout",
+      "Requiring every user to change their password once every seven days",
+      "Blocking the entire address range the first attempts originated from"
+    ],
+    "answer": "B",
+    "explanation": "Distributed attacks are designed to trigger account lockouts, so an aggressive threshold converts an attack into a self-inflicted denial of service. Throttling, challenges and MFA slow attackers while keeping genuine users functional, and blunt address blocking is quickly evaded and may block real customers."
+  },
+  {
+    "id": 3071,
+    "domain": "Access Controls Concepts",
+    "question": "Why should an application log authorization denials, not only successful access?",
+    "options": [
+      "Denials are the only events that satisfy regulatory retention requirements",
+      "Logging a denial prevents the attacker from retrying the same request",
+      "Repeated denials reveal probing, misconfiguration or credential misuse",
+      "Successful access is already captured by the operating system in all cases"
+    ],
+    "answer": "C",
+    "explanation": "A pattern of refused requests is a strong early indicator of reconnaissance, broken provisioning or credential misuse, and it is often the only trace an unsuccessful attacker leaves. Logging is a detective control and never blocks anything, and operating system logs do not capture application-level authorization decisions."
+  },
+  {
+    "id": 3072,
+    "domain": "Access Controls Concepts",
+    "question": "Over years of nesting, a group named Finance-Readers now inherits membership that grants write access to several systems. What is the underlying governance failure?",
+    "options": [
+      "Nested membership was never reviewed, so effective rights exceed the intent",
+      "The group was not protected with multi-factor authentication at sign-in",
+      "The group name does not follow the organization's object naming standard",
+      "Group membership was not replicated to the secondary domain controller"
+    ],
+    "answer": "A",
+    "explanation": "Deep nesting makes effective access unknowable without tooling, so reviewers approve a group name while the real entitlement has drifted far beyond it. The remedy is periodic review of effective permissions, limits on nesting depth, and role definitions with documented intent."
+  },
+  {
+    "id": 3073,
+    "domain": "Access Controls Concepts",
+    "question": "Which access path should be prioritized for multi-factor authentication if the organization can only cover a subset initially?",
+    "options": [
+      "Networked printers and the conference room scheduling displays",
+      "Remote access and administrative interfaces reachable from outside",
+      "Kiosk accounts provided for visitor internet browsing in the lobby",
+      "Read-only intranet pages published to the whole employee population"
+    ],
+    "answer": "B",
+    "explanation": "Risk-based rollout starts where a stolen credential yields the greatest reach with the least physical constraint, which is remote access, VPN, webmail and privileged consoles. Low-value or physically constrained systems can follow in later phases."
+  },
+  {
+    "id": 3074,
+    "domain": "Access Controls Concepts",
+    "question": "A self-service password reset portal verifies identity using only the user's date of birth and employee number. What is the main concern?",
+    "options": [
+      "The portal raises help-desk workload because users reset more frequently",
+      "The portal cannot enforce the organization's password complexity rules",
+      "The portal prevents single sign-on from being used for those accounts",
+      "The recovery path is weaker than the login, so attackers target it instead"
+    ],
+    "answer": "D",
+    "explanation": "An account is only as strong as its weakest recovery mechanism; easily discoverable attributes let an attacker bypass MFA entirely by taking over the reset flow. Reset portals should use the same assurance level as authentication, such as a registered authenticator or verified out-of-band confirmation."
+  },
+  {
+    "id": 3075,
+    "domain": "Access Controls Concepts",
+    "question": "An auditor asks the organization to demonstrate that every privileged entitlement currently in place was properly approved. What evidence is required?",
+    "options": [
+      "Request and approval records tying each entitlement to an authorized approver",
+      "A current export of every group membership held in the corporate directory",
+      "The policy document stating that approval is required before access is granted",
+      "Written confirmation from each privileged user that their access is necessary"
+    ],
+    "answer": "A",
+    "explanation": "Demonstrating control effectiveness requires traceability from the current state back to an authorization decision made by someone with the right to make it. A membership export shows what exists without showing it was approved, policy shows intent rather than operation, and self-attestation by the holder is not independent."
+  },
+  {
+    "id": 3076,
+    "domain": "Access Controls Concepts",
+    "question": "A data center entrance uses two interlocking doors where the second will not open until the first has closed and the occupant has been verified. What is the primary threat being addressed?",
+    "options": [
+      "Lock picking, by increasing the number of locks to be defeated",
+      "Equipment theft, by narrowing the opening that items pass through",
+      "Tailgating, by admitting only one authorized person at a time",
+      "Credential cloning, by validating the same badge twice on entry"
+    ],
+    "answer": "C",
+    "explanation": "An access control vestibule, historically called a mantrap, isolates one person at a time so an unauthorized follower cannot slip in behind an authorized badge holder. It does not address how the credential itself was obtained, and equipment control is handled through separate inspection and asset procedures."
+  },
+  {
+    "id": 3077,
+    "domain": "Access Controls Concepts",
+    "question": "An employee holds a secure door open for someone carrying boxes who appears to be a colleague. How is this BEST described?",
+    "options": [
+      "Pretexting, because the boxes created a false context",
+      "Shoulder surfing, because the badge reader was observed",
+      "Piggybacking, because the authorized person knowingly allowed the entry",
+      "Tailgating, because the second person entered without presenting a credential"
+    ],
+    "answer": "C",
+    "explanation": "Both terms describe an unauthorized entry on someone else's authorization; the common distinction is consent, where piggybacking has the employee's cooperation and tailgating happens without their knowledge. The pretext of carrying boxes is the social engineering technique used, but the access event itself is piggybacking."
+  },
+  {
+    "id": 3078,
+    "domain": "Access Controls Concepts",
+    "question": "A building lobby must admit several hundred staff each morning while still enforcing one badge per person. Which control BEST balances throughput against enforcement?",
+    "options": [
+      "Full-height or optical turnstiles tied to the badge system and alarmed",
+      "A single access control vestibule cycling one person through at a time",
+      "A guard checking badges by eye at a door propped open for the rush",
+      "A reader on an unlocked door, with the entry logs audited afterwards"
+    ],
+    "answer": "A",
+    "explanation": "Turnstiles provide per-person enforcement at high throughput, which is why lobbies use them while vestibules are reserved for low-volume, high-sensitivity entrances. Visual checks at an open door and after-the-fact log review do not actually prevent entry."
+  },
+  {
+    "id": 3079,
+    "domain": "Access Controls Concepts",
+    "question": "A penetration tester clones a low-frequency proximity badge by standing near an employee in a coffee shop. Which upgrade MOST directly addresses this?",
+    "options": [
+      "Reissue the same proximity cards using new facility codes and numbers",
+      "Instruct employees to keep their badges out of sight when off premises",
+      "Install a camera above each reader to record who presents a credential",
+      "Issue cryptographically authenticated smart cards, with a PIN at key doors"
+    ],
+    "answer": "D",
+    "explanation": "Legacy proximity cards broadcast a static identifier that can be read and replayed, so the fix is a credential that performs a cryptographic challenge and cannot be copied by passive reading. Reissuing the same technology recreates the weakness, policy about visibility is unenforceable, and cameras detect after the fact."
+  },
+  {
+    "id": 3080,
+    "domain": "Access Controls Concepts",
+    "question": "Which visitor management practice contributes MOST to enforcing physical access control in sensitive areas?",
+    "options": [
+      "A self-service tablet that prints a badge once a visitor types in a name",
+      "Distinct time-limited badges, escort rules, and a signed entry and exit log",
+      "A reception register that the security team reviews at each month end",
+      "A policy stating that visitors must never enter restricted areas alone"
+    ],
+    "answer": "B",
+    "explanation": "Effective visitor control makes unescorted outsiders immediately recognizable, bounds how long their access is valid, and records departure as well as arrival so occupancy is known. Unverified self-registration, retrospective review and unenforced policy statements provide little assurance on their own."
+  },
+  {
+    "id": 3081,
+    "domain": "Access Controls Concepts",
+    "question": "What advantage do security guards offer that automated physical controls cannot, and what is the corresponding limitation?",
+    "options": [
+      "Judgment in unanticipated situations; costly, fatigued and persuadable",
+      "Perfect consistency in applying the rules; unavailable during evacuation",
+      "Immunity to forged credentials; unable to produce any audit record",
+      "Unbroken attention at every entrance; requiring no training at all"
+    ],
+    "answer": "A",
+    "explanation": "People can assess ambiguous situations, question unusual behavior and respond to events no rule anticipated, which is why guards remain valuable. The trade-offs are cost, attention limits over long shifts, inconsistency and susceptibility to persuasive pretexts, which is why guards are paired with technical controls."
+  },
+  {
+    "id": 3082,
+    "domain": "Access Controls Concepts",
+    "question": "A retailer installs cameras that record to a local recorder reviewed only after an incident. How should this control be classified?",
+    "options": [
+      "Preventive, because recording the entrance stops unauthorized entry",
+      "Corrective, because the recorded footage restores normal operations",
+      "Detective, with a deterrent effect wherever the cameras are visible",
+      "Compensating, because the camera substitutes for a working door lock"
+    ],
+    "answer": "C",
+    "explanation": "Recording discovers and documents what happened, which is detection; prevention would require someone watching with the ability to intervene. Visible cameras do discourage some offenders, which is the deterrent element, but footage neither blocks entry nor repairs anything."
+  },
+  {
+    "id": 3083,
+    "domain": "Access Controls Concepts",
+    "question": "A warehouse installs motion sensors wired to an alarm that notifies a monitoring service. For this to reduce risk, what is essential?",
+    "options": [
+      "Greater sensor sensitivity, so the smallest movement is always detected",
+      "A defined response procedure and a party able to respond in known time",
+      "A local siren loud enough to be heard clearly from the nearest road",
+      "Retention of every alarm event for at least twelve months for audit"
+    ],
+    "answer": "B",
+    "explanation": "Detection only reduces risk if it reliably triggers a timely response; an alarm nobody acts on simply produces records. Over-sensitive sensors generate false alarms that erode response credibility, and sirens and retention support deterrence and investigation rather than intervention."
+  },
+  {
+    "id": 3084,
+    "domain": "Access Controls Concepts",
+    "question": "A campus upgrades parking lot lighting and trims overgrown hedges near building entrances. Which security objective is primarily served?",
+    "options": [
+      "Prevention through physical barriers that block unauthorized approach",
+      "Correction through faster restoration of service following an incident",
+      "Compensation for the lack of badge readers at those same entrances",
+      "Deterrence through natural surveillance, as intruders become visible"
+    ],
+    "answer": "D",
+    "explanation": "Lighting and sightlines are classic crime prevention through environmental design measures: they raise an offender's perceived risk of being observed. They do not physically stop anyone, which is why they complement barriers, locks and monitoring rather than replacing them."
+  },
+  {
+    "id": 3085,
+    "domain": "Access Controls Concepts",
+    "question": "A facility must prevent a vehicle from being driven into its lobby while keeping pedestrian access open. Which control is appropriate?",
+    "options": [
+      "A taller perimeter fence with three strands of barbed wire",
+      "An access control vestibule at the lobby entrance",
+      "Additional cameras covering the approach road",
+      "Bollards or reinforced planters at the standoff perimeter"
+    ],
+    "answer": "D",
+    "explanation": "Vehicle-borne threats are addressed with crash-rated barriers that establish standoff distance while leaving walkways usable. Fences deter and delay pedestrians, vestibules control individual entry, and cameras record rather than stop a vehicle."
+  },
+  {
+    "id": 3086,
+    "domain": "Access Controls Concepts",
+    "question": "Which design choice BEST reflects the CPTED principle of territorial reinforcement?",
+    "options": [
+      "Floodlights that illuminate every exterior wall evenly through the night",
+      "Landscaping, signage and paving that mark where private space begins",
+      "An unmarked rear entrance that avoids drawing attention to the building",
+      "A guard patrol that walks the perimeter on an unpredictable schedule"
+    ],
+    "answer": "B",
+    "explanation": "Territorial reinforcement uses design cues to establish ownership so that intruders feel conspicuous and legitimate users notice anomalies. Lighting supports natural surveillance, concealment is the opposite of the principle, and patrols are an operational control rather than an environmental design feature."
+  },
+  {
+    "id": 3087,
+    "domain": "Access Controls Concepts",
+    "question": "A secure area implements a rule that a badge cannot be used to enter again unless it has first been used to exit. What is this called, and what does it defeat?",
+    "options": [
+      "Dual control, which defeats a single person acting alone in a secure area",
+      "Two-person integrity, which defeats unaccompanied access to equipment",
+      "Anti-passback, which defeats passing one badge back to another person",
+      "Fail-secure operation, which defeats door forcing during a power failure"
+    ],
+    "answer": "C",
+    "explanation": "Anti-passback enforces consistency between entry and exit events so one credential cannot admit multiple people, and it also keeps occupancy records accurate for evacuations. The other options describe staffing rules and lock behavior rather than credential reuse."
+  },
+  {
+    "id": 3088,
+    "domain": "Access Controls Concepts",
+    "question": "A biometric reader is proposed for a turnstile line used by 2,000 employees at shift change. Which factor deserves the MOST attention?",
+    "options": [
+      "Throughput and false rejection rate, since queues lead to propped doors",
+      "Resistance of the stored templates to offline cracking by an attacker",
+      "The one-time cost of enrolling each employee during their onboarding",
+      "The reader's ability to keep operating without network connectivity"
+    ],
+    "answer": "A",
+    "explanation": "In high-volume settings usability determines whether a control survives contact with reality; slow matching or frequent rejections push staff to prop doors and tailgate, defeating the control entirely. Template protection and enrollment cost matter but do not drive the success of the deployment here."
+  },
+  {
+    "id": 3089,
+    "domain": "Access Controls Concepts",
+    "question": "Which combination BEST enforces and evidences access control for an on-premises server room?",
+    "options": [
+      "A cipher lock whose code is shared with the team and changed once a year",
+      "A reviewed access list, badge readers logging entries, and camera coverage",
+      "A key kept at reception that staff sign out and return at the end of day",
+      "A sign on the door stating that entry is for authorized personnel only"
+    ],
+    "answer": "B",
+    "explanation": "Enforcement requires individually attributable credentials, evidence requires logging and corroborating video, and accuracy requires periodic review of who is on the list. Shared codes and shared keys provide no attribution, and signage is purely directive."
+  },
+  {
+    "id": 3090,
+    "domain": "Access Controls Concepts",
+    "question": "An organization relies on physical master keys for its facility, and one has gone missing. What is the MOST significant consequence?",
+    "options": [
+      "The affected doors fail secure and must then be opened manually",
+      "Access logs for those doors are unreliable until the key is found",
+      "Insurance coverage for the whole facility is automatically voided",
+      "Every lock it opens is compromised until the cores are rekeyed"
+    ],
+    "answer": "D",
+    "explanation": "Mechanical master key systems have no revocation mechanism, so losing one key compromises every opening in its hierarchy and the only remedy is rekeying, which is slow and expensive. That lack of selective revocation, along with the absence of logging, is a central reason electronic credentials are preferred."
+  },
+  {
+    "id": 3091,
+    "domain": "Access Controls Concepts",
+    "question": "A keypad lock protects a records room in a busy corridor. Which weakness is MOST characteristic of this control?",
+    "options": [
+      "The code is observable and shared, so entries cannot be attributed",
+      "The lock cannot be set to release automatically during a fire alarm",
+      "The lock depends on network connectivity to validate each entry",
+      "The code travels in cleartext to a central door access controller"
+    ],
+    "answer": "A",
+    "explanation": "Shared codes can be watched from a distance, passed on informally and are rarely changed when staff leave, which eliminates accountability. Standalone cipher locks can be specified to fail safe and need no network, so those are not inherent weaknesses."
+  },
+  {
+    "id": 3092,
+    "domain": "Access Controls Concepts",
+    "question": "An organization adopts a clean desk policy. Which risk is it primarily managing?",
+    "options": [
+      "Reduced productivity caused by disorganized and cluttered workspaces",
+      "Fire risk created by accumulated paper near electrical equipment",
+      "Exposure of documents and credentials to passers-by and cleaners",
+      "Damage to shared equipment from drinks spilled on unattended desks"
+    ],
+    "answer": "C",
+    "explanation": "Clean desk requirements exist so that printed records, notes with passwords and removable media are secured when unattended, which closes an easy and very common path to sensitive information. Safety and productivity benefits are secondary to the confidentiality objective."
+  },
+  {
+    "id": 3093,
+    "domain": "Access Controls Concepts",
+    "question": "Confidential paper records are placed in locked shredding consoles emptied by an external vendor. Which additional control provides the strongest assurance of proper destruction?",
+    "options": [
+      "A requirement that the consoles be emptied at least once each week",
+      "Placement of consoles in busy areas where misuse would be noticed",
+      "A certificate of destruction, plus occasional witnessed destruction",
+      "A contract clause assigning the vendor liability for any disclosure"
+    ],
+    "answer": "C",
+    "explanation": "Outsourced destruction still leaves the organization accountable for the data, so assurance comes from documented evidence of destruction and occasional direct verification. Collection frequency and console placement manage interim exposure, and liability clauses allocate cost after a failure rather than preventing one."
+  },
+  {
+    "id": 3094,
+    "domain": "Access Controls Concepts",
+    "question": "During an offboarding audit, several former employees still have working building badges although their network accounts were disabled on their last day. What does this indicate?",
+    "options": [
+      "Physical revocation is not driven by the same leaver process as accounts",
+      "The badge system clock has drifted out of step with the directory",
+      "Departing employees keep their cards, which is unavoidable in practice",
+      "Badge systems cannot technically support automated deactivation"
+    ],
+    "answer": "A",
+    "explanation": "Logical and physical access must both be triggered by the same authoritative leaver event, otherwise one channel is quietly forgotten. Collecting the physical card is desirable but secondary, because deactivating the credential in the system is what actually removes access."
+  },
+  {
+    "id": 3095,
+    "domain": "Access Controls Concepts",
+    "question": "An attacker recovers network diagrams and an internal phone list from a company's unsecured waste area. Which combination of controls addresses this?",
+    "options": [
+      "Encryption of every document held at rest on the corporate file servers",
+      "A policy requiring employees to mark printed documents with a classification",
+      "Longer retention of printed records so that originals are never discarded",
+      "Secure destruction of sensitive material and protection of the waste area"
+    ],
+    "answer": "D",
+    "explanation": "Dumpster diving exploits the gap between how data is protected in systems and how it is treated once printed, so both destruction practices and the physical security of the disposal point matter. Encryption protects electronic copies only, labeling informs handling without enforcing it, and retaining everything increases exposure."
+  },
+  {
+    "id": 3096,
+    "domain": "Access Controls Concepts",
+    "question": "Staff regularly work on customer records from airport lounges and trains. Which control MOST directly addresses visual exposure?",
+    "options": [
+      "Full disk encryption applied to every corporate mobile computing device",
+      "Privacy filters on screens, with guidance on seating and screen angle",
+      "A requirement to use the corporate VPN on all public network connections",
+      "An automatic screen lock that engages after fifteen minutes of inactivity"
+    ],
+    "answer": "B",
+    "explanation": "Shoulder surfing bypasses every cryptographic control because the data is already decrypted on screen for the authorized user. Encryption protects a stolen device at rest, VPNs protect data in transit, and a fifteen-minute lock does nothing while the user is actively working."
+  },
+  {
+    "id": 3097,
+    "domain": "Access Controls Concepts",
+    "question": "A hospital loses several unattended laptops from open clinical areas. Which pairing BEST addresses both the theft and the data exposure?",
+    "options": [
+      "Cable locks or secured docks, plus disk encryption and remote wipe",
+      "Stronger local account passwords, plus a quarterly inventory count",
+      "Asset tags carrying owner contact details, plus a replacement budget",
+      "A policy prohibiting staff from leaving devices in clinical areas"
+    ],
+    "answer": "A",
+    "explanation": "Physical restraint reduces opportunistic theft, while encryption ensures that a stolen device yields no usable data and remote wipe handles what is still manageable. Passwords alone are bypassed by removing the drive, tags help recovery at best, and policy without a mechanism does not change outcomes in a busy environment."
+  },
+  {
+    "id": 3098,
+    "domain": "Access Controls Concepts",
+    "question": "Why does a physical security program depend on an accurate asset inventory?",
+    "options": [
+      "Inventory records are required before any device can be encrypted",
+      "Inventory records determine how long access logs must be retained",
+      "Loss cannot be detected without an authoritative record of what exists",
+      "Inventory records establish which employees need background checks"
+    ],
+    "answer": "C",
+    "explanation": "Detection of loss depends on knowing the expected state, so inventory and periodic reconciliation are what turn a disappearance into a detected event rather than a surprise months later. Encryption, log retention and personnel screening are governed by other requirements."
+  },
+  {
+    "id": 3099,
+    "domain": "Access Controls Concepts",
+    "question": "An electronically controlled door must release automatically when the fire alarm activates. How should the lock be configured, and why?",
+    "options": [
+      "Fail secure, so the door stays locked and protects assets during exit",
+      "Fail safe, so the door unlocks on power loss and protects life first",
+      "Fail secure, because fire rules exempt doors to sensitive equipment",
+      "Fail safe, because unlocked doors speed up the security team's response"
+    ],
+    "answer": "B",
+    "explanation": "Fail safe and fail secure describe which way a lock defaults when power is lost: safe for people, secure for assets. Egress routes must fail safe because human life outweighs the temporary exposure, and the resulting risk is managed with guards, alarms and camera coverage during the event."
+  },
+  {
+    "id": 3100,
+    "domain": "Access Controls Concepts",
+    "question": "A data center requires a badge at the site gate, a second at the building door, a third at the suite, and a key at the cabinet. Which principle is being applied?",
+    "options": [
+      "Separation of duties, with a different team controlling each layer",
+      "Least privilege, with each badge granting the same access to fewer staff",
+      "Redundancy, with any single layer sufficient to protect the equipment",
+      "Defense in depth, with concentric layers each narrowing who proceeds"
+    ],
+    "answer": "D",
+    "explanation": "Layered physical controls mean an intruder must defeat several independent measures, and each layer narrows the authorized population while generating detection opportunities. Redundancy would imply the layers are interchangeable, which is the opposite of the intent."
+  },
+  {
+    "id": 3101,
+    "domain": "Access Controls Concepts",
+    "question": "An organization hosts equipment in a shared colocation facility. Which control is MOST important given that other tenants and provider staff are present in the same hall?",
+    "options": [
+      "The provider's perimeter fencing and the guard posted in the lobby",
+      "A contract term requiring provider staff never to enter unescorted",
+      "Asset tags identifying the organization's racks to facility personnel",
+      "A locked cage or cabinet with its own access list and entry logging"
+    ],
+    "answer": "D",
+    "explanation": "In multi-tenant space the building perimeter is shared with people who are legitimately present but unauthorized for your equipment, so the meaningful boundary is the cage or rack you control and log. Contractual terms and labeling do not physically restrict anyone standing in front of the hardware."
+  },
+  {
+    "id": 3102,
+    "domain": "Access Controls Concepts",
+    "question": "Backup tapes are stored at a third-party records facility. Which control set is MOST appropriate for the media while in storage and transit?",
+    "options": [
+      "Clear labels listing the systems and data contained on each tape",
+      "Encrypted media, sealed containers, custody records and vault auditing",
+      "Transport by any courier offering online tracking of the package",
+      "Storage beside production in a fire-rated cabinet at the same site"
+    ],
+    "answer": "B",
+    "explanation": "Media leaving the organization's control needs protection that survives loss of physical custody, which means encryption plus auditable chain of custody and controlled vault access. Detailed labeling helps an attacker choose targets, generic couriers lack custody controls, and co-locating backups with production defeats offsite storage."
+  },
+  {
+    "id": 3103,
+    "domain": "Access Controls Concepts",
+    "question": "A facility records guard patrols electronically at checkpoints. What is the primary purpose of this record?",
+    "options": [
+      "To calculate overtime payments for the guard force with more accuracy",
+      "To prove to the insurer that no incidents occurred during the period",
+      "To verify patrols occurred and to place staff on a timeline afterwards",
+      "To replace camera coverage in the areas that cannot be monitored"
+    ],
+    "answer": "C",
+    "explanation": "Patrol verification turns an assumed control into an evidenced one and establishes where staff were at a given time, which matters during investigations. It neither proves the absence of incidents nor substitutes for continuous monitoring in uncovered areas."
+  },
+  {
+    "id": 3104,
+    "domain": "Access Controls Concepts",
+    "question": "An authorized assessment team enters a corporate office by following staff through a side door and plugs a device into a conference room network port. What does this exercise primarily test?",
+    "options": [
+      "Physical entry controls, staff challenge behavior and internal exposure",
+      "The perimeter firewall's resilience against scanning from the internet",
+      "The accuracy of the records held in the organization's asset inventory",
+      "The badge system's conformance with the manufacturer's specifications"
+    ],
+    "answer": "A",
+    "explanation": "A physical penetration test measures whether layered entry controls, employee challenge behavior and internal network controls such as port security and NAC actually hold up against a determined visitor. It is specifically about the path an outside firewall never sees."
+  },
+  {
+    "id": 3105,
+    "domain": "Access Controls Concepts",
+    "question": "Badge-in and badge-out are enforced at all building entrances. Besides access control, which operational benefit does this provide?",
+    "options": [
+      "A guarantee that nobody unauthorized is currently inside the building",
+      "An accurate occupancy roster for accounting for people during evacuation",
+      "Automatic credential revocation for employees who fail to badge out",
+      "Removal of the requirement to escort visitors through restricted areas"
+    ],
+    "answer": "B",
+    "explanation": "Knowing who is inside is critical for emergency muster and search decisions, which is a life safety benefit of exit enforcement. It cannot guarantee nobody slipped in, does not revoke credentials on its own, and does not remove the need to escort visitors."
+  },
+  {
+    "id": 3106,
+    "domain": "Access Controls Concepts",
+    "question": "A company's loading dock is frequently left open so deliveries can be moved quickly into the building. What is the MOST appropriate control?",
+    "options": [
+      "A camera recording the dock area so footage can be reviewed later",
+      "A sign prohibiting unauthorized entry through the loading dock door",
+      "A rule that deliveries may only arrive during normal business hours",
+      "A controlled receiving area separated from internal space and staffed"
+    ],
+    "answer": "D",
+    "explanation": "Loading docks are a recurring bypass of the front-door controls, so the standard treatment is to make the dock a buffer zone that does not connect directly to secure areas and to verify people and goods before they pass further. Cameras, signage and scheduling reduce exposure but leave the path open."
+  },
+  {
+    "id": 3107,
+    "domain": "Access Controls Concepts",
+    "question": "A branch office keeps its network switch in an unlocked closet accessible from a public corridor. Which risk is MOST significant?",
+    "options": [
+      "Brief physical access allows a device to be attached or service cut",
+      "Dust accumulating in the closet will shorten the hardware's lifespan",
+      "Firmware on the switch cannot be updated remotely from that location",
+      "The warranty may be invalidated because the switch is not rack-mounted"
+    ],
+    "answer": "A",
+    "explanation": "Physical access to network infrastructure bypasses most logical controls: an attacker can connect to a trunk port, install an implant, mirror traffic or simply disconnect the site. Environmental and administrative concerns are real but do not create an immediate security exposure of that magnitude."
+  },
+  {
+    "id": 3108,
+    "domain": "Access Controls Concepts",
+    "question": "Which practice MOST improves the value of physical access logs?",
+    "options": [
+      "Collection into the largest storage available so nothing is ever deleted",
+      "Read access granted to every manager for the areas they are responsible for",
+      "Regular review for anomalies, with retention matched to investigations",
+      "Weekly printed summaries filed alongside the facilities team's records"
+    ],
+    "answer": "C",
+    "explanation": "Logs only deliver value when someone looks at them with a question in mind and when they are still available at the moment an investigation begins. Indefinite storage without review, broad distribution and paper summaries do not create detection capability."
+  },
+  {
+    "id": 3109,
+    "domain": "Access Controls Concepts",
+    "question": "An employee's badge is used at a remote site at 02:00 while the same employee is logged into the corporate VPN from home. What should this correlation trigger?",
+    "options": [
+      "An automatic password reset, after which the alert can safely be closed",
+      "A policy reminder to the employee about working outside normal hours",
+      "Investigation, since the impossible pairing suggests cloning or compromise",
+      "Removal of the employee's remote access until the next access review"
+    ],
+    "answer": "C",
+    "explanation": "Correlating physical and logical access reveals contradictions that neither system detects alone, and the correct response is to investigate the cause before acting. A password reset addresses only one hypothesis, and punitive or purely administrative responses leave the actual compromise unexamined."
+  },
+  {
+    "id": 3110,
+    "domain": "Access Controls Concepts",
+    "question": "Which statement BEST explains why physical access control is considered part of information security rather than a facilities matter?",
+    "options": [
+      "Physical access usually allows logical controls to be bypassed entirely",
+      "Facilities teams are not authorized to manage locks in technology areas",
+      "Regulations classify door locks as technical rather than physical controls",
+      "Logical controls become unnecessary where physical controls are strong"
+    ],
+    "answer": "A",
+    "explanation": "Someone standing at the hardware can boot alternate media, remove drives, attach implants or simply take the asset, which defeats the logical controls layered above it. Physical and logical controls are complements, and neither one substitutes for the other."
   }
 ]
