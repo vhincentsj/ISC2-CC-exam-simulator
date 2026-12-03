@@ -8,12 +8,6 @@
       "question_count": 44
     },
     {
-      "name": "Access Controls Concepts",
-      "weight": 0.22,
-      "file": "question-bank/access-controls.json",
-      "question_count": 20
-    },
-    {
       "name": "Business Continuity, DR & Incident Response",
       "weight": 0.1,
       "file": "question-bank/bc-dr-incident-response-set2.json",
