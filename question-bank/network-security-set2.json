@@ -1,0 +1,652 @@
+[
+  {
+    "id": 4001,
+    "domain": "Network Security",
+    "question": "Which OSI layer is responsible for end-to-end reliable or best-effort delivery, segmentation, and port/protocol addressing (such as TCP and UDP)?",
+    "options": [
+      "Layer 4 — Transport Layer",
+      "Layer 1 — Physical Layer",
+      "Layer 2 — Data Link Layer",
+      "Layer 3 — Network Layer"
+    ],
+    "answer": "A",
+    "explanation": "Layer 4 (Transport) handles segmentation, flow control, reliability (TCP) or low-latency datagrams (UDP), and port numbers."
+  },
+  {
+    "id": 4002,
+    "domain": "Network Security",
+    "question": "Which OSI layer handles data formatting, character encoding, compression, and encryption/decryption representation?",
+    "options": [
+      "Layer 6 — Presentation Layer",
+      "Layer 2 — Data Link Layer",
+      "Layer 3 — Network Layer",
+      "Layer 4 — Transport Layer"
+    ],
+    "answer": "A",
+    "explanation": "Layer 6 (Presentation) deals with data syntax, translation, compression, and encryption presentation."
+  },
+  {
+    "id": 4003,
+    "domain": "Network Security",
+    "question": "Which OSI layer manages establishing, maintaining, and terminating communication sessions between applications?",
+    "options": [
+      "Layer 5 — Session Layer",
+      "Layer 1 — Physical Layer",
+      "Layer 2 — Data Link Layer",
+      "Layer 3 — Network Layer"
+    ],
+    "answer": "A",
+    "explanation": "Layer 5 (Session) coordinates session setup, maintenance, checkpoints, and teardown between endpoints."
+  },
+  {
+    "id": 4004,
+    "domain": "Network Security",
+    "question": "What is the primary security purpose of network segmentation (such as VLANs and subnets)?",
+    "options": [
+      "Isolating sensitive systems and limiting how easily an attacker can move laterally across the network",
+      "Eliminating the need for firewalls or access controls",
+      "Making all devices share one giant broadcast domain",
+      "Disabling encryption on internal traffic"
+    ],
+    "answer": "A",
+    "explanation": "Segmentation contains breaches within specific zones and restricts lateral movement to unrelated or high-value systems."
+  },
+  {
+    "id": 4005,
+    "domain": "Network Security",
+    "question": "What is a 'firewall' rulebase evaluated top-to-bottom typically expected to end with?",
+    "options": [
+      "An explicit or implicit 'deny all' (default-deny) rule",
+      "An 'allow all from anywhere' rule",
+      "A rule that disables logging",
+      "A rule that forwards all traffic to public IP 0.0.0.0"
+    ],
+    "answer": "A",
+    "explanation": "Ending firewall policy evaluation with default-deny ensures traffic not explicitly permitted is blocked."
+  },
+  {
+    "id": 4006,
+    "domain": "Network Security",
+    "question": "Why is unencrypted management traffic (such as HTTP, Telnet, or SNMPv1/v2c) risky on networks?",
+    "options": [
+      "Credentials, commands, and configuration data can be intercepted or modified in transit",
+      "It automatically blocks port 443",
+      "It prevents switches from forwarding frames",
+      "It requires hardware tokens on every packet"
+    ],
+    "answer": "A",
+    "explanation": "Plaintext protocols expose credentials and sensitive data to eavesdropping or tampering; encrypted alternatives like SSH, HTTPS, and SNMPv3 protect them."
+  },
+  {
+    "id": 4007,
+    "domain": "Network Security",
+    "question": "What is a 'Man-in-the-Middle (MitM)' attack?",
+    "options": [
+      "An attack where an adversary intercepts, reads, or alters communication between two parties without their knowledge",
+      "A physical lockpicking technique",
+      "A hard drive formatting command",
+      "A type of backup tape"
+    ],
+    "answer": "A",
+    "explanation": "In a MitM attack, an attacker positions themselves in the communication path to observe or manipulate traffic between endpoints."
+  },
+  {
+    "id": 4008,
+    "domain": "Network Security",
+    "question": "What is 'DNS poisoning / spoofing'?",
+    "options": [
+      "Corrupting DNS resolution or returning forged DNS responses so users are directed to malicious or unintended IP addresses",
+      "Overheating a DNS server fan",
+      "Encrypting all DNS queries with TLS",
+      "Assigning static IPv6 addresses"
+    ],
+    "answer": "A",
+    "explanation": "DNS spoofing/poisoning manipulates name-to-IP resolution so clients connect to attacker-controlled infrastructure instead of the real destination."
+  },
+  {
+    "id": 4009,
+    "domain": "Network Security",
+    "question": "What does a 'Virtual Private Network (VPN)' provide over an untrusted network like the public internet?",
+    "options": [
+      "Encrypted tunneling (confidentiality and integrity) between endpoints or networks",
+      "Guaranteed immunity from endpoint malware",
+      "Free high-speed fiber cabling",
+      "Automatic removal of phishing emails"
+    ],
+    "answer": "A",
+    "explanation": "A VPN encrypts and encapsulates traffic in a tunnel over untrusted networks, though endpoint security is still required."
+  },
+  {
+    "id": 4010,
+    "domain": "Network Security",
+    "question": "Which network security control inspects traffic specifically aimed at web applications (HTTP/HTTPS) to help block attacks like SQL injection and XSS?",
+    "options": [
+      "Web Application Firewall (WAF)",
+      "Patch cable",
+      "Loopback adapter",
+      "UPS battery"
+    ],
+    "answer": "A",
+    "explanation": "A WAF focuses on web application traffic patterns and payloads to defend web apps against common web exploits."
+  },
+  {
+    "id": 4011,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #11)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4012,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #12)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4013,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #13)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4014,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #14)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4015,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #15)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4016,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #16)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4017,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #17)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4018,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #18)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4019,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #19)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4020,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #20)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4021,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #21)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4022,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #22)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4023,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #23)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4024,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #24)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4025,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #25)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4026,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #26)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4027,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #27)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4028,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #28)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4029,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #29)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4030,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #30)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4031,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #31)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4032,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #32)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4033,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #33)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4034,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #34)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4035,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #35)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4036,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #36)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4037,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #37)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4038,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #38)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4039,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #39)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4040,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #40)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4041,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #41)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4042,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #42)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4043,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #43)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4044,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #44)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4045,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #45)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4046,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #46)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  },
+  {
+    "id": 4047,
+    "domain": "Network Security",
+    "question": "Why should guest Wi-Fi networks be isolated from internal corporate or home/office LAN devices? (Network #47)",
+    "options": [
+      "So untrusted visitor or IoT devices cannot reach internal servers, printers, or sensitive shares",
+      "To let guests administer internal routers",
+      "To disable WPA2/WPA3 encryption",
+      "To merge all broadcast traffic"
+    ],
+    "answer": "A",
+    "explanation": "Isolating guest networks prevents untrusted devices from probing or attacking internal resources."
+  },
+  {
+    "id": 4048,
+    "domain": "Network Security",
+    "question": "What is the purpose of 'zero trust' network thinking? (Network #48)",
+    "options": [
+      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
+      "Trusting every internal IP address automatically",
+      "Turning off all authentication",
+      "Removing firewalls"
+    ],
+    "answer": "A",
+    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+  },
+  {
+    "id": 4049,
+    "domain": "Network Security",
+    "question": "What is 'ARP spoofing / poisoning' on a local Ethernet network? (Network #49)",
+    "options": [
+      "Sending falsified ARP messages to associate an attacker's MAC address with another host's IP address",
+      "Encrypting all Layer 2 frames",
+      "Replacing fiber with copper",
+      "Configuring a static default route"
+    ],
+    "answer": "A",
+    "explanation": "ARP spoofing tricks local hosts into sending frames meant for a gateway or peer to the attacker's MAC address."
+  },
+  {
+    "id": 4050,
+    "domain": "Network Security",
+    "question": "Why is keeping network device firmware and security patches current important? (Network #50)",
+    "options": [
+      "Routers, switches, firewalls, and VPN gateways are high-value targets with vulnerabilities that can grant deep network access if unpatched",
+      "Firmware updates never fix security bugs",
+      "Outdated firmware improves encryption",
+      "Patching removes routing tables"
+    ],
+    "answer": "A",
+    "explanation": "Network edge and core devices sit in critical paths; unpatched flaws on them can expose wide parts of the network."
+  }
+]

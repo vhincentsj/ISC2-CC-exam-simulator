@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1001,
+    "domain": "Security Principles",
+    "question": "Which foundational security principle states that security controls should be layered across multiple independent points so a single failure does not compromise the asset?",
+    "options": [
+      "Defense in depth",
+      "Single sign-on",
+      "Split knowledge",
+      "Least astonishment"
+    ],
+    "answer": "A",
+    "explanation": "Defense in depth layers preventive, detective, and corrective controls across people, processes, and technology so no single failure exposes critical assets."
+  },
+  {
+    "id": 1002,
+    "domain": "Security Principles",
+    "question": "When designing a security architecture, minimizing the number of exposed entry points, open ports, and active services on a system directly supports which goal?",
+    "options": [
+      "Attack surface reduction",
+      "Data remanence",
+      "Rainbow table generation",
+      "Fail-open operation"
+    ],
+    "answer": "A",
+    "explanation": "Attack surface reduction shrinks the ways an adversary can reach or probe a system, lowering exploitation likelihood."
+  },
+  {
+    "id": 1003,
+    "domain": "Security Principles",
+    "question": "A system is configured so that if a security control or authentication module encounters an unexpected crash, it blocks access rather than permitting entry. What is this behavior called?",
+    "options": [
+      "Fail-secure (fail-closed)",
+      "Fail-open",
+      "Load shedding",
+      "Clock skew"
+    ],
+    "answer": "A",
+    "explanation": "Fail-secure (fail-closed) defaults to denying access when a control fails, prioritizing safety and confidentiality over availability during faults."
+  },
+  {
+    "id": 1004,
+    "domain": "Security Principles",
+    "question": "A safety-critical alarm system is designed to remain active or permit exit/alerting even if a network link drops so lives are not endangered. What behavior does this illustrate?",
+    "options": [
+      "Fail-open",
+      "Non-repudiation",
+      "Data masking",
+      "Key escrow"
+    ],
+    "answer": "A",
+    "explanation": "Fail-open allows operations or safety functions to continue when a control fails, which is sometimes chosen where availability or life safety outweighs access restriction."
+  },
+  {
+    "id": 1005,
+    "domain": "Security Principles",
+    "question": "In risk management, what is the likelihood that a threat event will materialize and exploit a specific vulnerability within a given timeframe?",
+    "options": [
+      "Threat likelihood (probability)",
+      "Asset valuation",
+      "Recovery Point Objective",
+      "Chain of custody"
+    ],
+    "answer": "A",
+    "explanation": "Risk combines threat likelihood and business impact; likelihood reflects how probable it is that a threat exploits a vulnerability."
+  },
+  {
+    "id": 1006,
+    "domain": "Security Principles",
+    "question": "What term describes the potential magnitude of harm—such as financial loss, regulatory penalties, safety harm, or reputational damage—if a risk event occurs?",
+    "options": [
+      "Impact",
+      "Vulnerability",
+      "Deterrence",
+      "Identification"
+    ],
+    "answer": "A",
+    "explanation": "Impact measures the severity of consequences to the organization or stakeholders when a threat event succeeds."
+  },
+  {
+    "id": 1007,
+    "domain": "Security Principles",
+    "question": "Which concept represents the amount and type of risk an organization is willing to pursue or retain in pursuit of its strategic objectives?",
+    "options": [
+      "Risk appetite",
+      "Mean Time to Repair",
+      "Packet filtering",
+      "Tokenization"
+    ],
+    "answer": "A",
+    "explanation": "Risk appetite is the broad level and type of risk leadership is willing to take on to achieve organizational goals."
+  },
+  {
+    "id": 1008,
+    "domain": "Security Principles",
+    "question": "Which term defines the specific, measurable threshold of acceptable variation or deviation from risk appetite around a particular business activity or objective?",
+    "options": [
+      "Risk tolerance",
+      "Cryptographic salt",
+      "Screen scraping",
+      "Arp spoofing"
+    ],
+    "answer": "A",
+    "explanation": "Risk tolerance sets practical boundaries or thresholds around risk appetite for specific operations or systems."
+  },
+  {
+    "id": 1009,
+    "domain": "Security Principles",
+    "question": "When evaluating whether a security control is cost-effective, which comparison helps leadership decide if a safeguard makes financial sense?",
+    "options": [
+      "Comparing control cost and ongoing maintenance against expected risk reduction and asset value",
+      "Picking the most expensive vendor tool regardless of need",
+      "Disabling logging to save disk space permanently",
+      "Ignoring business impact during planning"
+    ],
+    "answer": "A",
+    "explanation": "Controls should be proportionate to asset value and risk; spending far more on a control than the risk warrants is inefficient."
+  },
+  {
+    "id": 1010,
+    "domain": "Security Principles",
+    "question": "Under the ISC2 Code of Ethics, which canon requires practitioners to act honorably, honestly, justly, responsibly, and legally?",
+    "options": [
+      "Canon II",
+      "Canon I",
+      "Canon III",
+      "Canon IV"
+    ],
+    "answer": "A",
+    "explanation": "Canon II centers on acting honorably, honestly, justly, responsibly, and legally, sitting just below Canon I (protecting society and the common good)."
+  },
+  {
+    "id": 1011,
+    "domain": "Security Principles",
+    "question": "Under the ISC2 Code of Ethics, which canon focuses on providing diligent and competent service to principals?",
+    "options": [
+      "Canon III",
+      "Canon I",
+      "Canon II",
+      "Canon IV"
+    ],
+    "answer": "A",
+    "explanation": "Canon III directs practitioners to provide diligent and competent service to principals (employers, clients, and stakeholders)."
+  },
+  {
+    "id": 1012,
+    "domain": "Security Principles",
+    "question": "Under the ISC2 Code of Ethics, which canon calls on certified professionals to advance and protect the profession?",
+    "options": [
+      "Canon IV",
+      "Canon I",
+      "Canon II",
+      "Canon III"
+    ],
+    "answer": "A",
+    "explanation": "Canon IV focuses on advancing and protecting the integrity, reputation, and standing of the cybersecurity profession."
+  },
+  {
+    "id": 1013,
+    "domain": "Security Principles",
+    "question": "Which governance document provides optional advice, recommended best practices, or helpful tips rather than strict mandatory rules?",
+    "options": [
+      "Guideline",
+      "Policy",
+      "Standard",
+      "Regulation"
+    ],
+    "answer": "A",
+    "explanation": "Guidelines offer flexible recommendations and best practices to help staff apply policies and standards across varying contexts."
+  },
+  {
+    "id": 1014,
+    "domain": "Security Principles",
+    "question": "Which external source of rules comes from government authorities or industry oversight bodies and carries legal or compliance consequences for non-compliance?",
+    "options": [
+      "Law or regulation",
+      "Internal guideline",
+      "Informal team habit",
+      "Test benchmark"
+    ],
+    "answer": "A",
+    "explanation": "Laws and regulations are legally binding mandates imposed by governments or regulators, distinct from internal corporate policies."
+  },
+  {
+    "id": 1015,
+    "domain": "Security Principles",
+    "question": "A security camera with a visible blinking indicator outside a server room primarily serves which function?",
+    "options": [
+      "Deterrence (and detection)",
+      "Data encryption",
+      "Schema validation",
+      "Address translation"
+    ],
+    "answer": "A",
+    "explanation": "Visible cameras deter casual or opportunistic intrusions while recording footage for detection and investigation."
+  },
+  {
+    "id": 1016,
+    "domain": "Security Principles",
+    "question": "An automated alert rule that flags unusual after-hours bulk downloads from a file server is primarily which type of control?",
+    "options": [
+      "Detective control",
+      "Preventive control",
+      "Physical control",
+      "Risk transference"
+    ],
+    "answer": "A",
+    "explanation": "Detective controls identify and alert on suspicious or unauthorized activity as it happens or shortly afterward."
+  },
+  {
+    "id": 1017,
+    "domain": "Security Principles",
+    "question": "Why is 'security through obscurity' considered insufficient as a standalone security strategy?",
+    "options": [
+      "Hiding system details does not fix underlying flaws once an attacker discovers how the system works",
+      "It makes encryption keys mathematically impossible to store",
+      "It prevents legitimate users from ever logging in",
+      "It eliminates all network latency"
+    ],
+    "answer": "A",
+    "explanation": "Relying solely on keeping implementation details secret fails if those details leak; strong controls and sound design must hold up even when mechanisms are known."
+  },
+  {
+    "id": 1018,
+    "domain": "Security Principles",
+    "question": "What does 'asset valuation' accomplish during risk assessment?",
+    "options": [
+      "Helps prioritize protection efforts by estimating how critical or costly an asset is to business operations",
+      "Replaces all technical firewalls with antivirus software",
+      "Deletes historical audit logs automatically",
+      "Guarantees zero vulnerabilities exist"
+    ],
+    "answer": "A",
+    "explanation": "Knowing what an asset is worth operationally, legally, and financially guides where to invest stronger security controls."
+  },
+  {
+    "id": 1019,
+    "domain": "Security Principles",
+    "question": "If a company has no remaining risk after applying controls—or only the small amount left after controls are in place—what is the risk remaining after controls called?",
+    "options": [
+      "Residual risk",
+      "Inherent risk",
+      "Threat actor",
+      "Shadow IT"
+    ],
+    "answer": "A",
+    "explanation": "Residual risk is the risk that remains after existing or planned controls are applied; inherent risk is the risk before controls."
+  },
+  {
+    "id": 1020,
+    "domain": "Security Principles",
+    "question": "What is 'inherent risk' in risk management?",
+    "options": [
+      "The level of risk present before any security controls or mitigations are applied",
+      "The cost of renewing a software license",
+      "The time required to reboot a router",
+      "The number of user accounts in a directory"
+    ],
+    "answer": "A",
+    "explanation": "Inherent risk reflects natural exposure to threats and vulnerabilities prior to implementing risk-reducing controls."
+  },
+  {
+    "id": 1021,
+    "domain": "Security Principles",
+    "question": "Which principle ensures that critical information or systems are not dependent on a single person, device, or component that could fail or become unavailable?",
+    "options": [
+      "Eliminating single points of failure / redundancy",
+      "Password reuse",
+      "Default-allow routing",
+      "Unencrypted backups"
+    ],
+    "answer": "A",
+    "explanation": "Redundancy and avoiding single points of failure keep operations resilient when an individual component or person is unavailable."
+  },
+  {
+    "id": 1022,
+    "domain": "Security Principles",
+    "question": "A company requires two separate administrators to enter distinct parts of a master recovery key before vault access is unlocked. What concept is this?",
+    "options": [
+      "Split knowledge (and dual control)",
+      "Public key pinning",
+      "Session fixation",
+      "Port forwarding"
+    ],
+    "answer": "A",
+    "explanation": "Splitting secret knowledge across multiple custodians ensures no single person holds the complete secret alone."
+  },
+  {
+    "id": 1023,
+    "domain": "Security Principles",
+    "question": "Why should organizations align security goals with business objectives rather than treating security in isolation?",
+    "options": [
+      "Security supports business enablement and protects what the business values without creating unnecessary friction",
+      "Business goals never involve sensitive data",
+      "Security teams do not need budget approval",
+      "Compliance replaces risk management"
+    ],
+    "answer": "A",
+    "explanation": "Effective security enables safe business operations and protects high-value outcomes rather than obstructing work for its own sake."
+  },
+  {
+    "id": 1024,
+    "domain": "Security Principles",
+    "question": "Which security control category includes fences, security guards, badge readers, and environmental controls like fire suppression and HVAC?",
+    "options": [
+      "Physical controls",
+      "Administrative controls",
+      "Cryptographic controls",
+      "Detective logs"
+    ],
+    "answer": "A",
+    "explanation": "Physical controls protect facilities, hardware, and people in the physical environment."
+  },
+  {
+    "id": 1025,
+    "domain": "Security Principles",
+    "question": "Which security control category includes firewalls, access control lists, encryption, and endpoint detection software?",
+    "options": [
+      "Technical (logical) controls",
+      "Physical controls",
+      "Personnel policies",
+      "Legal contracts"
+    ],
+    "answer": "A",
+    "explanation": "Technical or logical controls use hardware, software, and firmware to enforce access and protect data."
+  },
+  {
+    "id": 1026,
+    "domain": "Security Principles",
+    "question": "When an organization updates its security policy after a major industry breach or organizational merger, why is policy maintenance necessary?",
+    "options": [
+      "Outdated policies fail to address new threats, technologies, and business realities",
+      "Policies only need to be written once at founding",
+      "Updates remove accountability from managers",
+      "Policies replace technical configurations"
+    ],
+    "answer": "A",
+    "explanation": "Policies must be reviewed and updated periodically so rules stay aligned with current risks, systems, and organizational structure."
+  },
+  {
+    "id": 1027,
+    "domain": "Security Principles",
+    "question": "What is the main difference between a standard and a guideline?",
+    "options": [
+      "A standard is mandatory and uniform, whereas a guideline is recommended and flexible",
+      "A guideline is legally binding law, whereas a standard is optional",
+      "A standard is a physical lock, whereas a guideline is a firewall",
+      "There is no difference between them"
+    ],
+    "answer": "A",
+    "explanation": "Standards set mandatory baselines or requirements, while guidelines offer optional recommendations."
+  },
+  {
+    "id": 1028,
+    "domain": "Security Principles",
+    "question": "Which phrase best describes 'risk' in information security?",
+    "options": [
+      "The potential for an adverse outcome when a threat exploits a vulnerability, weighed by likelihood and impact",
+      "A software patch released by a vendor",
+      "A user's forgotten password",
+      "A backup tape stored in a safe"
+    ],
+    "answer": "A",
+    "explanation": "Risk captures the potential harm from a threat exploiting a vulnerability, evaluated in terms of likelihood and impact."
+  },
+  {
+    "id": 1029,
+    "domain": "Security Principles",
+    "question": "If a vulnerability is present in software, but there is no realistic threat or business exposure, what does that mean for risk?",
+    "options": [
+      "Risk depends on both vulnerability and threat/impact—a flaw without viable exploitation or impact poses lower practical risk",
+      "The vulnerability automatically causes a critical outage",
+      "The system must be physically destroyed immediately",
+      "Confidentiality is permanently lost"
+    ],
+    "answer": "A",
+    "explanation": "Risk evaluation considers threats, vulnerabilities, likelihood, and impact together rather than viewing a flaw in isolation."
+  },
+  {
+    "id": 1030,
+    "domain": "Security Principles",
+    "question": "Why is 'least privilege' important even for trusted employees?",
+    "options": [
+      "Even trusted users can make mistakes or have their accounts compromised, so limiting access reduces potential damage",
+      "Trusted users never need access to work files",
+      "It removes the need for audit logging",
+      "It speeds up internet browsing"
+    ],
+    "answer": "A",
+    "explanation": "Human error and account compromise can happen to anyone; limiting privileges restricts how much damage can occur."
+  },
+  {
+    "id": 1031,
+    "domain": "Security Principles",
+    "question": "A retail store decides not to offer an online payment portal at all to avoid online payment fraud risks. Which risk treatment is this?",
+    "options": [
+      "Risk avoidance",
+      "Risk transference",
+      "Risk acceptance",
+      "Deterrence"
+    ],
+    "answer": "A",
+    "explanation": "Avoiding the activity altogether eliminates the specific risk associated with that activity."
+  },
+  {
+    "id": 1032,
+    "domain": "Security Principles",
+    "question": "Adding input validation and parameterized queries to a web form to reduce injection flaws is an example of:",
+    "options": [
+      "Risk mitigation",
+      "Risk avoidance",
+      "Risk transference",
+      "Risk acceptance"
+    ],
+    "answer": "A",
+    "explanation": "Implementing technical fixes that reduce the likelihood or severity of flaws is risk mitigation."
+  },
+  {
+    "id": 1033,
+    "domain": "Security Principles",
+    "question": "Which CIA triad attribute is most directly threatened when an attacker modifies log files or financial records without authorization?",
+    "options": [
+      "Integrity",
+      "Confidentiality",
+      "Availability",
+      "Anomymity"
+    ],
+    "answer": "A",
+    "explanation": "Unauthorized alteration of data directly compromises integrity."
+  },
+  {
+    "id": 1034,
+    "domain": "Security Principles",
+    "question": "Which CIA triad attribute is most directly affected when a denial-of-service attack takes a customer portal offline?",
+    "options": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "Non-repudiation"
+    ],
+    "answer": "A",
+    "explanation": "Preventing authorized users from accessing a service disrupts availability."
+  },
+  {
+    "id": 1035,
+    "domain": "Security Principles",
+    "question": "Which CIA triad attribute is most directly threatened when an unencrypted backup drive is stolen?",
+    "options": [
+      "Confidentiality",
+      "Integrity",
+      "Availability",
+      "Fault tolerance"
+    ],
+    "answer": "A",
+    "explanation": "Exposure of unencrypted sensitive data to unauthorized parties threatens confidentiality."
+  },
+  {
+    "id": 1036,
+    "domain": "Security Principles",
+    "question": "Why is non-repudiation valuable in electronic commerce and financial transactions?",
+    "options": [
+      "It provides strong evidence tying an action or message to a specific sender so they cannot easily deny it",
+      "It compresses large video files faster",
+      "It hides IP addresses from routers",
+      "It disables firewall rules"
+    ],
+    "answer": "A",
+    "explanation": "Non-repudiation gives verifiable proof of origin/authenticity for accountability and dispute resolution."
+  },
+  {
+    "id": 1037,
+    "domain": "Security Principles",
+    "question": "What is a 'threat actor'?",
+    "options": [
+      "An individual, group, or organization capable of launching attacks or causing harm to systems or data",
+      "A backup schedule for databases",
+      "A standard cable connector",
+      "A password policy document"
+    ],
+    "answer": "A",
+    "explanation": "A threat actor is an entity—such as a cybercriminal, insider, or nation-state group—that may pose a threat."
+  },
+  {
+    "id": 1038,
+    "domain": "Security Principles",
+    "question": "In governance, what role does a 'procedure' play relative to a 'policy'?",
+    "options": [
+      "A procedure gives detailed step-by-step instructions to execute tasks that support a policy",
+      "A procedure overrides executive leadership mandates",
+      "A procedure is an external government law",
+      "A procedure is a hardware firewall"
+    ],
+    "answer": "A",
+    "explanation": "Policies state what must be done at a high level; procedures explain how to perform specific steps consistently."
+  },
+  {
+    "id": 1039,
+    "domain": "Security Principles",
+    "question": "Why should security awareness training be ongoing rather than a one-time onboarding slide deck?",
+    "options": [
+      "Threats evolve and employees need periodic reinforcement to stay vigilant and remember procedures",
+      "Employees memorize every rule after one reading",
+      "Training replaces all technical controls",
+      "Laws forbid annual training"
+    ],
+    "answer": "A",
+    "explanation": "Ongoing training keeps security habits fresh as attack techniques and organizational tools change."
+  },
+  {
+    "id": 1040,
+    "domain": "Security Principles",
+    "question": "Which action best demonstrates ethical responsibility when a security practitioner discovers a serious vulnerability affecting users?",
+    "options": [
+      "Report it responsibly through proper channels and prioritize protecting affected people and public safety",
+      "Exploit it for personal gain",
+      "Ignore it because it is outside a ticket queue",
+      "Publish sensitive user data publicly"
+    ],
+    "answer": "A",
+    "explanation": "Acting ethically and prioritizing public protection and responsible remediation aligns with core security ethics."
+  },
+  {
+    "id": 1041,
+    "domain": "Security Principles",
+    "question": "What is the purpose of establishing a baseline configuration for servers and workstations?",
+    "options": [
+      "To create a known, hardened, standardized starting state and detect unauthorized drift",
+      "To enable all default services and guest accounts",
+      "To bypass operating system updates",
+      "To disable system clocks"
+    ],
+    "answer": "A",
+    "explanation": "Baselines standardize secure configurations and make unauthorized changes easier to spot."
+  },
+  {
+    "id": 1042,
+    "domain": "Security Principles",
+    "question": "Which concept refers to ensuring that a system's security posture is maintained continuously over time rather than checked only once?",
+    "options": [
+      "Continuous monitoring / ongoing assessment",
+      "One-time checklist",
+      "Security obscurity",
+      "Data deletion"
+    ],
+    "answer": "A",
+    "explanation": "Continuous monitoring helps detect new vulnerabilities, configuration drift, and threats as environments change."
+  },
+  {
+    "id": 1043,
+    "domain": "Security Principles",
+    "question": "Why is documenting asset ownership important in an organization?",
+    "options": [
+      "Clear ownership ensures someone is accountable for classifying the asset, reviewing access, and maintaining controls",
+      "Owners never need to know what data they manage",
+      "It eliminates the need for risk assessments",
+      "It automatically encrypts all disks"
+    ],
+    "answer": "A",
+    "explanation": "Asset owners hold clear accountability for managing risk and appropriate controls for their assigned assets."
+  },
+  {
+    "id": 1044,
+    "domain": "Security Principles",
+    "question": "A company uses dual-sided badges and turnstiles at lobby entrances. Which combined control types are represented?",
+    "options": [
+      "Physical and preventive (with detective logging if badge swipes are recorded)",
+      "Only administrative controls",
+      "Only cryptographic controls",
+      "Only corrective controls"
+    ],
+    "answer": "A",
+    "explanation": "Turnstiles and badge readers physically prevent unauthorized entry and can log access for detection."
+  },
+  {
+    "id": 1045,
+    "domain": "Security Principles",
+    "question": "Which statement best describes 'acceptable risk'?",
+    "options": [
+      "The level of residual risk an organization is prepared to tolerate after applying controls",
+      "Any risk that costs zero money to ignore",
+      "A risk that has already caused bankruptcy",
+      "An unpatched critical server on the public internet"
+    ],
+    "answer": "A",
+    "explanation": "Acceptable risk is the residual risk level aligned with organizational risk appetite and tolerance."
+  },
+  {
+    "id": 1046,
+    "domain": "Security Principles",
+    "question": "When leadership reviews risk assessment findings, whose sign-off is typically required to formally accept a high or notable residual risk?",
+    "options": [
+      "Appropriate management or risk owner with authority over the affected business area",
+      "An uninvolved third-party delivery driver",
+      "A guest visitor on Wi-Fi",
+      "An automated antivirus scan"
+    ],
+    "answer": "A",
+    "explanation": "Risk acceptance should be formally approved by authorized leadership/management who own the business impact."
+  },
+  {
+    "id": 1047,
+    "domain": "Security Principles",
+    "question": "What is a 'compensating control' most useful for?",
+    "options": [
+      "Mitigating risk when a primary control cannot be implemented immediately due to technical or operational constraints",
+      "Replacing all policies with guesswork",
+      "Disabling MFA for administrators",
+      "Deleting audit logs"
+    ],
+    "answer": "A",
+    "explanation": "Compensating controls provide alternative protection when direct implementation of a preferred control isn't feasible."
+  },
+  {
+    "id": 1048,
+    "domain": "Security Principles",
+    "question": "Which principle recommends separating high-risk operational duties so no single person can both initiate and approve a sensitive action?",
+    "options": [
+      "Separation of duties",
+      "Single point of failure",
+      "Fail-open",
+      "Data remanence"
+    ],
+    "answer": "A",
+    "explanation": "Separation of duties prevents single-person abuse or undetected error in critical workflows."
+  },
+  {
+    "id": 1049,
+    "domain": "Security Principles",
+    "question": "Why should security controls be evaluated for usability as well as technical strength?",
+    "options": [
+      "Overly cumbersome controls push users toward workarounds that weaken security",
+      "Usability is unrelated to human behavior",
+      "Hard-to-use systems never have bugs",
+      "Users never create workarounds"
+    ],
+    "answer": "A",
+    "explanation": "If a security process is too painful to follow, people may look for risky workarounds; balanced design improves compliance."
+  },
+  {
+    "id": 1050,
+    "domain": "Security Principles",
+    "question": "What is the primary purpose of a security governance framework?",
+    "options": [
+      "To align security strategy, policies, roles, risk management, and compliance with organizational goals",
+      "To replace all network switches",
+      "To write application source code",
+      "To eliminate backups"
+    ],
+    "answer": "A",
+    "explanation": "Governance provides structure, accountability, and alignment so security supports the organization's mission and risk posture."
+  }
+]
