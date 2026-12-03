@@ -31,13 +31,6 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
     @media print {
       .no-print {
         display: none !important;
@@ -81,6 +74,14 @@
       <div class="flex items-center gap-2 flex-wrap">
         <button
           type="button"
+          onclick="openGitHubActionModal()"
+          class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 transition"
+        >
+          GitHub Action Setup
+        </button>
+
+        <button
+          type="button"
           onclick="triggerQuickJsonUpload()"
           class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition"
         >
@@ -95,7 +96,7 @@
           onclick="openJsonDrawer()"
           class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 transition"
         >
-          JSON Editor &amp; Bank
+          JSON Editor
         </button>
 
         <!-- Exam-Only Controls (Shown when taking/reviewing an exam) -->
@@ -176,20 +177,20 @@
                 Loading Question Bank...
               </span>
               <span id="status-source-pill" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
-                Checking ./question-bank/manifest.json
+                Static ./question-bank/manifest.json
               </span>
             </div>
             <p id="status-banner-detail" class="text-xs sm:text-sm text-slate-600 mt-1">
-              Attempting to load domain JSON files from the manifest. If unavailable locally or prior to creating the folder on GitHub Pages, the built-in starter bank across all 5 ISC2 CC domains is ready immediately.
+              Loading static domain files listed in ./question-bank/manifest.json with zero GitHub API calls. Falls back to the built-in 5-domain starter bank when offline, over file://, or before manifest.json is deployed.
             </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 flex-shrink-0">
+        <div class="flex items-center gap-2 flex-shrink-0 flex-wrap">
           <button
             type="button"
-            onclick="loadManifestBank(true)"
-            class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
+            onclick="reloadManifestBank(true)"
+            class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
           >
             Reload Manifest
           </button>
@@ -667,18 +668,110 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 mt-12 no-print">
-    ISC2 Certified in Cybersecurity (CC) Exam Simulator &bull; Supports <code class="text-slate-700">./question-bank/manifest.json</code> &amp; custom JSON imports
+    ISC2 Certified in Cybersecurity (CC) Exam Simulator &bull; Static <code class="text-slate-700">./question-bank/manifest.json</code> + GitHub Action Workflow
   </footer>
 
   <!-- =========================================================
-       JSON BANK EDITOR, UPLOAD & MANIFEST HELPER DRAWER
+       GITHUB ACTION SETUP MODAL
+       ========================================================= -->
+  <div id="github-action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Drop &amp; Push Automation</span>
+          <h2 class="text-lg font-extrabold text-slate-900">GitHub Action + manifest.json Setup</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeGitHubActionModal()"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition"
+          aria-label="Close GitHub Action setup"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6 text-sm">
+        <p class="text-slate-600 leading-relaxed">
+          Drop any new <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">.json</code> question-array file into <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">question-bank/</code> and push to <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">main</code>. The workflow automatically rebuilds <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">question-bank/manifest.json</code> so visitors load static files with zero GitHub REST API rate-limit usage.
+        </p>
+
+        <!-- Workflow File -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+              .github/workflows/update-manifest.yml
+            </span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="copyWorkflowTemplate()"
+                class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
+              >
+                Copy Workflow
+              </button>
+              <button
+                type="button"
+                onclick="downloadWorkflowTemplate()"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+              >
+                Download .yml
+              </button>
+            </div>
+          </div>
+          <pre id="workflow-code-preview" class="font-mono text-xs p-4 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+        <!-- Python Generator Script -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+              scripts/generate_manifest.py
+            </span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="copyGeneratorScript()"
+                class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
+              >
+                Copy Script
+              </button>
+              <button
+                type="button"
+                onclick="downloadGeneratorScript()"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+              >
+                Download .py
+              </button>
+            </div>
+          </div>
+          <pre id="generator-code-preview" class="font-mono text-xs p-4 rounded-xl bg-slate-950 text-sky-300 overflow-x-auto leading-relaxed max-h-72"></pre>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button
+          type="button"
+          onclick="closeGitHubActionModal()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JSON BANK EDITOR & UPLOAD DRAWER
        ========================================================= -->
   <div id="json-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end no-print">
     <div class="bg-white w-full max-w-2xl h-full shadow-2xl border-l border-slate-200 flex flex-col">
       <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Question Bank Manager</span>
-          <h2 class="text-lg font-extrabold text-slate-900">Upload, Edit JSON &amp; Download Templates</h2>
+          <h2 class="text-lg font-extrabold text-slate-900">Upload, Edit JSON &amp; Export</h2>
         </div>
         <button
           type="button"
@@ -707,7 +800,7 @@
             </label>
           </div>
           <p class="text-xs text-slate-500">
-            Accepts a top-level array <code class="bg-slate-200 px-1 rounded">[{ id, domain, question, options: [4 strings], answer, explanation }]</code>, object options, or <code class="bg-slate-200 px-1 rounded">{ "questions": [...] }</code>.
+            Requires a top-level JSON array <code class="bg-slate-200 px-1 rounded">[{ id, domain, question, options: [4 strings], answer, explanation }]</code>.
           </p>
         </div>
 
@@ -738,7 +831,7 @@
           </p>
         </div>
 
-        <!-- Helper Downloads for GitHub Pages / Manifest Setup -->
+        <!-- Helper Actions -->
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -766,7 +859,7 @@
         <!-- JSON Textarea Editor -->
         <div>
           <label for="drawer-json-textarea" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-            JSON Editor
+            JSON Editor (Top-Level Array)
           </label>
           <textarea
             id="drawer-json-textarea"
@@ -832,8 +925,7 @@
 
   <script>
     /**
-     * Default Manifest & Domain Layout for GitHub Pages:
-     * ./question-bank/manifest.json -> { domains: [{ name, weight, file }] }
+     * Static Manifest Path (zero GitHub Contents API requests to avoid 60 req/hr rate limits)
      */
     const DEFAULT_MANIFEST_URL = './question-bank/manifest.json';
 
@@ -841,32 +933,153 @@
       {
         name: 'Security Principles',
         weight: 0.26,
-        file: './question-bank/security-principles.json'
+        file: 'question-bank/security-principles.json'
       },
       {
         name: 'Business Continuity, DR & Incident Response',
         weight: 0.10,
-        file: './question-bank/bc-dr-incident-response.json'
+        file: 'question-bank/bc-dr-incident-response.json'
       },
       {
         name: 'Access Controls Concepts',
         weight: 0.22,
-        file: './question-bank/access-controls.json'
+        file: 'question-bank/access-controls.json'
       },
       {
         name: 'Network Security',
         weight: 0.24,
-        file: './question-bank/network-security.json'
+        file: 'question-bank/network-security.json'
       },
       {
         name: 'Security Operations',
         weight: 0.18,
-        file: './question-bank/security-operations.json'
+        file: 'question-bank/security-operations.json'
       }
     ];
 
+    const GITHUB_ACTION_WORKFLOW_YML = `name: Update Question Bank Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'question-bank/*.json'
+      - '!question-bank/manifest.json'
+      - 'scripts/generate_manifest.py'
+      - '.github/workflows/update-manifest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate question-bank/manifest.json
+        run: python scripts/generate_manifest.py
+
+      - name: Commit updated manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add question-bank/manifest.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update question-bank/manifest.json"
+            git push
+          fi
+`;
+
+    const GENERATE_MANIFEST_PY = `import glob
+import json
+import os
+
+BANK_DIR = "question-bank"
+MANIFEST_PATH = os.path.join(BANK_DIR, "manifest.json")
+
+DEFAULT_WEIGHTS = {
+    "Security Principles": 0.26,
+    "Business Continuity, DR & Incident Response": 0.10,
+    "Access Controls Concepts": 0.22,
+    "Network Security": 0.24,
+    "Security Operations": 0.18,
+}
+
+existing_weights = {}
+exam_title = "ISC2 Certified in Cybersecurity (CC)"
+
+if os.path.exists(MANIFEST_PATH):
+    try:
+        with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+            prev = json.load(f)
+        if isinstance(prev, dict):
+            if isinstance(prev.get("exam_title"), str) and prev["exam_title"].strip():
+                exam_title = prev["exam_title"].strip()
+            for item in prev.get("domains", []):
+                if isinstance(item, dict) and item.get("name") and isinstance(item.get("weight"), (int, float)):
+                    existing_weights[item["name"]] = float(item["weight"])
+    except Exception:
+        pass
+
+domain_entries = {}
+json_files = sorted(glob.glob(os.path.join(BANK_DIR, "*.json")))
+
+for path in json_files:
+    if os.path.abspath(path) == os.path.abspath(MANIFEST_PATH):
+        continue
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as exc:
+        print(f"Skipping invalid JSON {path}: {exc}")
+        continue
+
+    if not isinstance(data, list) or len(data) == 0:
+        print(f"Skipping non-array or empty JSON {path}")
+        continue
+
+    rel_path = path.replace(os.sep, "/")
+    counts_by_domain = {}
+    for q in data:
+        if isinstance(q, dict):
+            dname = str(q.get("domain") or "Uncategorized").strip() or "Uncategorized"
+            counts_by_domain[dname] = counts_by_domain.get(dname, 0) + 1
+
+    for dname, cnt in counts_by_domain.items():
+        key = (dname, rel_path)
+        if key not in domain_entries:
+            weight = existing_weights.get(dname, DEFAULT_WEIGHTS.get(dname, 0.0))
+            domain_entries[key] = {
+                "name": dname,
+                "weight": weight,
+                "file": rel_path,
+                "question_count": 0,
+            }
+        domain_entries[key]["question_count"] += cnt
+
+manifest = {
+    "exam_title": exam_title,
+    "domains": list(domain_entries.values()),
+}
+
+with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2, ensure_ascii=False)
+    f.write("\\n")
+
+print(f"Updated {MANIFEST_PATH} with {len(manifest['domains'])} domain entries.")
+`;
+
     /**
-     * Built-in Starter Bank across all 5 ISC2 CC Domains (used when manifest is not yet present or opened via file://)
+     * Built-in Fallback Starter Bank across all 5 ISC2 CC Domains
      */
     const BUILTIN_STARTER_QUESTIONS = [
       {
@@ -1040,25 +1253,23 @@
      * Application State
      */
     const state = {
-      bankQuestions: [],            // All loaded questions across domains
-      domainWeights: {},            // { [domainName]: number }
-      selectedDomains: new Set(),   // Domains selected on Setup screen
-      questionCountMode: 20,        // number or 'all'
-      customQuestionCount: 20,      // numeric count input
+      bankQuestions: [],
+      domainWeights: {},
+      selectedDomains: new Set(),
+      questionCountMode: 20,
+      customQuestionCount: 20,
       randomizeQuestions: true,
       shuffleChoices: false,
       timerEnabled: true,
       timerMinutes: 60,
 
-      // Active Session State
-      view: 'setup',                // 'setup' | 'exam'
-      sessionQuestions: [],         // Questions dealt for current exam attempt
-      userAnswers: {},              // { [qId]: 'A' | 'B' | 'C' | 'D' }
-      flaggedIds: new Set(),        // Set of qId
+      view: 'setup',
+      sessionQuestions: [],
+      userAnswers: {},
+      flaggedIds: new Set(),
       submitted: false,
-      reviewFilter: 'all',          // 'all' | 'wrong' | 'unanswered' | 'flagged'
+      reviewFilter: 'all',
 
-      // Timer Runtime State
       secondsLeft: 3600,
       initialSeconds: 3600,
       timerRunning: false,
@@ -1069,43 +1280,45 @@
      * App Initialization
      */
     window.onload = async function () {
-      try {
-        await initializeQuestionBank();
-      } catch (err) {
-        console.error('Initialization error:', err);
-        useStarterBank('Starter bank loaded after unexpected initialization error.', 'warning');
-      }
-    };
+      document.getElementById('workflow-code-preview').textContent = GITHUB_ACTION_WORKFLOW_YML.trim();
+      document.getElementById('generator-code-preview').textContent = GENERATE_MANIFEST_PY.trim();
 
-    /**
-     * Attempt to load ./question-bank/manifest.json and domain JSON files; fall back cleanly to starter bank
-     */
-    async function initializeQuestionBank() {
-      // Populate weights from official defaults first
       OFFICIAL_CC_DOMAINS.forEach(d => {
         state.domainWeights[d.name] = d.weight;
       });
 
-      await loadManifestBank(false);
-    }
-
-    async function loadManifestBank(showFeedbackToast) {
-      const isFileProtocol = window.location.protocol === 'file:';
-      if (isFileProtocol) {
+      try {
+        await reloadManifestBank(false);
+      } catch (err) {
+        console.error('Initialization error:', err);
         useStarterBank(
-          'Opened locally via file:// — browser security restricts fetching local JSON folders automatically. Using the built-in starter bank across all 5 CC domains, or click "Upload Custom JSON" anytime.',
-          'info',
-          'Local file:// Mode (Starter Bank)'
+          'Fallback starter bank loaded after unexpected error. You can upload a custom JSON bank anytime.',
+          'warning',
+          'Fallback Starter Bank'
         );
-        if (showFeedbackToast) showToast('Using starter bank in local file:// mode.');
+      }
+    };
+
+    /**
+     * Static ./question-bank/manifest.json loader (zero GitHub Contents API requests)
+     */
+    async function reloadManifestBank(showFeedbackToast = false) {
+      if (window.location.protocol === 'file:') {
+        useStarterBank(
+          'Opened via file:// — browsers block local folder fetch() requests. Using the built-in 5-domain starter bank, or use "Upload Custom JSON".',
+          'info',
+          'Fallback Starter Bank (file://)'
+        );
+        if (showFeedbackToast) showToast('Using fallback starter bank in file:// mode.');
         return;
       }
 
       try {
         const manifestRes = await fetch(DEFAULT_MANIFEST_URL, { cache: 'no-store' });
         if (!manifestRes.ok) {
-          throw new Error(`Manifest request returned HTTP ${manifestRes.status}`);
+          throw new Error(`HTTP ${manifestRes.status}`);
         }
+
         const manifestData = await manifestRes.json();
         if (!manifestData || !Array.isArray(manifestData.domains) || manifestData.domains.length === 0) {
           throw new Error('manifest.json must contain a non-empty "domains" array.');
@@ -1115,67 +1328,72 @@
         const loadedFiles = [];
         const failedFiles = [];
 
-        for (const domEntry of manifestData.domains) {
-          if (!domEntry || !domEntry.file) continue;
-          const domName = domEntry.name || 'General CC Domain';
-          if (typeof domEntry.weight === 'number') {
-            state.domainWeights[domName] = domEntry.weight;
+        for (const entry of manifestData.domains) {
+          if (!entry || !entry.file) continue;
+          const domName = entry.name || 'General CC Domain';
+          if (typeof entry.weight === 'number') {
+            state.domainWeights[domName] = entry.weight;
           }
 
+          const resolvedFile = entry.file.startsWith('./') || entry.file.startsWith('/')
+            ? entry.file
+            : `./${entry.file}`;
+
           try {
-            const qRes = await fetch(domEntry.file, { cache: 'no-store' });
+            const qRes = await fetch(resolvedFile, { cache: 'no-store' });
             if (!qRes.ok) {
               throw new Error(`HTTP ${qRes.status}`);
             }
             const rawJson = await qRes.json();
-            const normalized = normalizeQuestionInput(rawJson, domName);
+            const normalized = normalizeQuestionArrayStrict(rawJson, domName);
             collected.push(...normalized);
-            loadedFiles.push(domEntry.file);
+            loadedFiles.push(entry.file);
           } catch (fileErr) {
-            failedFiles.push(`${domEntry.file} (${fileErr.message})`);
+            failedFiles.push(`${entry.file} (${fileErr.message})`);
           }
         }
 
         if (collected.length === 0) {
-          throw new Error(failedFiles.length > 0 ? failedFiles.join('; ') : 'No questions found in manifest domain files.');
+          throw new Error(failedFiles.length > 0 ? failedFiles.join('; ') : 'No valid questions in domain files.');
         }
 
         setBankQuestions(collected);
+
         if (failedFiles.length > 0) {
           updateStatusBanner(
-            'Partial Domain Bank Loaded from Manifest',
-            `Loaded ${loadedFiles.length} domain file(s) (${collected.length} questions). Could not fetch: ${failedFiles.join(', ')}.`,
+            'Partial Manifest Bank Loaded (Static)',
+            `Loaded ${loadedFiles.length} domain file(s) (${collected.length} questions) from ./question-bank/manifest.json. Skipped/failed: ${failedFiles.join(', ')}.`,
             'warning',
-            'Manifest Partial'
+            'Manifest (Partial)'
           );
         } else {
           updateStatusBanner(
-            'Domain Question Bank Loaded via Manifest',
-            `Loaded ${collected.length} questions across ${getDistinctDomains(collected).length} domain file(s) from ./question-bank/manifest.json.`,
+            'Static Manifest Bank Loaded',
+            `Loaded ${collected.length} questions across ${getDistinctDomains(collected).length} domain file(s) from ./question-bank/manifest.json (0 GitHub API calls used).`,
             'success',
-            'Manifest Active'
+            'Static Manifest'
           );
         }
 
         if (showFeedbackToast) {
-          showToast(`Loaded ${collected.length} questions from manifest.`);
+          showToast(`Reloaded manifest: ${collected.length} questions ready.`);
         }
       } catch (err) {
         useStarterBank(
-          `Could not load ./question-bank/manifest.json (${err.message}). Using the built-in starter bank across all 5 CC domains—you can upload custom JSON or add ./question-bank/manifest.json on GitHub Pages anytime.`,
+          `Could not load ./question-bank/manifest.json (${err.message}). Using the built-in 5-domain fallback starter bank until manifest.json is deployed or custom JSON is uploaded.`,
           'info',
-          'Starter Bank Active'
+          'Fallback Starter Bank'
         );
         if (showFeedbackToast) {
-          showToast('Manifest not found; keeping starter bank active.');
+          showToast('manifest.json unavailable; using fallback starter bank.');
         }
       }
     }
 
-    function useStarterBank(detailMsg, tone = 'info', pillText = 'Starter Bank') {
+    function useStarterBank(detailMsg, tone = 'info', pillText = 'Fallback Starter Bank') {
       setBankQuestions(BUILTIN_STARTER_QUESTIONS);
       updateStatusBanner(
-        'Built-in Starter Question Bank Active',
+        'Built-in Fallback Starter Bank Active',
         detailMsg,
         tone,
         pillText
@@ -1201,75 +1419,42 @@
     }
 
     /**
-     * Flexible Schema Normalizer:
-     * Supports:
-     * - Top-level array [{ id, domain, question, options: [4 strings], answer: "A"|"B"|"C"|"D" or 0-3, explanation }]
-     * - Object options { A: "...", B: "...", C: "...", D: "..." }
-     * - Wrapped { questions: [...] } or { items: [...] }
+     * Strict Validator for Top-Level Array of Question Objects with 4-Element "options" Array
      */
-    function normalizeQuestionInput(rawData, fallbackDomain = 'General CC Domain') {
-      let arr = rawData;
-      if (!Array.isArray(arr) && rawData && typeof rawData === 'object') {
-        if (Array.isArray(rawData.questions)) arr = rawData.questions;
-        else if (Array.isArray(rawData.items)) arr = rawData.items;
-      }
-
-      if (!Array.isArray(arr) || arr.length === 0) {
-        throw new Error('JSON must contain a non-empty array of question objects (or { "questions": [...] }).');
+    function normalizeQuestionArrayStrict(rawData, fallbackDomain = 'General CC Domain') {
+      if (!Array.isArray(rawData) || rawData.length === 0) {
+        throw new Error('JSON must be a non-empty array of question objects.');
       }
 
       const letters = ['A', 'B', 'C', 'D'];
 
-      return arr.map((q, idx) => {
-        if (!q || typeof q !== 'object') {
-          throw new Error(`Entry #${idx + 1} must be a JSON object.`);
+      return rawData.map((q, idx) => {
+        if (!q || typeof q !== 'object' || Array.isArray(q)) {
+          throw new Error(`Question ${idx + 1} must be a JSON object.`);
         }
 
-        const prompt = typeof q.question === 'string'
-          ? q.question.trim()
-          : (typeof q.prompt === 'string' ? q.prompt.trim() : '');
+        const prompt = typeof q.question === 'string' ? q.question.trim() : '';
         if (!prompt) {
-          throw new Error(`Question #${idx + 1} is missing non-empty "question" text.`);
+          throw new Error(`Question ${idx + 1} must have a non-empty "question" string.`);
         }
 
-        // Parse 4 options from array or A-D object
-        let fourOptions = null;
-        if (Array.isArray(q.options)) {
-          if (q.options.length !== 4 || q.options.some(opt => typeof opt !== 'string' || !opt.trim())) {
-            throw new Error(`Question #${idx + 1} "options" array must contain 4 non-empty strings.`);
-          }
-          fourOptions = q.options.map(opt => opt.trim());
-        } else if (q.options && typeof q.options === 'object') {
-          const vals = letters.map(l => q.options[l] ?? q.options[l.toLowerCase()]);
-          if (vals.some(v => typeof v !== 'string' || !v.trim())) {
-            throw new Error(`Question #${idx + 1} "options" object must provide non-empty A, B, C, and D strings.`);
-          }
-          fourOptions = vals.map(v => v.trim());
-        } else {
-          throw new Error(`Question #${idx + 1} is missing "options" (4 strings).`);
+        if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(opt => typeof opt !== 'string' || !opt.trim())) {
+          throw new Error(`Question ${idx + 1} must have an "options" array of exactly 4 non-empty strings.`);
         }
+        const fourOptions = q.options.map(opt => opt.trim());
 
-        // Parse correct answer ("A"-"D" or 0-3 index or matching option string)
         let answerLetter = null;
-        const rawAns = q.answer !== undefined ? q.answer : q.correct;
-
-        if (typeof rawAns === 'number' && Number.isInteger(rawAns) && rawAns >= 0 && rawAns <= 3) {
-          answerLetter = letters[rawAns];
-        } else if (typeof rawAns === 'string') {
-          const trimmed = rawAns.trim();
-          const upper = trimmed.toUpperCase();
+        if (typeof q.answer === 'string') {
+          const upper = q.answer.trim().toUpperCase();
           if (letters.includes(upper)) {
             answerLetter = upper;
-          } else if (['0', '1', '2', '3'].includes(upper)) {
-            answerLetter = letters[Number(upper)];
-          } else {
-            const matchIdx = fourOptions.findIndex(o => o.toLowerCase() === trimmed.toLowerCase());
-            if (matchIdx !== -1) answerLetter = letters[matchIdx];
           }
+        } else if (typeof q.answer === 'number' && Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3) {
+          answerLetter = letters[q.answer];
         }
 
         if (!answerLetter) {
-          throw new Error(`Question #${idx + 1} has invalid "answer" (${JSON.stringify(rawAns)}). Use "A"–"D" or 0–3.`);
+          throw new Error(`Question ${idx + 1} must have a valid "answer" ("A", "B", "C", or "D").`);
         }
 
         const domainName = typeof q.domain === 'string' && q.domain.trim()
@@ -1278,7 +1463,7 @@
 
         const explanation = typeof q.explanation === 'string' && q.explanation.trim()
           ? q.explanation.trim()
-          : 'No detailed explanation provided for this item.';
+          : 'No explanation provided.';
 
         const uniqueId = (q.id !== undefined && q.id !== null && String(q.id).trim() !== '')
           ? `${domainName}::${q.id}::${idx}`
@@ -1311,6 +1496,11 @@
       syncCountBoundsAndDisplay();
     }
 
+    function updateHeaderPoolStats() {
+      document.getElementById('header-pool-count').textContent = state.bankQuestions.length;
+      document.getElementById('header-domain-count').textContent = getDistinctDomains().length;
+    }
+
     function getDistinctDomains(qList = state.bankQuestions) {
       const seen = new Set();
       const order = [];
@@ -1329,11 +1519,6 @@
       return order;
     }
 
-    function updateHeaderPoolStats() {
-      document.getElementById('header-pool-count').textContent = state.bankQuestions.length;
-      document.getElementById('header-domain-count').textContent = getDistinctDomains().length;
-    }
-
     /**
      * Render Setup Screen Domain Checkboxes
      */
@@ -1350,7 +1535,7 @@
         const count = state.bankQuestions.filter(q => q.domain === dom).length;
         const checked = state.selectedDomains.has(dom);
         const weight = state.domainWeights[dom];
-        const weightTag = typeof weight === 'number'
+        const weightTag = typeof weight === 'number' && weight > 0
           ? `<span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${Math.round(weight * 100)}% exam weight</span>`
           : '';
 
@@ -1457,7 +1642,6 @@
         hintEl.textContent = `This session will deal ${effectiveCount} of ${available} available question${available === 1 ? '' : 's'}.`;
       }
 
-      // Highlight active preset button if matching
       document.querySelectorAll('.q-preset-btn').forEach(btn => {
         const p = btn.getAttribute('data-preset');
         const isMatch = (state.questionCountMode === 'all' && p === 'all') ||
@@ -1487,7 +1671,7 @@
     }
 
     /**
-     * Start Exam Session with Random Sampling & Optional Choice Shuffling
+     * Start Exam Session
      */
     function startExamSession() {
       const pool = getPoolForSelectedDomains();
@@ -1501,7 +1685,7 @@
       const timerOn = document.getElementById('opt-timer-enabled').checked;
       const mins = Math.max(1, Math.min(240, parseInt(document.getElementById('opt-timer-minutes').value, 10) || 60));
 
-      let countToDeal = state.questionCountMode === 'all'
+      const countToDeal = state.questionCountMode === 'all'
         ? pool.length
         : Math.min(Math.max(1, parseInt(document.getElementById('custom-question-count').value, 10) || 20), pool.length);
 
@@ -1511,7 +1695,6 @@
       }
       const chosen = workingPool.slice(0, countToDeal);
 
-      // Build session questions (optionally shuffling A/B/C/D while remapping correct letter)
       const letters = ['A', 'B', 'C', 'D'];
       state.sessionQuestions = chosen.map(q => {
         if (!shuffleOpts) {
@@ -1544,7 +1727,6 @@
       state.reviewFilter = 'all';
       state.view = 'exam';
 
-      // Configure Timer
       clearInterval(state.timerInterval);
       state.timerEnabled = timerOn;
       state.timerMinutes = mins;
@@ -1574,7 +1756,6 @@
         timerPill.classList.remove('flex');
       }
 
-      // Switch to Exam View
       document.getElementById('setup-view').classList.add('hidden');
       document.getElementById('exam-view').classList.remove('hidden');
       document.getElementById('results-panel').classList.add('hidden');
@@ -1701,6 +1882,7 @@
           }
         }
 
+        const domSafeId = encodeURIComponent(q.id);
         const optionsHtml = letters.map(letter => {
           const isChecked = selected === letter;
           const isRight = q.renderedCorrect === letter;
@@ -1727,7 +1909,6 @@
             }
           }
 
-          const domSafeId = encodeURIComponent(q.id);
           return `
             <label class="flex items-start sm:items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border transition select-none ${labelCls}">
               <input
@@ -1761,7 +1942,7 @@
         ` : '';
 
         return `
-          <article id="exam-card-${encodeURIComponent(q.id)}" class="bg-white rounded-2xl border ${cardBorder} shadow-2xs p-5 sm:p-6 transition scroll-mt-24">
+          <article id="exam-card-${domSafeId}" class="bg-white rounded-2xl border ${cardBorder} shadow-2xs p-5 sm:p-6 transition scroll-mt-24">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
@@ -1775,7 +1956,7 @@
 
               <button
                 type="button"
-                onclick="toggleQuestionFlag('${encodeURIComponent(q.id)}')"
+                onclick="toggleQuestionFlag('${domSafeId}')"
                 class="no-print inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition ${
                   flagged
                     ? 'bg-amber-50 text-amber-800 border-amber-300'
@@ -1950,7 +2131,6 @@
         standingSub.textContent = 'Below 70%; extract wrong answers below for targeted drills.';
       }
 
-      // Per-domain table within this session
       const sessionDomains = [];
       const seenDom = new Set();
       state.sessionQuestions.forEach(q => {
@@ -1995,7 +2175,6 @@
         ? `Focus Domains (<70%): ${weakDomList.join(', ')}`
         : 'All tested domains at or above 70%!';
 
-      // Filter button counts
       document.getElementById('rev-count-all').textContent = total;
       document.getElementById('rev-count-wrong').textContent = wrongOrUnanswered;
       document.getElementById('rev-count-unanswered').textContent = unansweredCount;
@@ -2115,7 +2294,6 @@
         return;
       }
 
-      // Format as a standard re-uploadable question bank array
       const reuploadableBank = records.map((rec, idx) => ({
         id: rec.id ?? `wrong-${idx + 1}`,
         domain: rec.domain,
@@ -2131,6 +2309,39 @@
         'application/json'
       );
       showToast('Downloaded wrong-answers.json (ready to re-upload as a drill bank!)');
+    }
+
+    /**
+     * GitHub Action Setup Modal Handlers
+     */
+    function openGitHubActionModal() {
+      const modal = document.getElementById('github-action-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGitHubActionModal() {
+      const modal = document.getElementById('github-action-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyWorkflowTemplate() {
+      copyToClipboard(GITHUB_ACTION_WORKFLOW_YML.trim(), 'Copied .github/workflows/update-manifest.yml');
+    }
+
+    function downloadWorkflowTemplate() {
+      downloadFile(GITHUB_ACTION_WORKFLOW_YML.trim() + '\n', 'update-manifest.yml', 'text/yaml');
+      showToast('Downloaded update-manifest.yml');
+    }
+
+    function copyGeneratorScript() {
+      copyToClipboard(GENERATE_MANIFEST_PY.trim(), 'Copied scripts/generate_manifest.py');
+    }
+
+    function downloadGeneratorScript() {
+      downloadFile(GENERATE_MANIFEST_PY.trim() + '\n', 'generate_manifest.py', 'text/x-python');
+      showToast('Downloaded generate_manifest.py');
     }
 
     /**
@@ -2171,7 +2382,7 @@
       const mode = document.getElementById('import-mode-merge').checked ? 'merge' : 'replace';
       try {
         const parsed = JSON.parse(rawText);
-        const normalized = normalizeQuestionInput(parsed);
+        const normalized = normalizeQuestionArrayStrict(parsed);
         applyImportedQuestions(normalized, mode, `Applied ${normalized.length} question(s) (${mode}).`);
         closeJsonDrawer();
       } catch (err) {
@@ -2214,7 +2425,7 @@
         const text = String(evt.target.result || '');
         try {
           const parsed = JSON.parse(text);
-          const normalized = normalizeQuestionInput(parsed);
+          const normalized = normalizeQuestionArrayStrict(parsed);
           applyImportedQuestions(normalized, mode, `Imported ${normalized.length} question(s) from "${file.name}".`);
           if (insideDrawer) {
             document.getElementById('drawer-json-textarea').value = JSON.stringify(parsed, null, 2);
@@ -2236,13 +2447,13 @@
 
     function applyImportedQuestions(incoming, mode, successToast) {
       const combined = mode === 'merge'
-        ? [...state.bankQuestions, ...incoming]
-        : incoming;
+        ? deduplicateQuestions([...state.bankQuestions, ...incoming])
+        : deduplicateQuestions(incoming);
 
       setBankQuestions(combined);
       updateStatusBanner(
         'Custom JSON Question Bank Active',
-        `${combined.length} total question(s) loaded across ${getDistinctDomains(combined).length} domain(s).`,
+        `${combined.length} total unique question(s) loaded across ${getDistinctDomains(combined).length} domain(s).`,
         'success',
         'Custom JSON'
       );
@@ -2253,9 +2464,22 @@
       showToast(successToast);
     }
 
+    function deduplicateQuestions(questionList) {
+      const seen = new Set();
+      const out = [];
+      questionList.forEach(q => {
+        const key = `${q.domain.toLowerCase()}||${q.question.toLowerCase().replace(/\s+/g, ' ').trim()}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(q);
+        }
+      });
+      return out;
+    }
+
     function downloadSampleManifest() {
       const manifestTemplate = {
-        exam: 'ISC2 Certified in Cybersecurity (CC)',
+        exam_title: 'ISC2 Certified in Cybersecurity (CC)',
         domains: OFFICIAL_CC_DOMAINS
       };
       downloadFile(JSON.stringify(manifestTemplate, null, 2), 'manifest.json', 'application/json');
@@ -2277,9 +2501,9 @@
 
     function restoreBuiltInStarterBank() {
       useStarterBank(
-        'Restored built-in starter bank across all 5 ISC2 CC domains.',
+        'Restored built-in 5-domain fallback starter bank.',
         'info',
-        'Starter Bank Active'
+        'Fallback Starter Bank'
       );
       document.getElementById('drawer-json-textarea').value = JSON.stringify(BUILTIN_STARTER_QUESTIONS, null, 2);
       hideDrawerFeedback();
