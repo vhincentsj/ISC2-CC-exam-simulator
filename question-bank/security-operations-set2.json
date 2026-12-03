@@ -197,15 +197,15 @@
   {
     "id": 5016,
     "domain": "Security Operations",
-    "question": "A system stores password verifiers. Which approach is most appropriate?",
+    "question": "An organization stores privileged credentials in a centralized vault and releases them only to approved administrators under controlled workflows. What type of solution is this?",
     "options": [
-      "Store plaintext passwords",
-      "Use a unique salt with a password-specific hashing function such as Argon2id, bcrypt, or scrypt",
-      "Use reversible encryption with a shared key only",
-      "Use an unsalted fast general-purpose hash"
+      "Privileged access management",
+      "Data loss prevention",
+      "Network intrusion detection",
+      "File integrity monitoring"
     ],
-    "answer": "B",
-    "explanation": "Salted, deliberately expensive password hashing makes precomputed attacks less effective and slows guessing."
+    "answer": "A",
+    "explanation": "Privileged access management secures, controls, and audits the use of high-impact accounts and credentials."
   },
   {
     "id": 5017,
@@ -223,15 +223,15 @@
   {
     "id": 5018,
     "domain": "Security Operations",
-    "question": "A user encrypts a message using the recipient’s public key. Who can normally decrypt it?",
+    "question": "What is the primary role of a certificate authority (CA) in a public key infrastructure?",
     "options": [
-      "Anyone with the public key",
-      "The sender using any private key",
-      "Any certificate authority",
-      "The recipient using the corresponding private key"
+      "Issue and digitally sign certificates that bind identities to public keys",
+      "Generate every user’s private key and retain it for decryption",
+      "Encrypt all network traffic between two endpoints",
+      "Replace the need for certificate validation"
     ],
-    "answer": "D",
-    "explanation": "In public-key encryption, the public key encrypts and the matching private key decrypts."
+    "answer": "A",
+    "explanation": "A certificate authority validates certificate requests according to its policy and signs certificates that associate an identity with a public key."
   },
   {
     "id": 5019,
@@ -288,15 +288,15 @@
   {
     "id": 5023,
     "domain": "Security Operations",
-    "question": "A storage device is scheduled for disposal and contained confidential information. What should the organization do?",
+    "question": "A company must transport retired storage media containing sensitive information to an approved destruction facility. What should it maintain during transport?",
     "options": [
-      "Sanitize or destroy the media using an approved method appropriate to its sensitivity",
-      "Delete visible filenames only",
-      "Quick-format without validation",
-      "Donate the device without review"
+      "Documented custody and secure handling records",
+      "A public inventory posted on the company website",
+      "A copy of the data on an unencrypted USB drive",
+      "A shared administrator password"
     ],
     "answer": "A",
-    "explanation": "Proper sanitization makes recovery of residual information infeasible before reuse or disposal."
+    "explanation": "Documented custody and secure handling records help prevent loss or tampering and establish accountability until the media is destroyed."
   },
   {
     "id": 5024,
@@ -327,41 +327,41 @@
   {
     "id": 5026,
     "domain": "Security Operations",
-    "question": "A software update is proposed for a production server. What should happen before deployment?",
+    "question": "Before deploying a security-sensitive configuration change, an administrator records the current settings so they can be restored if the change fails. What is this preparation called?",
     "options": [
-      "Install immediately without review",
-      "Disable monitoring during the change",
-      "Delete the previous configuration",
-      "Follow change management, including impact assessment, approval, testing, and rollback planning"
+      "Creating a rollback plan or recovery point",
+      "Performing data classification",
+      "Conducting a penetration test",
+      "Establishing a hot site"
     ],
-    "answer": "D",
-    "explanation": "Change management reduces the risk of outages and unintended security impacts."
+    "answer": "A",
+    "explanation": "A rollback plan defines how to return to a known-good state if a change causes unexpected problems, reducing operational risk."
   },
   {
     "id": 5027,
     "domain": "Security Operations",
-    "question": "A security team wants to know whether an alerting rule is incorrectly flagging benign activity. What is this issue called?",
+    "question": "A security operations center receives an alert rated critical by a detection rule. What should the analyst do before deciding on containment?",
     "options": [
-      "False positive",
-      "False negative",
-      "Zero-day vulnerability",
-      "Residual risk"
+      "Validate the alert and assess its context and potential impact",
+      "Assume the alert is harmless because it is automated",
+      "Delete the alert to reduce the queue",
+      "Immediately shut down every system in the organization"
     ],
     "answer": "A",
-    "explanation": "A false positive is an alert that identifies benign activity as malicious."
+    "explanation": "Alert triage validates the signal, gathers context, and assesses severity and scope so response actions are proportionate."
   },
   {
     "id": 5028,
     "domain": "Security Operations",
-    "question": "A monitoring system fails to alert on an actual malicious login. What is this detection failure called?",
+    "question": "A security team uses synchronized timestamps across servers, firewalls, and endpoint systems. Why is accurate time synchronization important?",
     "options": [
-      "False positive",
-      "False negative",
-      "True positive",
-      "Risk transfer"
+      "It allows events from different systems to be correlated reliably",
+      "It prevents all malware from executing",
+      "It replaces the need for log retention",
+      "It guarantees that user accounts cannot be compromised"
     ],
-    "answer": "B",
-    "explanation": "A false negative occurs when malicious activity is not detected."
+    "answer": "A",
+    "explanation": "Consistent timestamps make it possible to reconstruct event sequences and correlate logs across multiple systems during investigations."
   },
   {
     "id": 5029,
@@ -379,15 +379,15 @@
   {
     "id": 5030,
     "domain": "Security Operations",
-    "question": "A company retains logs for a defined period based on legal, regulatory, and investigative needs. What should determine the retention schedule?",
+    "question": "An organization uses a trusted time source to synchronize security devices and servers. Which protocol is commonly used for this purpose?",
     "options": [
-      "An arbitrary maximum period",
-      "The preference of one analyst",
-      "The size of the newest server",
-      "Documented business, legal, regulatory, and security requirements"
+      "Network Time Protocol (NTP)",
+      "Simple Mail Transfer Protocol (SMTP)",
+      "File Transfer Protocol (FTP)",
+      "Dynamic Host Configuration Protocol (DHCP)"
     ],
-    "answer": "D",
-    "explanation": "Retention should be risk-based and aligned with applicable obligations and storage constraints."
+    "answer": "A",
+    "explanation": "NTP synchronizes system clocks so logs and security events can be ordered and correlated accurately."
   },
   {
     "id": 5031,
@@ -405,15 +405,15 @@
   {
     "id": 5032,
     "domain": "Security Operations",
-    "question": "An attacker sends a tailored fraudulent message to the finance director using details about a pending acquisition. What is this called?",
+    "question": "An unauthorized person follows an employee through a secure doorway without presenting their own badge. What physical social-engineering technique is this?",
     "options": [
-      "Generic spam",
-      "Spear phishing",
-      "Wardriving",
-      "Dumpster diving"
+      "Tailgating",
+      "Pretexting",
+      "Baiting",
+      "Quid pro quo"
     ],
-    "answer": "B",
-    "explanation": "Spear phishing targets a specific individual or group using personalized context."
+    "answer": "A",
+    "explanation": "Tailgating occurs when an unauthorized person gains entry by following an authorized person through a controlled access point."
   },
   {
     "id": 5033,
@@ -444,15 +444,15 @@
   {
     "id": 5035,
     "domain": "Security Operations",
-    "question": "A system administrator reviews vendor security advisories and applies relevant security updates based on risk and testing. What process is this?",
+    "question": "A system administrator compares a server against an approved secure build and identifies an unexpected configuration change. What should the team investigate?",
     "options": [
-      "Patch management",
-      "Data classification",
-      "Media sanitization",
-      "Account federation"
+      "Configuration drift",
+      "Data remanence",
+      "A false positive in email filtering",
+      "A business impact analysis"
     ],
     "answer": "A",
-    "explanation": "Patch management tracks, tests, prioritizes, and deploys updates to remediate known vulnerabilities."
+    "explanation": "Configuration drift is an unintended deviation from an approved baseline and may introduce weaknesses or violate policy."
   },
   {
     "id": 5036,

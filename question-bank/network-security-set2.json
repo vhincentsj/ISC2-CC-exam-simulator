@@ -145,15 +145,15 @@
   {
     "id": 4012,
     "domain": "Network Security",
-    "question": "What is the purpose of 'zero trust' network thinking? (Network #12)",
+    "question": "A network team places sensitive application servers in small isolated segments and permits only explicitly required application-to-application traffic. What technique is being used?",
     "options": [
-      "Never implicitly trusting traffic or devices solely because they are on the internal network; verify identity, posture, and least privilege continuously",
-      "Trusting every internal IP address automatically",
-      "Turning off all authentication",
-      "Removing firewalls"
+      "Microsegmentation",
+      "Port mirroring",
+      "Network address translation",
+      "Dynamic routing"
     ],
     "answer": "A",
-    "explanation": "Zero trust assumes breach/no implicit trust by network location and enforces strict verification and least privilege."
+    "explanation": "Microsegmentation divides a network into granular security zones and limits communication between workloads to reduce lateral movement."
   },
   {
     "id": 4013,
@@ -769,28 +769,28 @@
   {
     "id": 4060,
     "domain": "Network Security",
-    "question": "A DNS resolver is manipulated so users are directed to a fraudulent IP address for a legitimate domain. What attack is this?",
+    "question": "A company publishes SPF, DKIM, and DMARC records for its email domain. What is the primary security goal?",
     "options": [
-      "ARP inspection",
-      "DNS spoofing or poisoning",
-      "Port scanning",
-      "Packet fragmentation"
+      "Reduce domain spoofing and improve email sender validation",
+      "Encrypt all email message contents end to end",
+      "Prevent users from visiting malicious websites",
+      "Block all inbound attachments"
     ],
-    "answer": "B",
-    "explanation": "DNS poisoning corrupts name-resolution data so clients are sent to attacker-controlled destinations."
+    "answer": "A",
+    "explanation": "SPF, DKIM, and DMARC help receiving systems evaluate whether email claiming to come from a domain is authorized and properly authenticated."
   },
   {
     "id": 4061,
     "domain": "Network Security",
-    "question": "A local attacker sends forged messages associating their MAC address with another host’s IP address. What attack is this?",
+    "question": "A network team configures edge routers to reject outbound packets whose source addresses do not belong to the organization’s assigned address space. What control is this?",
     "options": [
-      "DNSSEC validation",
-      "IPsec tunneling",
-      "ARP spoofing",
-      "Network segmentation"
+      "Egress filtering",
+      "Port mirroring",
+      "Dynamic host configuration",
+      "Wireless encryption"
     ],
-    "answer": "C",
-    "explanation": "ARP spoofing can redirect local network traffic through the attacker."
+    "answer": "A",
+    "explanation": "Egress filtering checks outbound traffic and can block packets with invalid or spoofed source addresses, reducing the ability of internal systems to send traffic using forged identities."
   },
   {
     "id": 4062,
@@ -808,15 +808,15 @@
   {
     "id": 4063,
     "domain": "Network Security",
-    "question": "A wireless network requires users to authenticate individually and uses strong encryption rather than a shared open password. Which standard is commonly recommended for enterprise Wi-Fi?",
+    "question": "A wireless access point is configured with a look-alike network name near a company office. What should users and administrators suspect?",
     "options": [
-      "WPA3-Enterprise",
-      "WEP",
-      "Open Wi-Fi",
-      "WPA with TKIP"
+      "An evil-twin access point",
+      "A VLAN hopping attack",
+      "A DHCP starvation attack",
+      "A MAC flooding attack"
     ],
     "answer": "A",
-    "explanation": "WPA3-Enterprise uses enterprise authentication, typically with 802.1X and an authentication server."
+    "explanation": "An evil twin is a rogue access point that imitates a legitimate wireless network to lure users into connecting and potentially expose their traffic or credentials."
   },
   {
     "id": 4064,
@@ -886,15 +886,15 @@
   {
     "id": 4069,
     "domain": "Network Security",
-    "question": "An attacker secretly intercepts and possibly alters communication between two parties who believe they are communicating directly. What attack is this?",
+    "question": "A network administrator enables certificate validation and strict hostname checking for encrypted client connections. Which threat does this help reduce?",
     "options": [
-      "Brute-force attack",
-      "Data remanence",
-      "Man-in-the-middle (MitM)",
-      "Privilege creep"
+      "Impersonation by an untrusted server",
+      "A volumetric denial-of-service attack",
+      "A local broadcast storm",
+      "A physical cable cut"
     ],
-    "answer": "C",
-    "explanation": "A MitM attack places the adversary between communicating parties to observe or modify traffic."
+    "answer": "A",
+    "explanation": "Certificate and hostname validation help clients detect servers that cannot prove the expected identity, reducing server impersonation and interception risks."
   },
   {
     "id": 4070,

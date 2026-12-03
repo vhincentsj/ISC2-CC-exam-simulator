@@ -665,15 +665,15 @@
   {
     "id": 1052,
     "domain": "Security Principles",
-    "question": "A control reduces the likelihood of a successful attack but does not eliminate the possibility. How should the remaining exposure be described?",
+    "question": "An organization records identified risks, their owners, ratings, treatment decisions, and review dates in one maintained record. What is this record called?",
     "options": [
-      "Inherent risk",
-      "Residual risk",
-      "Risk appetite",
-      "Risk transfer"
+      "A risk register",
+      "A network topology map",
+      "A business continuity schedule",
+      "A software bill of materials"
     ],
-    "answer": "B",
-    "explanation": "Residual risk is what remains after safeguards are applied."
+    "answer": "A",
+    "explanation": "A risk register centralizes risk details, ownership, evaluation, treatment, and follow-up so risks can be tracked over time."
   },
   {
     "id": 1053,
@@ -834,28 +834,28 @@
   {
     "id": 1065,
     "domain": "Security Principles",
-    "question": "A security team evaluates a safeguard by comparing its expected reduction in loss with its implementation and operating cost. What is this analysis?",
+    "question": "A security team defines a measurable target for the percentage of critical systems that must meet an approved secure configuration. What type of measure is this?",
     "options": [
-      "Threat modeling",
-      "Chain-of-custody analysis",
-      "Cost-benefit analysis",
-      "Data normalization"
+      "A security performance metric",
+      "A risk appetite statement",
+      "A data classification label",
+      "A disaster recovery site tier"
     ],
-    "answer": "C",
-    "explanation": "Cost-benefit analysis helps determine whether the expected security benefit justifies the expense."
+    "answer": "A",
+    "explanation": "A performance metric measures whether a control or security activity is achieving a defined objective."
   },
   {
     "id": 1066,
     "domain": "Security Principles",
-    "question": "A company requires two people to approve a high-value payment. Which principle is being applied?",
+    "question": "A company requires employees to report outside employment or financial interests that could influence security decisions. What governance practice is this intended to support?",
     "options": [
-      "Single sign-on",
-      "Open access",
-      "Job rotation",
-      "Dual control"
+      "Conflict-of-interest disclosure",
+      "Separation of duties",
+      "Data minimization",
+      "Mandatory vacation"
     ],
-    "answer": "D",
-    "explanation": "Dual control requires multiple authorized individuals for a sensitive action, reducing unilateral misuse."
+    "answer": "A",
+    "explanation": "Conflict-of-interest disclosure helps identify situations in which personal interests could improperly influence professional judgment or organizational decisions."
   },
   {
     "id": 1067,
@@ -912,15 +912,15 @@
   {
     "id": 1071,
     "domain": "Security Principles",
-    "question": "A signed transaction can be verified as originating from the holder of a particular private key. Which property does this most directly support?",
+    "question": "A company collects only the personal information necessary to deliver a service and avoids retaining unrelated details. Which privacy principle is being applied?",
     "options": [
+      "Data minimization",
       "Non-repudiation",
-      "Availability",
-      "Obfuscation",
-      "Load balancing"
+      "Defense in depth",
+      "Open design"
     ],
     "answer": "A",
-    "explanation": "A properly validated digital signature can provide evidence of origin and integrity, supporting non-repudiation."
+    "explanation": "Data minimization limits collection and retention to information that is necessary for the stated purpose, reducing privacy and security exposure."
   },
   {
     "id": 1072,
@@ -951,15 +951,15 @@
   {
     "id": 1074,
     "domain": "Security Principles",
-    "question": "A team removes unused software, disables unnecessary services, and closes unneeded ports. Which principle is being applied?",
+    "question": "A company assigns a named data owner who approves access, while IT staff maintain the storage platform. Which responsibility belongs primarily to the data owner?",
     "options": [
-      "Risk transfer",
-      "Data remanence",
-      "Separation of duties",
-      "Attack surface reduction"
+      "Approve classification and access requirements",
+      "Apply operating-system patches",
+      "Replace failed storage hardware",
+      "Monitor HVAC sensors"
     ],
-    "answer": "D",
-    "explanation": "Removing unnecessary functionality reduces the number of potential avenues for attack."
+    "answer": "A",
+    "explanation": "The data owner is accountable for the information, including its classification and access requirements; IT custodians implement and maintain the technical environment."
   },
   {
     "id": 1075,

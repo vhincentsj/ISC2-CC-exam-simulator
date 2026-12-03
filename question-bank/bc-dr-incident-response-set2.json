@@ -223,41 +223,41 @@
   {
     "id": 2018,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company maintains an alternate facility with equipment installed and data periodically replicated, but some configuration is needed before use. What type of site is this?",
+    "question": "A continuity team identifies that a critical business process depends on a single telecommunications provider. What should it establish to reduce this dependency risk?",
     "options": [
-      "Cold site",
-      "Hot site",
-      "Mobile device site",
-      "Warm site"
+      "A tested alternate communications provider or service",
+      "A longer password expiration period",
+      "A second copy of the same contact list",
+      "A stricter workstation screen lock"
     ],
-    "answer": "D",
-    "explanation": "A warm site has some infrastructure and data readiness but requires additional work before full operation."
+    "answer": "A",
+    "explanation": "An alternate provider or service reduces reliance on a single supplier and supports continuity if the primary provider becomes unavailable."
   },
   {
     "id": 2019,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A recovery location has fully configured systems and near-current data, allowing rapid transition. What type of site is this?",
+    "question": "During recovery planning, what should determine the capacity required at an alternate processing location?",
     "options": [
-      "Hot site",
-      "Cold site",
-      "Storage-only site",
-      "Training site"
+      "The recovery requirements and workload of the critical services",
+      "The number of employees in the marketing department only",
+      "The age of the primary building",
+      "The number of unused IP addresses"
     ],
     "answer": "A",
-    "explanation": "A hot site is maintained in a ready state for relatively fast recovery."
+    "explanation": "Alternate-site capacity should be based on the systems, users, processing, storage, and performance needed to meet business recovery requirements."
   },
   {
     "id": 2020,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A company has a basic alternate location with power and connectivity but no installed servers or current data. What type of site is this?",
+    "question": "A backup strategy performs a full backup periodically and captures changes made since the most recent full backup each day. What type of backup captures those daily changes?",
     "options": [
-      "Hot site",
-      "Cold site",
-      "Warm site",
-      "Active-active site"
+      "Incremental backup",
+      "Differential backup",
+      "Synthetic full backup",
+      "Bare-metal restore"
     ],
-    "answer": "B",
-    "explanation": "A cold site is inexpensive to maintain but requires substantial setup and restoration work."
+    "answer": "A",
+    "explanation": "An incremental backup captures changes since the most recent backup of any type, while a differential backup captures changes since the last full backup."
   },
   {
     "id": 2021,
@@ -288,15 +288,15 @@
   {
     "id": 2023,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "After containment, responders remove malware, close the exploited vulnerability, and eliminate persistence mechanisms. Which phase is this?",
+    "question": "Responders need to preserve a compromised server for forensic analysis. Which action best protects the integrity of potential evidence?",
     "options": [
-      "Eradication",
-      "Detection",
-      "Containment",
-      "Recovery"
+      "Document actions and maintain a controlled chain of custody",
+      "Allow multiple administrators to browse the disk independently",
+      "Reinstall the operating system before recording its state",
+      "Delete temporary files to simplify the investigation"
     ],
     "answer": "A",
-    "explanation": "Eradication removes the cause and artifacts of the incident from affected systems."
+    "explanation": "Documenting collection, handling, transfers, and access helps establish a defensible chain of custody and supports evidence integrity."
   },
   {
     "id": 2024,
@@ -366,15 +366,15 @@
   {
     "id": 2029,
     "domain": "Business Continuity, DR & Incident Response",
-    "question": "A team meets to discuss a simulated outage, review responsibilities, and identify gaps without activating recovery systems. What exercise is this?",
+    "question": "In an incident response exercise, participants carry out assigned tasks using test systems and simulated alerts, while production services remain untouched. What type of exercise is this?",
     "options": [
-      "Full interruption test",
-      "Penetration test",
-      "Tabletop exercise",
-      "Failover test"
+      "A functional exercise",
+      "A full-interruption test",
+      "A live failover test",
+      "A vulnerability assessment"
     ],
-    "answer": "C",
-    "explanation": "A tabletop exercise is a discussion-based review of roles, decisions, and plans."
+    "answer": "A",
+    "explanation": "A functional exercise tests roles, coordination, and response activities in a simulated environment without interrupting production operations."
   },
   {
     "id": 2030,

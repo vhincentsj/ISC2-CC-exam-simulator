@@ -223,28 +223,28 @@
   {
     "id": 3018,
     "domain": "Access Controls Concepts",
-    "question": "Which combination represents two distinct authentication factors?",
+    "question": "A web application requires a fresh authentication challenge when a user attempts a high-risk transaction from an unfamiliar device. What approach is this?",
     "options": [
-      "A password and a passphrase",
-      "A fingerprint and a face scan",
-      "Two hardware tokens",
-      "A smart card and a PIN"
+      "Step-up authentication",
+      "Password synchronization",
+      "Account provisioning",
+      "Directory replication"
     ],
-    "answer": "D",
-    "explanation": "A smart card is something possessed; a PIN is something known."
+    "answer": "A",
+    "explanation": "Step-up authentication requests additional proof when the risk or sensitivity of an action warrants stronger assurance."
   },
   {
     "id": 3019,
     "domain": "Access Controls Concepts",
-    "question": "A user signs in once and then accesses several approved applications without entering credentials again. What technology enables this experience?",
+    "question": "A user leaves a workstation unlocked in a shared office. Which control most directly reduces the chance that another person can use the active session?",
     "options": [
-      "Single Sign-On (SSO)",
-      "Network address translation",
-      "Data loss prevention",
-      "Disk encryption"
+      "Automatic session locking after inactivity",
+      "Longer password history",
+      "Single sign-on",
+      "A larger password character set"
     ],
     "answer": "A",
-    "explanation": "SSO allows one authentication event to provide access to multiple trusted applications."
+    "explanation": "Automatic session locking protects an authenticated session when the legitimate user is absent; reauthentication is required to resume access."
   },
   {
     "id": 3020,
@@ -262,15 +262,15 @@
   {
     "id": 3021,
     "domain": "Access Controls Concepts",
-    "question": "An application needs to access a database without a human logging in. Which identity is commonly used?",
+    "question": "A device certificate is used to establish the identity of a managed laptop before it connects to a corporate service. What is being authenticated?",
     "options": [
-      "A guest account",
-      "A personal administrator account",
-      "A service account or workload identity",
-      "An anonymous user"
+      "A machine identity",
+      "A human user’s knowledge factor",
+      "A resource owner’s discretionary permission",
+      "A user’s job role"
     ],
-    "answer": "C",
-    "explanation": "Non-human identities support application-to-application operations and must be scoped and monitored."
+    "answer": "A",
+    "explanation": "A device certificate can authenticate a machine or device identity, allowing services to distinguish managed endpoints from unknown devices."
   },
   {
     "id": 3022,
@@ -288,15 +288,15 @@
   {
     "id": 3023,
     "domain": "Access Controls Concepts",
-    "question": "A user requests administrator rights for a one-time maintenance task. What is the safer approach?",
+    "question": "A privileged access management system detects an administrator attempting to run an unapproved command on a production server. What should the system do?",
     "options": [
-      "Grant approved, time-limited elevation for the task",
-      "Permanently add the user to administrators",
-      "Use another employee’s account",
-      "Disable approval requirements"
+      "Block or restrict the command according to the approved policy",
+      "Automatically grant broader privileges",
+      "Disable all audit logging",
+      "Convert the account to a guest account"
     ],
     "answer": "A",
-    "explanation": "Time-bound elevation limits how long powerful permissions are available."
+    "explanation": "Privileged access controls should enforce approved command and session policies, preventing unauthorized administrative actions."
   },
   {
     "id": 3024,
@@ -392,15 +392,15 @@
   {
     "id": 3031,
     "domain": "Access Controls Concepts",
-    "question": "A company needs to ensure a user can access records only for their own region. Which authorization approach is most suitable?",
+    "question": "A user’s access is automatically removed when a temporary project assignment ends. Which identity lifecycle process is being performed?",
     "options": [
-      "Attribute-based access control using user and resource attributes",
-      "Anonymous access",
-      "Unrestricted DAC",
-      "Shared credentials"
+      "Deprovisioning or access revocation",
+      "Federation",
+      "Authentication",
+      "Credential enrollment"
     ],
     "answer": "A",
-    "explanation": "ABAC can evaluate attributes such as region, role, resource sensitivity, and context."
+    "explanation": "Deprovisioning removes access when it is no longer required, reducing the risk of stale or excessive permissions."
   },
   {
     "id": 3032,
@@ -418,54 +418,54 @@
   {
     "id": 3033,
     "domain": "Access Controls Concepts",
-    "question": "A file owner grants a colleague access to a document and can later change that permission. Which model does this illustrate?",
+    "question": "A user is granted read-only access to a shared project folder but cannot create, modify, or delete files. Which permission is being limited?",
     "options": [
-      "Mandatory Access Control",
-      "Time-based access control",
-      "Discretionary Access Control (DAC)",
-      "Network access control"
+      "Write access",
+      "Authentication",
+      "Identification",
+      "Session establishment"
     ],
-    "answer": "C",
-    "explanation": "DAC allows the resource owner or an authorized subject to determine access permissions."
+    "answer": "A",
+    "explanation": "Read-only access allows viewing while withholding write permissions that would permit changes to the files."
   },
   {
     "id": 3034,
     "domain": "Access Controls Concepts",
-    "question": "A classified system prevents a user with a lower clearance from reading a higher-classification file, regardless of the file owner’s preference. Which model is this?",
+    "question": "An application grants a user access only after a supervisor approves a specific request, and the approval is recorded for audit. Which control is being emphasized?",
     "options": [
-      "Discretionary Access Control",
-      "Rule-free access",
-      "Open authorization",
-      "Mandatory Access Control (MAC)"
+      "Formal access authorization",
+      "Single sign-on",
+      "Password synchronization",
+      "Account federation"
     ],
-    "answer": "D",
-    "explanation": "MAC enforces centrally defined classification and clearance rules."
+    "answer": "A",
+    "explanation": "Formal authorization ensures access is approved by an accountable party before it is granted and leaves an auditable record."
   },
   {
     "id": 3035,
     "domain": "Access Controls Concepts",
-    "question": "A company wants a cashier to process sales but not approve refunds above a threshold. Which principle is most relevant?",
+    "question": "A help-desk technician may reset user passwords but cannot approve their own privileged access request. Which control is demonstrated?",
     "options": [
-      "Separation of duties",
+      "An approval workflow with independent authorization",
       "Single sign-on",
-      "Password reuse",
-      "Unrestricted delegation"
+      "Password aging",
+      "Federated identity"
     ],
     "answer": "A",
-    "explanation": "Separating transaction initiation and approval reduces fraud and error opportunities."
+    "explanation": "Independent approval prevents a requester from authorizing their own elevated access and creates accountability for privileged access decisions."
   },
   {
     "id": 3036,
     "domain": "Access Controls Concepts",
-    "question": "An administrator uses a normal account for email and a separate privileged account only for administration. What risk does this reduce?",
+    "question": "An organization maintains an emergency administrator account for use only when normal identity services are unavailable. Which safeguard is most important?",
     "options": [
-      "Need for authentication",
-      "Exposure of privileged credentials during routine activities",
-      "Need for audit logs",
-      "Risk of power failure"
+      "Restrict, monitor, and periodically test its emergency use",
+      "Share its password with all employees",
+      "Exclude its activity from audit logs",
+      "Use it for routine daily administration"
     ],
-    "answer": "B",
-    "explanation": "Separating accounts limits the chance that everyday browsing or email compromises administrative credentials."
+    "answer": "A",
+    "explanation": "Emergency or break-glass accounts should be tightly controlled, monitored, securely stored, and periodically tested while remaining unused for routine work."
   },
   {
     "id": 3037,
@@ -483,15 +483,15 @@
   {
     "id": 3038,
     "domain": "Access Controls Concepts",
-    "question": "A system records successful and failed logins with timestamps and user identities. Which AAA function is most directly represented?",
+    "question": "A system checks whether a user is permitted to open a particular payroll record after the user has successfully signed in. Which AAA function is occurring?",
     "options": [
-      "Authentication",
       "Authorization",
       "Identification",
+      "Authentication",
       "Accounting"
     ],
-    "answer": "D",
-    "explanation": "Accounting records resource use and activity for audit, monitoring, and investigation."
+    "answer": "A",
+    "explanation": "Authorization determines what an authenticated identity is allowed to access or do."
   },
   {
     "id": 3039,
